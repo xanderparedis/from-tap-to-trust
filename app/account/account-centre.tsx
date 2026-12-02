@@ -33,7 +33,7 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
 }) {
   const demoEmail = useSyncExternalStore(subscribe, demo ? localEmail : noEmail, noEmail);
   const signedIn = Boolean(email || demoEmail);
-  const [section, setSection] = useState<Section>(notice ? "profile" : "overview");
+  const [section, setSection] = useState<Section>(notice || !signedIn ? "profile" : "overview");
   const heading = useRef<HTMLHeadingElement>(null);
 
   function openSection(next: Section) {

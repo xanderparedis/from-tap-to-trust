@@ -31,20 +31,33 @@ export function MascotHelper() {
   const [messages, setMessages] = useState<GuideMessage[]>(welcome);
   const [open, setOpen] = useState(false);
   const [closing, setClosing] = useState(false);
+  const [replying, setReplying] = useState(false);
   const id = "mascot-help-" + useId().replace(/:/g, "");
   const launcher = useRef<HTMLButtonElement>(null);
   const closeButton = useRef<HTMLButtonElement>(null);
   const root = useRef<HTMLElement>(null);
   const exitTimer = useRef<number | null>(null);
+  const replyTimer = useRef<number | null>(null);
 
   function ask(question: string) {
-    setMessages(previous => {
-      const context = [...previous].reverse().find(message => message.answer)?.answer;
-      const answer = answerWebsiteQuestion(question, pathname, context);
-      const nextId = (previous.at(-1)?.id ?? 0) + 1;
-      return [...previous.slice(-37), { id: nextId, role: "user", text: question },
-        { id: nextId + 1, role: "assistant", text: answer.text, answer }];
-    });
+    if (replyTimer.current !== null) return;
+    const context = [...messages].reverse().find(message => message.answer)?.answer;
+    const answer = answerWebsiteQuestion(question, pathname, context);
+    const nextId = (messages.at(-1)?.id ?? 0) + 1;
+    setMessages(previous => [...previous.slice(-37), { id: nextId, role: "user", text: question }]);
+    setReplying(true);
+    replyTimer.current = window.setTimeout(() => {
+      replyTimer.current = null;
+      setMessages(previous => [...previous, { id: nextId + 1, role: "assistant", text: answer.text, answer }]);
+      setReplying(false);
+    }, Math.min(2600, 1800 + answer.text.length * 2));
+  }
+
+  function resetChat() {
+    if (replyTimer.current !== null) window.clearTimeout(replyTimer.current);
+    replyTimer.current = null;
+    setReplying(false);
+    setMessages(welcome());
   }
 
   useEffect(() => {
@@ -109,6 +122,7 @@ export function MascotHelper() {
 
   useEffect(() => () => {
     if (exitTimer.current !== null) window.clearTimeout(exitTimer.current);
+    if (replyTimer.current !== null) window.clearTimeout(replyTimer.current);
   }, []);
 
   const launcherButton = <button ref={launcher} type="button" className="mascot-helper-launcher" aria-label={open && !closing ? "Close help" : "Open your water guide"}
@@ -124,14 +138,14 @@ export function MascotHelper() {
           <div className="mascot-helper-panel mascot-helper-chat-panel">
             <header className="mascot-helper-heading">
               <div>
-                <p className="mascot-helper-eyebrow">Your website guide</p>
+                <p className="mascot-helper-eyebrow">Your little water guide</p>
                 <h2 id={`${id}-title`}>Ask your water guide</h2>
               </div>
               <button ref={closeButton} type="button" className="mascot-helper-close" onClick={() => close()} aria-label={"Close help"}>
                 <span aria-hidden="true">×</span>
               </button>
             </header>
-            <MascotChat messages={messages} onAsk={ask} onReset={() => setMessages(welcome())} onNavigate={() => close(false)} />
+            <MascotChat messages={messages} replying={replying} onAsk={ask} onReset={resetChat} onNavigate={() => close(false)} />
           </div>
           <div className="mascot-helper-window"><WaterMascot /></div>
         </div>

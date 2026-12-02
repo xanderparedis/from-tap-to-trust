@@ -625,7 +625,8 @@ input::placeholder { color: var(--brand-blue); opacity: .76; }
 .journey-detail .test-details { border-color: var(--brand-soft-blue); }
 .journey-actor { font-size: .85rem; margin-bottom: .5rem; }
 .journey-caption { margin-top: .9rem; font-size: .84rem; }
-.test-route-picker { display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem; margin-top: 1rem; }
+.test-route-picker { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1rem; }
+@media(max-width:43rem) { .test-route-picker { grid-template-columns: 1fr; } }
 .test-route-picker a { display: grid; gap: .25rem; padding: clamp(.9rem, 2.5vw, 1.4rem); border: 1px solid var(--surface-border); border-radius: 1rem; background: var(--surface); }
 .test-route-picker a[aria-current] { border-color: var(--brand-blue); }
 .test-route-label { font: 700 clamp(1.15rem, 3vw, 1.6rem)/1.1 var(--brand-heading); }

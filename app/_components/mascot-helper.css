@@ -63,6 +63,15 @@
 .mascot-chat-log { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .15rem .2rem .25rem; scrollbar-width: thin; }
 .mascot-chat-message { width: fit-content; max-width: 95%; margin-bottom: .65rem; padding: .8rem; border-radius: .9rem .9rem .9rem .2rem; background: var(--brand-paper); font-size: .9rem; line-height: 1.4; overflow-wrap: anywhere; }
 .mascot-chat-user { margin-left: auto; border-radius: .9rem .9rem .2rem .9rem; background: var(--brand-blue); color: var(--surface); }
+.mascot-chat-typing { padding: .9rem 1.1rem; }
+.mascot-typing-dots { display: flex; align-items: center; gap: .35rem; min-height: .8rem; }
+.mascot-typing-dots i { display: block; width: .45rem; height: .45rem; border-radius: 45% 55% 52% 48%; background: var(--brand-blue); opacity: .6; }
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-typing-dots i { animation: guide-typing 1.2s ease-in-out infinite; }
+  .mascot-typing-dots i:nth-child(2) { animation-delay: .16s; }
+  .mascot-typing-dots i:nth-child(3) { animation-delay: .32s; }
+  @keyframes guide-typing { 0%,65%,100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-4px); opacity: 1; } }
+}
 .mascot-chat-links { display: grid; gap: .45rem; margin-top: .65rem; font-family: var(--brand-heading); }
 .mascot-chat-links a { text-decoration: underline; text-underline-offset: .2em; }
 .mascot-chat-suggestions { display: flex; flex-wrap: wrap; flex: none; gap: .4rem; }

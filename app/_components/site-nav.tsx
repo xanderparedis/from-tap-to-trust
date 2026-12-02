@@ -28,7 +28,7 @@ const panels = [
     label: "Discover", href: "/ontdek",
     title: "Get to know your tap water", description: "Discover the source, explore the facts and find answers to your questions.",
     image: "Water intake at the Albert Canal",
-    links: [["/ontdek", "Explore everything"], ["/testresultaten", "Explore the tests"], ["/testresultaten#chloor", "Chlorine test"], ["/testresultaten#lood", "Lead self-check"], ["/mijn-water", "Where does my tap water come from?"], ["/veelgestelde-vragen#keuzes", "Facts & misconceptions"], ["/veelgestelde-vragen", "Frequently asked questions"]],
+    links: [["/ontdek", "Explore everything"], ["/testresultaten", "Explore the tests"], ["/testresultaten#chloor", "Chlorine test"], ["/testresultaten#lood", "Lead self-check"], ["/grandmothers-tips", "Grandmother’s tips"], ["/mijn-water", "Where does my tap water come from?"], ["/veelgestelde-vragen#keuzes", "Facts & misconceptions"], ["/veelgestelde-vragen", "Frequently asked questions"]],
   },
   {
     label: "Trusted by us", href: "/kaart",
@@ -57,7 +57,7 @@ export function SiteNav() {
   const moreActive = secondary.some(([href]) => href === pathname);
   const isActive = (href: string) => href === pathname ||
     (href !== "/" && pathname.startsWith(href + "/")) ||
-    (href === "/ontdek" && ["/mijn-water", "/veelgestelde-vragen", "/testresultaten"].some(
+    (href === "/ontdek" && ["/mijn-water", "/veelgestelde-vragen", "/testresultaten", "/grandmothers-tips"].some(
       (route) => pathname === route || pathname.startsWith(route + "/"),
     ));
   const activeDock = primary.findIndex(([href]) => isActive(href));

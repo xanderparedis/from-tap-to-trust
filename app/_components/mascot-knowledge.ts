@@ -1,5 +1,6 @@
 import { waterFaq } from "../_data/water-faq";
 import { findWaterCompany } from "../mijn-water/water-companies";
+import { conversationAnswer } from "./mascot-conversation";
 
 export type GuideAnswer = {
   topic: string;
@@ -35,8 +36,8 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   chlorine: {
     topic: "chlorine", keywords: "chlorine chloor dpd cuvette cuvet measurement demo free total combined vrij totaal gebonden",
-    text: "In the chlorine demo, enter fictional free and total chlorine values in mg/L, then describe the smell and how much it bothers you. Total chlorine must be at least as high as free chlorine. The difference is combined chlorine. Your input is not saved, and this demo cannot establish whether your water is safe to drink.",
-    links: [{ href: "/testresultaten#chloor", label: "Open the chlorine demo" }],
+    text: "Start with your kit code and follow the preparation on the kit. Take PHOTO 1 with DPD1 and PHOTO 2 with DPD3, then describe your experience with the sliders. After the thank-you screen, open your results. The prototype generates example values, not a camera measurement, and does not establish whether your water is safe to drink.",
+    links: [{ href: "/testresultaten/start", label: "Open the chlorine test" }],
     suggestions: ["Why is chlorine added?", "Does a chlorine smell mean there is too much chlorine?"],
   },
   lead: {
@@ -47,8 +48,13 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   shop: {
     topic: "shop", keywords: "shop webshop buy order bottle price cost bestellen kopen drinkfles prijs kost delivery shipping verzenden levering",
-    text: "The shop introduces the From Tap to Trust refillable water bottle. It is not available to order yet, and the website does not list a price or offer checkout. You can already use the map to find places to refill.",
+    text: "The shop is a school prototype with bottle, cup and accessory concepts, example prices, colour choices and a shopping bag. You can complete a demo checkout, but no real payments or deliveries take place. Your bag and prototype reviews stay in this browser.",
     links: [{ href: "/webshop", label: "View the water bottle" }], suggestions: ["Where can I refill my bottle?"],
+  },
+  tips: {
+    topic: "tips", keywords: "grandmother grandma grandmothers oma grootmoeder tips tricks karaf lemon citroen chilled",
+    text: "Grandmother’s tips has a page of its own: try chilled drinking water, briefly rest a clean open jug in the fridge for a mild chlorine smell, or add a few drops of lemon. These explore taste and do not make unsafe water safe.",
+    links: [{ href: "/grandmothers-tips", label: "Grandmother’s tips" }], suggestions: ["How can I test my water?"],
   },
   project: {
     topic: "project", keywords: "mission project website site platform purpose research citizen science onderzoek doel burgeronderzoek about newsletter nieuwsbrief news updates trust what do jullie",
@@ -93,8 +99,10 @@ export function answerWebsiteQuestion(question: string, pathname = "/", previous
   const text = normalise(question.trim().slice(0, 500));
   const query = words(text);
   const reply = (topic: string) => guides[topic];
-  if (!text || /^(hi|hello|hey|hallo|hoi|thanks|thank you|bedankt|dank je)[!. ]*$/.test(text) || /what can you do|what can i ask|wat kan (ik|jij|je)|wie ben je|who are you/.test(text)) return {
-    topic: "welcome", text: "Hi! I’m your water guide. Ask me about this website’s tests, refill map, water sources, shop or FAQs. I answer from the website’s information and can point you to the right page.",
+  const conversation = conversationAnswer(question.trim().slice(0, 500));
+  if (conversation) return conversation;
+  if (!text) return {
+    topic: "welcome", text: "Hi! I’m your water guide: a little drop with a lot of curiosity. Ask me about tap water, have a little chat or try a quick sum. What’s on your mind?",
     links: [], suggestions: ["How can I test my water?", "Where can I refill my bottle?", "Where does my water come from?"],
   };
   if (/nearest|closest|dichtst|automati|gps|geolocation|my location|mijn locatie/.test(text)) return {
@@ -140,8 +148,10 @@ export function answerWebsiteQuestion(question: string, pathname = "/", previous
   }
   if (faq && faq.score >= 2.5) return { topic: "faq", text: faq.answer, links: [{ href: faq.href, label: faq.question }], suggestions: ["Where can I find the sources?"] };
   return {
-    topic: "unknown", text: "I couldn’t find a clear answer to that in the website’s information. Try asking about the refill map, home tests, water sources, shop or a water FAQ. For a question about your own water, the Contact page helps you find the right service.",
-    links: [{ href: "/veelgestelde-vragen", label: "Browse the FAQs" }, { href: "/contact", label: "Find a contact" }],
+    topic: "unknown", text: /\b(hoe|wat|waar|wie|ik|je|een|het)\b/.test(text)
+      ? "Hmm, dat weet ik nog niet zo goed. Kun je iets meer vertellen? Ik kan je helpen met de waterinformatie op deze site, een babbeltje of een kleine rekensom."
+      : "Hmm, I’m not sure about that one yet. Could you tell me a little more? I can help with this site’s water information, a little chat or a quick sum.",
+    links: [],
     suggestions: ["How can I test my water?", "Where can I refill my bottle?"],
   };
 }

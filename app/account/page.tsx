@@ -30,8 +30,9 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const verified = Boolean(user?.email_confirmed_at);
   const local = !authConfig();
   const storageAvailable = personalStorageAvailable();
+  const demo = !client;
 
-  return <AccountCentre email={verified ? user?.email : undefined} demo={false} storageAvailable={storageAvailable}
+  return <AccountCentre email={verified ? user?.email : undefined} demo={demo} storageAvailable={storageAvailable}
     notice={(Boolean(melding && messages[melding]) || unavailable) ? <>
       {melding && messages[melding] && <p role="alert" className="account-message">{messages[melding]}</p>}
       {unavailable && <p role="alert" className="account-message">The account service is temporarily unavailable. Please try again later.</p>}
@@ -56,7 +57,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
             <>
               <h2 id="account-title">{"Account access"}</h2>
               <p>{"Manage your access to From Tap to Trust."}</p>
-              {client ? <AuthForm demo={false} /> : <p>Accounts are not available on this version yet. You can already explore the tests, water journey and refill map without an account.</p>}
+              <AuthForm demo={demo} />
             </>
           )}
     </>} />;

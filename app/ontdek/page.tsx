@@ -7,6 +7,12 @@ export const metadata: Metadata = { title: "Discover" };
 
 const topics = [
   {
+    href: "/grandmothers-tips", icon: "water",
+    title: "Grandmother’s tips",
+    description: "Small ideas to enjoy the taste of your tap water, from a chilled jug to a little lemon.",
+    action: "Find your favourite",
+  },
+  {
     href: "/testresultaten", icon: "tests",
     title: "Explore the tests",
     description: "Try a sample chlorine result or complete the lead self-check. No account needed to explore.",

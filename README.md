@@ -8,7 +8,9 @@ De mascotte is tijdelijk verborgen op de volledige website via `"mascotteActief"
 
 De watermascotte volgt de muis, reageert op aaien, klikken en ingedrukt houden en begint na twaalf seconden zonder interactie in te dommelen. Rond twintig seconden slaapt hij; een muisbeweging in de buurt, aanraking of toetsenbordactie maakt hem wakker. Twee vlotte muiscirkels maken hem tijdelijk duizelig. Vijf snelle klikjes geven hartjesogen; dubbelklikken op een bubbel maakt hem kort boos. Aaien stelt hem sneller gerust. De mascotte heeft geen achtergrond of losse bedieningsknoppen. Met toetsenbordfocus op de mascotte laten Enter en spatie hem springen; `b` activeert de boze reactie. De animatie respecteert verminderde beweging en stopt wanneer de mascotte buiten beeld of het tabblad verborgen is.
 
-Pas de drinkflessen aan onder `webshop.producten`. Vul `prijs` in euro in en voeg een besteladres toe bij `bestelLink` zodra de verkoop start. Via `afbeelding` vervang je de productplaceholder.
+Pas de democollectie aan onder `webshop.producten`: `prijs` is in euro, `kleuren` bevat de kleurvarianten en `details` bevat de beschrijving. Via `afbeelding` (`pad` en `alt`) vervang je de illustratieve productvisual door een eigen foto. De schoolwebshop bevat filters, zoeken, sorteren, productdetails, kleuren, aantallen, een lokaal bewaard mandje, lokale reviews en een democheckout. Er worden geen betalingen gedaan, bestellingen verstuurd of recensies als geverifieerde aankopen voorgesteld. `npm run test:shop` controleert de mandgegevens en prijsberekening.
+
+De watergids antwoordt lokaal op websitevragen, kleine rekensommen en korte gesprekjes in Nederlands of Engels. Hij toont voor een antwoord circa twee seconden drie typepuntjes. Een nieuwe chat annuleert een lopend antwoord; er is geen externe AI- of zoekdienst gekoppeld. `npm run test:guide` controleert de rekenhulp en de website-antwoorden. **Grandmother’s tips** heeft een eigen pagina op `/grandmothers-tips`, bereikbaar via Discover en de testopties.
 
 Open de lokale versie om je aanpassing te bekijken:
 
@@ -34,6 +36,8 @@ Via /testresultaten/start staat nu de aangepaste prototypeflow: alleen kitcode, 
 De prototypeflow genereert plausibele voorbeeldwaarden per kitcode; deze zijn nadrukkelijk geen gemeten concentraties. Foto's en antwoorden blijven alleen in het geopende scherm en worden niet als onderzoeksmetingen opgeslagen of naar de server gestuurd. De bestaande opslag voor eerder opgeslagen echte tests blijft beschikbaar. Voor automatische fotoanalyse ontbreken een gevalideerde referentiekaart, meetbereik, kalibratiedataset, model en validatie van belichting/telefoons. De app claimt geen automatische cuvetherkenning, laboratoriumuitslag of drinkwaterveiligheid. De grens voor vrije chloorresten is gecontroleerd bij VMM; de onzekerheid van de specifieke thuismethode blijft apart te valideren. Testkit-retourpunten en waarborgbetalingen zijn nog niet bevestigd en worden niet als werkende diensten voorgesteld.
 
 ### Persistent hosten
+
+Op de publieke schoolversie verschijnt zonder aangesloten accountdienst opnieuw de bestaande browserdemo met registratie, inloggen en uitloggen. Deze demo gebruikt lokale gezouten wachtwoordhashes en is herkenbaar als demo; hij geeft geen toegang tot de beveiligde server-API of cloudopslag. Gebruik testgegevens. Wanneer een echte serveraccountdienst beschikbaar is, gebruikt de pagina die dienst.
 
 Deze database is klaar voor de lokale server, niet voor het tijdelijke bestandssysteem van Vercel. Voor productie op een server met een blijvend volume stel je TTT_DATABASE_PATH in op een absoluut SQLite-pad op dat volume en regel je backups en HTTPS. De app maakt in productie geen impliciete tijdelijke database aan. Voor de bestaande Vercel-hosting is een beheerde database plus private objectopslag nodig; zonder een verbonden provider/project kan deze chat geen cloudabonnement activeren of sleutels fabriceren.
 

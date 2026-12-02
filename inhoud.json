@@ -114,16 +114,47 @@
     ]
   },
   "webshop": {
-    "intro": "Discover the From Tap to Trust water bottle. Take your tap water with you and refill on the go.",
+    "intro": "Everyday companions for your next refill. Choose your colour, find your favourite and take tap water along.",
     "producten": [
       {
         "id": "drinkfles",
-        "titel": "From Tap to Trust water bottle",
-        "tekst": "A refillable bottle for your everyday tap water, at home and on the go.",
-        "beeldPlaceholder": "Product photo of the water bottle",
+        "titel": "Everyday bottle",
+        "tekst": "A little companion for the desk, your bag and every refill in between. The starting point of the From Tap to Trust collection.",
+        "soort": "bottle", "categorie": "Bottles", "inhoud": "500 ml", "label": "Your everyday companion",
+        "kleuren": [{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"cream","naam":"Cloud white","hex":"#edf2fd"},{"id":"orange","naam":"Little orange","hex":"#EB5809"}],
+        "details": ["500 ml concept size", "Twist-cap design", "Designed around a daily refill routine"],
         "afbeelding": null,
-        "prijs": null,
-        "bestelLink": null
+        "prijs": 19.5
+      },
+      {
+        "id":"carry-bottle", "titel":"Carry bottle", "tekst":"For the longer way home. A roomier bottle concept for busy days, walks and a few extra sips.",
+        "soort":"bottle", "categorie":"Bottles", "inhoud":"750 ml", "label":"A little more water", "prijs":24.5,
+        "kleuren":[{"id":"ice","naam":"Soft blue","hex":"#9bb8ef"},{"id":"blue","naam":"Trust blue","hex":"#144bba"}],
+        "details":["750 ml concept size", "Larger everyday silhouette", "Twist-cap design"], "afbeelding":null
+      },
+      {
+        "id":"refill-cup", "titel":"Refill cup", "tekst":"Your desk has a new favourite. A compact cup concept for slow mornings and small refill breaks.",
+        "soort":"cup", "categorie":"Cups", "inhoud":"350 ml", "label":"For your little breaks", "prijs":14.5,
+        "kleuren":[{"id":"orange","naam":"Little orange","hex":"#EB5809"},{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"cream","naam":"Cloud white","hex":"#edf2fd"}],
+        "details":["350 ml concept size", "Compact lid-and-cup design", "Made for your refill ritual"], "afbeelding":null
+      },
+      {
+        "id":"bottle-loop", "titel":"Bottle loop", "tekst":"A small extra for your refill companion. This carry-loop concept adds a little colour to your daily routine.",
+        "soort":"loop", "categorie":"Extras", "inhoud":"One size", "label":"The little extra", "prijs":6.5,
+        "kleuren":[{"id":"orange","naam":"Little orange","hex":"#EB5809"},{"id":"blue","naam":"Trust blue","hex":"#144bba"}],
+        "details":["Carry-loop concept", "Pairs visually with the Everyday bottle", "Final fit and materials to be confirmed"], "afbeelding":null
+      },
+      {
+        "id":"daily-duo", "titel":"The daily duo", "tekst":"A bottle for the road and a cup for your desk. Two matching companions, one simple refill routine.",
+        "soort":"duo", "categorie":"Sets", "inhoud":"500 + 350 ml", "label":"Better together", "prijs":31.5,
+        "kleuren":[{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"cream","naam":"Cloud white","hex":"#edf2fd"}],
+        "details":["Everyday bottle + Refill cup concepts", "500 ml + 350 ml concept sizes", "Matching colour combination"], "afbeelding":null
+      },
+      {
+        "id":"big-refill", "titel":"Big refill bottle", "tekst":"More water, fewer interruptions. A generous bottle concept for a full day at your desk or out and about.",
+        "soort":"bottle", "categorie":"Bottles", "inhoud":"1 litre", "label":"Room for more", "prijs":29.5,
+        "kleuren":[{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"ice","naam":"Soft blue","hex":"#9bb8ef"}],
+        "details":["1 litre concept size", "Generous bottle silhouette", "Twist-cap design"], "afbeelding":null
       }
     ]
   },
