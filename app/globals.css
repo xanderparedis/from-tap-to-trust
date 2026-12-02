@@ -921,7 +921,7 @@ input::placeholder { color: var(--brand-blue); opacity: .76; }
     position: relative;
     display: grid;
     height: 5.5rem;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 0;
     padding: 0;
   }

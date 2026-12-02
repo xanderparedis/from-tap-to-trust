@@ -2,11 +2,23 @@
 
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { WaterMascot } from "./water-mascot";
 import { MascotChat } from "./mascot-chat";
 import type { GuideMessage } from "./mascot-chat";
 import { answerWebsiteQuestion } from "./mascot-knowledge";
+
+const dockQuery = "(max-width: 62rem)";
+function subscribeToDock(change: () => void) {
+  const media = window.matchMedia(dockQuery);
+  media.addEventListener("change", change);
+  return () => media.removeEventListener("change", change);
+}
+function dockSlot() {
+  return window.matchMedia(dockQuery).matches ? document.getElementById("dock-assistant-slot") : null;
+}
+const noDockOnServer = () => null;
 
 function welcome(): GuideMessage[] {
   const answer = answerWebsiteQuestion("");
@@ -14,6 +26,7 @@ function welcome(): GuideMessage[] {
 }
 
 export function MascotHelper() {
+  const dock = useSyncExternalStore(subscribeToDock, dockSlot, noDockOnServer);
   const pathname = usePathname();
   const [messages, setMessages] = useState<GuideMessage[]>(welcome);
   const [open, setOpen] = useState(false);
@@ -44,7 +57,7 @@ export function MascotHelper() {
     size.observe(button);
     alignWithButton();
     return () => size.disconnect();
-  }, []);
+  }, [dock]);
 
   const close = useCallback((restoreFocus = true) => {
     if (exitTimer.current !== null) window.clearTimeout(exitTimer.current);
@@ -98,6 +111,12 @@ export function MascotHelper() {
     if (exitTimer.current !== null) window.clearTimeout(exitTimer.current);
   }, []);
 
+  const launcherButton = <button ref={launcher} type="button" className="mascot-helper-launcher" aria-label={open && !closing ? "Close help" : "Open your water guide"}
+    title={open && !closing ? "Close help" : "Ask your water guide"} aria-expanded={open && !closing} aria-controls={open ? id : undefined} aria-haspopup="dialog" onClick={() => open && !closing ? close() : show()}>
+    <Image className="mascot-helper-symbol" src="/brand/water-symbol.svg" alt="" width={42} height={42} unoptimized />
+    {dock && <span className="dock-assistant-label">Guide</span>}
+  </button>;
+
   return (
     <aside ref={root} className="mascot-helper" data-closing={closing} aria-label={"From Tap to Trust help"}>
       {open && (
@@ -117,10 +136,7 @@ export function MascotHelper() {
           <div className="mascot-helper-window"><WaterMascot /></div>
         </div>
       )}
-      <button ref={launcher} type="button" className="mascot-helper-launcher" aria-label={open && !closing ? "Close help" : "Open your water guide"}
-        title={open && !closing ? "Close help" : "Ask your water guide"} aria-expanded={open && !closing} aria-controls={open ? id : undefined} aria-haspopup="dialog" onClick={() => open && !closing ? close() : show()}>
-        <Image className="mascot-helper-symbol" src="/brand/water-symbol.svg" alt="" width={42} height={42} unoptimized />
-      </button>
+      {dock ? createPortal(launcherButton, dock) : launcherButton}
     </aside>
   );
 }

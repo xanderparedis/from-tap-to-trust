@@ -31,7 +31,7 @@ function WaterTimer({ seconds }: { seconds: number }) {
   const clip = useId();
   return <div className="water-timer" role="timer" aria-label={Math.floor(seconds / 60) + " minutes " + seconds % 60 + " seconds remaining"}>
     <svg className="timer-drop" viewBox="0 0 200 260" aria-hidden="true"><defs><clipPath id={clip}><path d="M100 5 C85 55 18 105 18 170 C18 278 182 278 182 170 C182 105 115 55 100 5Z" /></clipPath></defs><g clipPath={"url(#" + clip + ")"}><rect width="200" height="260" fill="var(--brand-soft-blue)"/><g transform={"translate(0 " + (248 - fill * 2.25) + ")"}><path className="timer-wave-path" d="M-100 0 Q-50 -18 0 0 T100 0 T200 0 T300 0 V300 H-100Z" fill="var(--brand-blue)"/><path className="timer-wave-path timer-wave-back" d="M-100 6 Q-50 -12 0 6 T100 6 T200 6 T300 6 V300 H-100Z" fill="var(--brand-blue)" opacity=".4"/></g></g></svg>
-    <div className="timer-copy"><strong>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</strong><span>left for both photos</span></div>
+    <div className="timer-copy"><strong>{Math.floor(seconds / 60)}<span className="timer-colon">:</span>{String(seconds % 60).padStart(2, "0")}</strong><span>left for both photos</span></div>
   </div>;
 }
 export function TestFlow() {
