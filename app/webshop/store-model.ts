@@ -1,13 +1,30 @@
 export type StoreColour = { id: string; naam: string; hex: string };
 export type StoreProduct = {
-  id: string; titel: string; tekst: string; soort: "bottle" | "cup" | "loop" | "duo";
-  categorie: string; inhoud: string; label: string; prijs: number;
+  id: string; titel: string; tekst: string; soort: "bottle" | "test" | "infuser" | "bottle-test" | "complete";
+  categorie: string; inhoud: string; label: string; prijs: number | null;
+  bundel?: { productId: string; aantal: number; kortingPercentage: number }[];
   kleuren: StoreColour[]; details: string[]; afbeelding: { pad: string; alt: string } | null;
 };
 export type BagItem = { productId: string; colourId: string; quantity: number };
 export type StoreReview = { id: string; productId: string; name: string; rating: number; text: string; date: string };
-export const money = (cents: number) => new Intl.NumberFormat("en-BE", { style: "currency", currency: "EUR" }).format(cents / 100);
-export const price = (product: StoreProduct) => Math.round(product.prijs * 100);
+export const money = (cents: number | null) => cents === null ? "€XX,xx" : new Intl.NumberFormat("en-BE", { style: "currency", currency: "EUR" }).format(cents / 100);
+export function bundleParts(product: StoreProduct, products: StoreProduct[]) {
+  return (product.bundel ?? []).map(part => {
+    const item = products.find(candidate => candidate.id === part.productId);
+    if (!item || item.bundel) throw new Error("Bundle must reference a standalone product");
+    const original = item.prijs === null ? null : Math.round(item.prijs * 100) * part.aantal;
+    return { ...part, product: item, original, discounted: original === null ? null : Math.round(original * (1 - part.kortingPercentage / 100)) };
+  });
+}
+export function price(product: StoreProduct, products: StoreProduct[]): number | null {
+  if (!product.bundel) return product.prijs === null ? null : Math.round(product.prijs * 100);
+  const parts = bundleParts(product, products);
+  return parts.some(part => part.discounted === null) ? null : parts.reduce((sum, part) => sum + part.discounted!, 0);
+}
+export const lineTotal = (product: StoreProduct, quantity: number, products: StoreProduct[]) => {
+  const amount = price(product, products);
+  return amount === null ? null : amount * quantity;
+};
 export function normaliseBag(value: unknown, products: StoreProduct[]): BagItem[] {
   if (!Array.isArray(value)) return [];
   const result: BagItem[] = [];
@@ -24,7 +41,10 @@ export function normaliseBag(value: unknown, products: StoreProduct[]): BagItem[
 export function addToBag(bag: BagItem[], productId: string, colourId: string, quantity: number, products: StoreProduct[]) {
   return normaliseBag([...bag, { productId, colourId, quantity }], products);
 }
-export const bagTotal = (bag: BagItem[], products: StoreProduct[]) => bag.reduce((sum, item) => sum + price(products.find(product => product.id === item.productId)!) * item.quantity, 0);
+export function bagTotal(bag: BagItem[], products: StoreProduct[]): number | null {
+  const amounts = bag.map(item => lineTotal(products.find(product => product.id === item.productId)!, item.quantity, products));
+  return amounts.some(amount => amount === null) ? null : amounts.reduce<number>((sum, amount) => sum + amount!, 0);
+}
 export function normaliseReviews(value: unknown, products: StoreProduct[]): StoreReview[] {
   if (!Array.isArray(value)) return [];
   return value.filter((item): item is StoreReview => !!item && typeof item === "object" && products.some(product => product.id === item.productId) &&

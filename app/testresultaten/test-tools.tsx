@@ -29,7 +29,7 @@ export function ChlorineDemo() {
     const total = Number(data.get("total"));
 
     if (!Number.isFinite(free) || !Number.isFinite(total) || free < 0 || total < free) {
-      setError("In this demo, total chlorine cannot be lower than free chlorine. Check both input values.");
+      setError("Total chlorine cannot be lower than free chlorine. Check both input values.");
       return;
     }
 
@@ -40,7 +40,7 @@ export function ChlorineDemo() {
   return (
     <div className="panel">
       <h3>{"Try a sample result"}</h3>
-      <p>{"Enter fictional values to explore the result. The demo does not save your input."}</p>
+      <p>{"Enter fictional values to explore the result. Your input is not saved."}</p>
       <form className="test-form" onSubmit={showResult} onChange={() => { setResult(undefined); setError(""); }}>
         <label className="field"><span>{"Free chlorine (mg/L)"}</span>
           <input type="number" name="free" step="any" min="0" required defaultValue="0.05" />

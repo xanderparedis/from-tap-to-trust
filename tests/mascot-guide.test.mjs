@@ -53,11 +53,11 @@ test("reuses the actual FAQ text rather than inventing water answers", () => {
 });
 
 test("explains prototype limits for requests, location, shopping and appointments", () => {
-  assert.match(answer("There is no public tap near me").text, /demo.*does not send or save/s);
+  assert.match(answer("There is no public tap near me").text, /preview.*does not send or save/s);
   assert.match(answer("Is my request actually sent?").text, /does not send or save/);
   assert.match(answer("Find the nearest tap automatically").text, /does not automatically use your GPS/);
   assert.match(answer("Can I book a professional test here?").text, /does not arrange an appointment/);
-  assert.match(answer("Can I order a bottle?").text, /no real payments or deliveries/);
+  assert.match(answer("Can I order a bottle?").text, /sales are not open yet/);
   assert.match(answer("Is my water safe right now?").text, /can’t assess the safety/);
 });
 

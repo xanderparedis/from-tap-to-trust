@@ -74,7 +74,7 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
     <div className="centre-section-heading">
       <div><p className="centre-eyebrow">{section === "overview" ? "A LITTLE CLARITY, EVERY DAY" : "YOUR ACCOUNT CENTRE"}</p>
         <h2 ref={heading} tabIndex={-1}>{sections.find(([id]) => id === section)?.[1]}</h2></div>
-      <span className="centre-status"><span aria-hidden="true" />{signedIn ? demo ? "Demo account" : "Signed in" : "Exploring as a guest"}</span>
+      <span className="centre-status"><span aria-hidden="true" />{signedIn ? "Signed in" : "Exploring as a guest"}</span>
     </div>
 
     <section id="centre-overview" hidden={section !== "overview"} aria-label="Overview" className="centre-view">

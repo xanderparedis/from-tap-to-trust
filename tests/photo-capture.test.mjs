@@ -91,11 +91,11 @@ test('camera failure has an explicit demo confirmation without claiming a real p
   try {
     env.render(props); await flush();
     let ui = env.render(props);
-    ui.find(node => node.props.children === 'Continue with a demo photo').props.onClick();
+    ui.find(node => node.props.children === 'Continue with a sample photo').props.onClick();
     ui = env.render(props);
     assert.equal(props.photo.file, null);
     assert.equal(props.photo.preview, null);
-    assert.ok(ui.some(node => node.props.children === 'Demo PHOTO 1 selected'));
+    assert.ok(ui.some(node => node.props.children === 'Sample PHOTO 1 selected'));
     assert.ok(!ui.some(node => node.props.alt === 'Captured PHOTO 1'));
   } finally { env.cleanup(); }
 });

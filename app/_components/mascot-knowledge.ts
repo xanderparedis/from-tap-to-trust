@@ -24,19 +24,19 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   request: {
     topic: "request", keywords: "request suggest suggestion submit submitted aanvraag aanvragen ingediend missing ontbreekt neighbourhood neighborhood",
-    text: "Below the map, you’ll find “No public tap near you?”. Enter a street and house number, postcode and municipality, then choose “Request a public tap”. This is a demo: it displays a confirmation, but does not send or save your address or arrange a new tap.",
+    text: "Below the map, you’ll find “No public tap near you?”. Enter a street and house number, postcode and municipality, then choose “Preview a tap request”. This displays a preview, but does not send or save your address or arrange a new tap.",
     links: [{ href: "/kaart#refill-request-title", label: "Suggest a refill location" }],
     suggestions: ["Is my request actually sent?", "Where are the existing refill points?"],
   },
   tests: {
     topic: "tests", keywords: "test tests testing results result uitslag uitslagen testen thuistest zelfcheck resultaten meting proef proeven",
-    text: "My tests has two options: a chlorine demo to compare sample measurements with taste and smell, and a five-question lead self-check about your home and pipes. The chlorine demo uses fictional values; the lead self-check gives an indication, not a measurement of lead in your water.",
-    links: [{ href: "/testresultaten#chloor", label: "Try the chlorine demo" }, { href: "/testresultaten#lood", label: "Start the lead self-check" }],
-    suggestions: ["How does the chlorine demo work?", "How do I check for lead pipes?"],
+    text: "My tests has two options: a chlorine example to compare sample measurements with taste and smell, and a five-question lead self-check about your home and pipes. The chlorine example uses fictional values; the lead self-check gives an indication, not a measurement of lead in your water.",
+    links: [{ href: "/testresultaten#chloor", label: "Explore a chlorine example" }, { href: "/testresultaten#lood", label: "Start the lead self-check" }],
+    suggestions: ["How does the chlorine example work?", "How do I check for lead pipes?"],
   },
   chlorine: {
     topic: "chlorine", keywords: "chlorine chloor dpd cuvette cuvet measurement demo free total combined vrij totaal gebonden",
-    text: "Start with your kit code and follow the preparation on the kit. Take PHOTO 1 with DPD1 and PHOTO 2 with DPD3, then describe your experience with the sliders. After the thank-you screen, open your results. The prototype generates example values, not a camera measurement, and does not establish whether your water is safe to drink.",
+    text: "Start with your kit code and follow the preparation on the kit. Take PHOTO 1 with DPD1 and PHOTO 2 with DPD3, then describe your experience with the sliders. After the thank-you screen, open your results. The app generates example values, not a camera measurement, and does not establish whether your water is safe to drink.",
     links: [{ href: "/testresultaten/start", label: "Open the chlorine test" }],
     suggestions: ["Why is chlorine added?", "Does a chlorine smell mean there is too much chlorine?"],
   },
@@ -48,8 +48,8 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   shop: {
     topic: "shop", keywords: "shop webshop buy order bottle price cost bestellen kopen drinkfles prijs kost delivery shipping verzenden levering",
-    text: "The shop is a school prototype with bottle, cup and accessory concepts, example prices, colour choices and a shopping bag. You can complete a demo checkout, but no real payments or deliveries take place. Your bag and prototype reviews stay in this browser.",
-    links: [{ href: "/webshop", label: "View the water bottle" }], suggestions: ["Where can I refill my bottle?"],
+    text: "The shop has the Dopper x Tap Bottle, Tap Self-Test, Tap Infuser, a bottle-and-test bundle with 50% off the self-test, and The Complete Tap Kit with all three. Prices are coming soon. You can build a shopping bag and preview checkout; sales are not open yet. Your bag and reviews stay in this browser.",
+    links: [{ href: "/webshop", label: "Explore the collection" }], suggestions: ["Where can I refill my bottle?"],
   },
   tips: {
     topic: "tips", keywords: "grandmother grandma grandmothers oma grootmoeder tips tricks karaf lemon citroen chilled",
@@ -111,7 +111,7 @@ export function answerWebsiteQuestion(question: string, pathname = "/", previous
   if (/\b(no|not|missing|without|geen|ontbreekt)\b.{0,45}\b(tap|fountain|refill|tappunt|kraan|kraantje)\b|\b(request|aanvraag|ingediend|aangevraagd)\b/.test(text)) return reply("request");
   if (/\b(book|booking|appointment|afspraak|boeken)\b/.test(text)) return reply("lead");
   if (/\b(safe|veilig|drinkbaar)\b/.test(text) && /right now|my (home|house|tap|water)|mijn (huis|woning|water)|op dit moment/.test(text)) return {
-    topic: "contact", text: "I can explain the website’s information, but I can’t assess the safety of water from your own tap. Check your water company’s local information and use the Contact page for a concern about your home. The home-test demos do not establish whether water is safe to drink.",
+    topic: "contact", text: "I can explain the website’s information, but I can’t assess the safety of water from your own tap. Check your water company’s local information and use the Contact page for a concern about your home. The sample home-test results do not establish whether water is safe to drink.",
     links: [{ href: "/contact#water-test", label: "Contact your water company" }, { href: "/veelgestelde-vragen#veiligheid", label: "Read about safety and quality" }], suggestions: ["How can I test my water?"],
   };
   if (/\b(here|this page|hier|deze pagina)\b/.test(text) && /\b(do|find|help|kan|vind|hulp)\b/.test(text)) {

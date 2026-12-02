@@ -114,47 +114,190 @@
     ]
   },
   "webshop": {
-    "intro": "Everyday companions for your next refill. Choose your colour, find your favourite and take tap water along.",
+    "intro": "Your bottle. Your water. Your little ritual. Explore the Dopper x Tap Bottle, our self-test and the infuser — separately or together.",
     "producten": [
       {
-        "id": "drinkfles",
-        "titel": "Everyday bottle",
-        "tekst": "A little companion for the desk, your bag and every refill in between. The starting point of the From Tap to Trust collection.",
-        "soort": "bottle", "categorie": "Bottles", "inhoud": "500 ml", "label": "Your everyday companion",
-        "kleuren": [{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"cream","naam":"Cloud white","hex":"#edf2fd"},{"id":"orange","naam":"Little orange","hex":"#EB5809"}],
-        "details": ["500 ml concept size", "Twist-cap design", "Designed around a daily refill routine"],
-        "afbeelding": null,
-        "prijs": 19.5
+        "id": "dopper-tap-bottle",
+        "titel": "Dopper x Tap Bottle",
+        "tekst": "A refill companion for your everyday routine. Take tap water with you, from your desk to your next adventure.",
+        "soort": "bottle",
+        "categorie": "Bottles",
+        "inhoud": "1 bottle",
+        "label": "Your everyday refill",
+        "prijs": null,
+        "kleuren": [
+          {
+            "id": "blue",
+            "naam": "Trust blue",
+            "hex": "#144bba"
+          },
+          {
+            "id": "cream",
+            "naam": "Cloud white",
+            "hex": "#edf2fd"
+          },
+          {
+            "id": "orange",
+            "naam": "Little orange",
+            "hex": "#EB5809"
+          }
+        ],
+        "details": [
+          "One Dopper x Tap Bottle",
+          "Self-test and infuser sold separately or in a bundle",
+          "A companion for everyday refills"
+        ],
+        "afbeelding": null
       },
       {
-        "id":"carry-bottle", "titel":"Carry bottle", "tekst":"For the longer way home. A roomier bottle concept for busy days, walks and a few extra sips.",
-        "soort":"bottle", "categorie":"Bottles", "inhoud":"750 ml", "label":"A little more water", "prijs":24.5,
-        "kleuren":[{"id":"ice","naam":"Soft blue","hex":"#9bb8ef"},{"id":"blue","naam":"Trust blue","hex":"#144bba"}],
-        "details":["750 ml concept size", "Larger everyday silhouette", "Twist-cap design"], "afbeelding":null
+        "id": "self-test",
+        "titel": "Tap Self-Test",
+        "tekst": "Get to know your tap water with our chlorine self-test. Follow the kit instructions and explore the guided experience in the app.",
+        "soort": "test",
+        "categorie": "Self-tests",
+        "inhoud": "1 self-test",
+        "label": "Get to know your water",
+        "prijs": null,
+        "kleuren": [
+          {
+            "id": "blue",
+            "naam": "Trust blue",
+            "hex": "#144bba"
+          }
+        ],
+        "details": [
+          "One chlorine self-test kit",
+          "Guided PHOTO 1 and PHOTO 2 flow in the app",
+          "The app currently shows simulated results, not a camera measurement",
+          "This is not a full drinking-water safety test"
+        ],
+        "afbeelding": null
       },
       {
-        "id":"refill-cup", "titel":"Refill cup", "tekst":"Your desk has a new favourite. A compact cup concept for slow mornings and small refill breaks.",
-        "soort":"cup", "categorie":"Cups", "inhoud":"350 ml", "label":"For your little breaks", "prijs":14.5,
-        "kleuren":[{"id":"orange","naam":"Little orange","hex":"#EB5809"},{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"cream","naam":"Cloud white","hex":"#edf2fd"}],
-        "details":["350 ml concept size", "Compact lid-and-cup design", "Made for your refill ritual"], "afbeelding":null
+        "id": "infuser",
+        "titel": "Tap Infuser",
+        "tekst": "A little room for your favourite flavours. Add fruit or herbs to your refill routine with this infuser for the Dopper x Tap Bottle.",
+        "soort": "infuser",
+        "categorie": "Infusers",
+        "inhoud": "1 infuser",
+        "label": "A little extra flavour",
+        "prijs": null,
+        "kleuren": [
+          {
+            "id": "orange",
+            "naam": "Little orange",
+            "hex": "#EB5809"
+          },
+          {
+            "id": "blue",
+            "naam": "Trust blue",
+            "hex": "#144bba"
+          }
+        ],
+        "details": [
+          "One fruit-and-herb infuser",
+          "For fruit and herbs in your refill routine",
+          "Bottle and self-test not included",
+          "Adds flavour; does not filter or purify water"
+        ],
+        "afbeelding": null
       },
       {
-        "id":"bottle-loop", "titel":"Bottle loop", "tekst":"A small extra for your refill companion. This carry-loop concept adds a little colour to your daily routine.",
-        "soort":"loop", "categorie":"Extras", "inhoud":"One size", "label":"The little extra", "prijs":6.5,
-        "kleuren":[{"id":"orange","naam":"Little orange","hex":"#EB5809"},{"id":"blue","naam":"Trust blue","hex":"#144bba"}],
-        "details":["Carry-loop concept", "Pairs visually with the Everyday bottle", "Final fit and materials to be confirmed"], "afbeelding":null
+        "id": "bottle-test-bundle",
+        "titel": "Bottle + Self-Test",
+        "tekst": "Your refill companion and a closer look at your water. Pair the Dopper x Tap Bottle with a self-test and get 50% off the self-test.",
+        "soort": "bottle-test",
+        "categorie": "Bundles",
+        "inhoud": "1 bottle + 1 self-test",
+        "label": "50% off the self-test",
+        "prijs": null,
+        "kleuren": [
+          {
+            "id": "blue",
+            "naam": "Trust blue",
+            "hex": "#144bba"
+          },
+          {
+            "id": "cream",
+            "naam": "Cloud white",
+            "hex": "#edf2fd"
+          },
+          {
+            "id": "orange",
+            "naam": "Little orange",
+            "hex": "#EB5809"
+          }
+        ],
+        "bundel": [
+          {
+            "productId": "dopper-tap-bottle",
+            "aantal": 1,
+            "kortingPercentage": 0
+          },
+          {
+            "productId": "self-test",
+            "aantal": 1,
+            "kortingPercentage": 50
+          }
+        ],
+        "details": [
+          "One Dopper x Tap Bottle",
+          "One Tap Self-Test at 50% off its standalone price",
+          "The bottle is charged at its standalone price",
+          "The discount applies to the self-test in this bundle only"
+        ],
+        "afbeelding": null
       },
       {
-        "id":"daily-duo", "titel":"The daily duo", "tekst":"A bottle for the road and a cup for your desk. Two matching companions, one simple refill routine.",
-        "soort":"duo", "categorie":"Sets", "inhoud":"500 + 350 ml", "label":"Better together", "prijs":31.5,
-        "kleuren":[{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"cream","naam":"Cloud white","hex":"#edf2fd"}],
-        "details":["Everyday bottle + Refill cup concepts", "500 ml + 350 ml concept sizes", "Matching colour combination"], "afbeelding":null
-      },
-      {
-        "id":"big-refill", "titel":"Big refill bottle", "tekst":"More water, fewer interruptions. A generous bottle concept for a full day at your desk or out and about.",
-        "soort":"bottle", "categorie":"Bottles", "inhoud":"1 litre", "label":"Room for more", "prijs":29.5,
-        "kleuren":[{"id":"blue","naam":"Trust blue","hex":"#144bba"},{"id":"ice","naam":"Soft blue","hex":"#9bb8ef"}],
-        "details":["1 litre concept size", "Generous bottle silhouette", "Twist-cap design"], "afbeelding":null
+        "id": "complete-kit",
+        "titel": "The Complete Tap Kit",
+        "tekst": "Meet your whole refill routine in one kit: the Dopper x Tap Bottle, a self-test and the infuser. Get curious, add your own flavour and take it along.",
+        "soort": "complete",
+        "categorie": "Bundles",
+        "inhoud": "Bottle + self-test + infuser",
+        "label": "The complete experience",
+        "prijs": null,
+        "kleuren": [
+          {
+            "id": "blue",
+            "naam": "Trust blue",
+            "hex": "#144bba"
+          },
+          {
+            "id": "cream",
+            "naam": "Cloud white",
+            "hex": "#edf2fd"
+          },
+          {
+            "id": "orange",
+            "naam": "Little orange",
+            "hex": "#EB5809"
+          }
+        ],
+        "bundel": [
+          {
+            "productId": "dopper-tap-bottle",
+            "aantal": 1,
+            "kortingPercentage": 0
+          },
+          {
+            "productId": "self-test",
+            "aantal": 1,
+            "kortingPercentage": 0
+          },
+          {
+            "productId": "infuser",
+            "aantal": 1,
+            "kortingPercentage": 0
+          }
+        ],
+        "details": [
+          "One Dopper x Tap Bottle",
+          "One Tap Self-Test",
+          "One Tap Infuser",
+          "All three products in one complete kit"
+        ],
+        "afbeelding": null
       }
     ]
   },

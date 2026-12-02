@@ -19,7 +19,7 @@ export function RefillRequest() {
       <div className="refill-request-copy">
         <span className="tile-icon"><AppIcon name="map" /></span>
         <h2 id="refill-request-title">No public tap near you?</h2>
-        <p>Let’s change that. Enter your address and help us bring a refill point to your neighbourhood.</p>
+        <p>Explore a possible location for a refill point in your neighbourhood.</p>
       </div>
       <div className="refill-request-content">
         <form className="refill-request-form" onSubmit={submit} hidden={submitted}>
@@ -38,11 +38,11 @@ export function RefillRequest() {
             <input name="city" autoComplete="address-level2" required maxLength={100}
               pattern=".*\S.*" placeholder="E.g. Antwerp" />
           </label>
-          <button className="button refill-request-submit" type="submit">Request a public tap</button>
+          <button className="button refill-request-submit" type="submit">Preview a tap request</button>
         </form>
         <div className="refill-request-confirmation" role="status" aria-live="polite" aria-atomic="true">
           {submitted && <div className="motion-reveal">
-            <p className="refill-request-success">Your request has been submitted!</p>
+            <p className="refill-request-success">Your suggested location has been previewed.</p>
             <p>Thank you for helping us imagine more places to refill.</p>
             <button className="text-link" type="button" onClick={() => {
               setSubmitted(false);
@@ -50,7 +50,7 @@ export function RefillRequest() {
             }}>Suggest another location</button>
           </div>}
         </div>
-        <p id="refill-request-note" className="refill-request-note">Demo only. Your address is not sent or saved.</p>
+        <p id="refill-request-note" className="refill-request-note">Your address is not sent or saved.</p>
       </div>
     </section>
   );

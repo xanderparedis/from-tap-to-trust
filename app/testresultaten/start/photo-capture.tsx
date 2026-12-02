@@ -58,8 +58,8 @@ export function PhotoCapture({ active, number, photo, onPhoto }: {
       </div>}
     </div>
     <p className="capture-hint">Make sure to take a clear picture.</p>
-    {photo && <div className="capture-confirmation" role="status"><strong>{photo.file ? "PHOTO " + number + " captured" : "Demo PHOTO " + number + " selected"}</strong><span>{photo.file ? "Check the still frame before continuing." : "This is a demo, not a camera capture."}</span></div>}
+    {photo && <div className="capture-confirmation" role="status"><strong>{photo.file ? "PHOTO " + number + " captured" : "Sample PHOTO " + number + " selected"}</strong><span>{photo.file ? "Check the still frame before continuing." : "Sample selected; no camera photo was taken."}</span></div>}
     <div className="capture-actions">{reviewing ? <button className="text-link" onClick={() => setReview(null)}>Retake PHOTO {number}</button> : <><button className="shutter-button" disabled={status !== "live" || processing} onClick={capture} aria-label={"Take PHOTO " + number}><span /></button><span>{processing ? "Capturing…" : "Include the cuvette and reference card"}</span>{photo?.preview && <button className="text-link" onClick={() => setReview(photo)}>Review photo</button>}</>}</div>
-    {status === "error" && <button className="text-link camera-demo" onClick={() => onPhoto({ file: null, preview: null, time: Date.now() })}>Continue with a demo photo</button>}
+    {status === "error" && <button className="text-link camera-demo" onClick={() => onPhoto({ file: null, preview: null, time: Date.now() })}>Continue with a sample photo</button>}
   </div>;
 }

@@ -25,13 +25,29 @@
 .impact-method p { margin-top: 1rem; }
 .impact-method > a { display: inline-block; margin-top: 1rem; }
 .impact-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
-.impact-settings label { display: grid; gap: .4rem; }
-.impact-settings input { min-width: 0; width: 100%; min-height: 2.7rem; padding: .6rem; border: 1px solid var(--brand-soft-blue); border-radius: .5rem; color: var(--brand-blue); background: var(--brand-paper); }
+.impact-settings > div { padding: .9rem 0; border-bottom: 1px solid #edf2fd40; }
+.impact-settings dt { font-size: .75rem; opacity: .8; }
+.impact-settings dd { margin-top: .3rem; font: 700 1.15rem var(--brand-heading); }
 .impact-open { display: none; }
-.impact-results { padding: clamp(1.4rem,3vw,2.4rem); background: var(--brand-paper); color: var(--brand-blue); }
-.impact-bottle-count { font-size: 1rem; margin: 1.2rem 0 1.5rem; max-width: 28ch; }
+.impact-results { padding: 0; color: var(--brand-paper); }
+.impact-results-label { text-align: center; }
+.impact-water-vessel { position: relative; isolation: isolate; overflow: hidden; width: min(100%,18rem); aspect-ratio: 1; margin: 1.6rem auto; border: 2px solid #edf2fd80; border-radius: 47% 53% 51% 49% / 52% 47% 53% 48%; background: #edf2fd0b; }
+.impact-water-fill { position: absolute; bottom: 0; inset-inline: 0; height: var(--impact-depth); background: #3a70cb; }
+.impact-water-fill[data-empty] { opacity: 0; }
+.impact-water-fill .water-surface { --wave-height: 2.8rem; }
+.impact-water-fill .water-surface-front { fill: #3a70cb; }
+.impact-water-fill .water-surface-back { fill: #89abe6; }
+.impact-water-fill > i { position: absolute; bottom: 1rem; left: 20%; width: .7rem; aspect-ratio: 1; border-radius: 50%; border: 1px solid #edf2fd66; }
+.impact-water-fill > i:nth-of-type(2) { left: 77%; bottom: 3rem; width: .4rem; }
+.impact-water-fill > i:nth-of-type(3) { left: 65%; bottom: 1.7rem; width: .9rem; }
+.impact-water-value { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1; text-align: center; }
+.impact-water-value > strong { font: 700 clamp(3rem,6vw,4.7rem)/1 var(--brand-heading); letter-spacing: -.05em; }
+.impact-water-value > strong > span { font-size: 1.5rem; margin-left: .3rem; }
+.impact-water-value > span { font-size: .85rem; margin-top: .6rem; }
+.impact-water-glint { position: absolute; top: 16%; left: 10%; width: .45rem; height: 23%; border-radius: 100%; background: #edf2fd3d; rotate: 18deg; }
+.impact-bottle-count { font-size: 1rem; margin: 1.2rem auto 1.8rem; max-width: 29ch; text-align: center; }
 .impact-result-bars { display: grid; gap: 1.4rem; }
-.impact-result-bars > div { display: flex; gap: 1rem; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--brand-soft-blue); }
+.impact-result-bars > div { display: flex; gap: 1rem; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid #edf2fd40; }
 .impact-result-bars > div > span { max-width: 17ch; font-size: .9rem; }
 .impact-result-bars strong { flex: none; font: 700 clamp(1.8rem,3vw,2.7rem)/1 var(--brand-heading); letter-spacing: -.04em; }
 .impact-result-bars small { font-size: .9rem; }
@@ -44,4 +60,8 @@
   .impact-result-bars strong { font-size: 2.1rem; }
   .impact-result-bars > div > span { font-size: .8rem; }
 }
-@media(prefers-reduced-motion:no-preference) { .impact-liquid-range i::after { animation: impact-water 3s ease-in-out infinite alternate; } @keyframes impact-water { to { translate: .7rem .2rem; rotate: -2deg; } } }
+@media(prefers-reduced-motion:no-preference) {
+  .impact-liquid-range i::after { animation: impact-water 3s ease-in-out infinite alternate; }
+  .impact-water-fill { transition: height .75s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
+  @keyframes impact-water { to { translate: .7rem .2rem; rotate: -2deg; } }
+}

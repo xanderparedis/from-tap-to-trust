@@ -10,7 +10,7 @@ function readAccounts(): DemoAccount[] {
   if (!Array.isArray(records) || records.some((record) => !record || typeof record.email !== "string" ||
     typeof record.salt !== "string" || !/^[a-f0-9]{32}$/.test(record.salt) ||
     typeof record.digest !== "string" || !/^[a-f0-9]{64}$/.test(record.digest))) {
-    throw new Error("Your local demo accounts could not be read. Check your browser storage.");
+    throw new Error("Your local accounts could not be read. Check your browser storage.");
   }
   return records;
 }
@@ -39,11 +39,11 @@ export async function demoAuthenticate(form: FormData, register: boolean) {
   const accounts = readAccounts();
   const existing = accounts.find((account) => account.email === input.email);
   if (register) {
-    if (existing) throw new Error("A demo account for this email address already exists here. Choose Sign in.");
+    if (existing) throw new Error("An account for this email address already exists here. Choose Sign in.");
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
     const account = { email: input.email, salt, digest: await digest(input.password, salt) };
     const latest = readAccounts();
-    if (latest.some((item) => item.email === input.email)) throw new Error("This demo account already exists. Choose Sign in.");
+    if (latest.some((item) => item.email === input.email)) throw new Error("This account already exists. Choose Sign in.");
     localStorage.setItem(ACCOUNTS, JSON.stringify([...latest, account]));
   } else if (!existing || await digest(input.password, existing.salt) !== existing.digest) {
     throw new Error("The email address or password is incorrect.");

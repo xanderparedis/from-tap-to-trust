@@ -38,6 +38,14 @@
 .store-card-image > img { width: 100%; height: 100%; object-fit: cover; }
 .store-product-label { position: absolute; z-index: 1; left: 1rem; top: 1rem; max-width: calc(100% - 2rem); font: 700 .7rem/1.2 var(--brand-heading); padding: .35rem .65rem; background: var(--brand-paper); border-radius: 1rem; }
 .store-card-copy { padding-top: 1rem; }
+.store-bundle-contents { margin-block: 1rem; padding: 1rem; background: var(--brand-soft-blue); border-radius: .7rem; font-size: .8rem; }
+.store-bundle-contents > p:first-child { font: 700 .85rem var(--brand-heading); margin-bottom: .6rem; }
+.store-bundle-contents ul { display: grid; gap: .5rem; }
+.store-bundle-contents li { display: flex; justify-content: space-between; gap: .7rem; align-items: baseline; }
+.store-bundle-contents li strong { color: var(--brand-accent); white-space: nowrap; }
+.store-bundle-contents .store-bundle-offer { margin-top: .7rem; font-size: .75rem; }
+.store-bundle-contents.is-compact { padding: .8rem; font-size: .72rem; }
+.store-bundle-contents.is-compact .store-bundle-offer { font-size: .68rem; }
 .store-meta { font-size: .72rem; margin-bottom: .35rem; }
 .store-card-title { display: flex; gap: .5rem; align-items: start; justify-content: space-between; }
 .store-card-title h3 { font-size: 1.45rem; letter-spacing: -.025em; }

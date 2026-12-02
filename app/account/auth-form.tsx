@@ -67,17 +67,17 @@ export function AuthForm({ demo }: { demo: boolean }) {
   const email = session !== "loading" && session !== "storage-unavailable" ? session : null;
   const [storageError, setStorageError] = useState(false);
 
-  if (demo && session === "loading") return <p role="status">{"Loading your demo account…"}</p>;
+  if (demo && session === "loading") return <p role="status">{"Loading your account…"}</p>;
 
   return (
     <div>
       {demo && <div className="account-unavailable account-demo-notice">
-        <strong>{"Local demo"}</strong>
-        <p>{"Your account stays in this browser only. No verification email is sent. Use a test password that you do not use anywhere else."}</p>
+        <strong>{"On this device"}</strong>
+        <p>{"Your account stays in this browser only. No verification email is sent. Use a unique password for this account."}</p>
       </div>}
-      {(storageError || session === "storage-unavailable") && <p className="account-message" role="alert">{"Your browser storage is unavailable. Allow local storage to use a demo account."}</p>}
+      {(storageError || session === "storage-unavailable") && <p className="account-message" role="alert">{"Your browser storage is unavailable. Allow local storage to use your account."}</p>}
       {demo && email ? <div className="account-demo-profile">
-        <span className="account-badge">{"Signed in with a demo account"}</span>
+        <span className="account-badge">{"Signed in on this device"}</span>
         <h3>{"Welcome to From Tap to Trust"}</h3>
         <p className="account-email">{email}</p>
         <p role="status">{"You are signed in. In future, you will be able to save your own test results here."}</p>
