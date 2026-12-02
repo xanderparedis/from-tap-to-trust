@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test:mascot": "node --test tests/water-mascot.test.mjs",
     "test:auth": "node --test tests/account-auth.test.mjs",
+    "test:camera": "node --test tests/photo-capture.test.mjs",
     "test:personal": "node --experimental-strip-types --test tests/personal-storage.test.mjs"
   },
   "dependencies": {

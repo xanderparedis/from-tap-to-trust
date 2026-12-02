@@ -29,6 +29,11 @@
 .capture-space[hidden] { display: none; }
 .capture-window { position: relative; aspect-ratio: 4/3; background: var(--brand-soft-blue); border-radius: 1.6rem 1.2rem 1.8rem 1.1rem; overflow: hidden; }
 .capture-window video { width: 100%; height: 100%; object-fit: cover; }
+.capture-still { position: absolute; inset: 0; background: var(--brand-soft-blue); z-index: 1; }
+.capture-still img { object-fit: cover; }
+.capture-still > span { position: absolute; inset: auto 1rem 1rem; text-align: center; padding: .6rem; border-radius: .8rem; background: var(--brand-paper); font: 700 1rem var(--brand-heading); }
+.capture-confirmation { display: grid; gap: .2rem; text-align: center; padding: .8rem 1rem; margin-bottom: 1rem; border-radius: 1rem; background: var(--brand-soft-blue); }
+.capture-confirmation span { font-size: .8rem; }
 .capture-label { position: absolute; top: 1rem; left: 1rem; padding: .35rem .7rem; border-radius: 1rem; background: var(--brand-paper); font: 700 .75rem var(--brand-heading); }
 .capture-guide { position: absolute; inset: 20% 18%; border: 2px solid #ffffffb3; border-radius: 1rem; pointer-events: none; }
 .camera-message { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .5rem; text-align: center; padding: 3rem 2rem; background: var(--brand-soft-blue); font-size: .9rem; }
@@ -52,20 +57,29 @@
 .experience-answer { display: flex; gap: 1rem; align-items: center; }
 .experience-answer > span:last-child { display: grid; gap: .2rem; font-size: .8rem; }
 .experience-answer strong { font: 700 1.2rem var(--brand-heading); }
-.feeling-bubble { display: block; width: 4rem; height: 4rem; border-radius: 47% 53% 61% 39%; color: var(--brand-paper); background: var(--brand-blue); }
-.feeling-bubble svg { width: 100%; height: 100%; fill: currentColor; }
-.experience-question input[type=range] { appearance: none; width: 100%; height: .8rem; padding: 0; border: 0; border-radius: 2rem; background: linear-gradient(to right,var(--brand-blue) var(--range-fill),var(--brand-paper) var(--range-fill)); cursor: pointer; }
-.experience-question input::-webkit-slider-thumb { appearance: none; width: 2rem; height: 2rem; border: 5px solid var(--brand-paper); border-radius: 47% 53% 52% 48%; background: var(--brand-blue); box-shadow: 0 3px 12px #144bba33; }
-.experience-question input::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 5px solid var(--brand-paper); border-radius: 50%; background: var(--brand-blue); }
+.feeling-bubble { display: block; flex: none; width: 4.7rem; height: 4.7rem; color: var(--brand-paper); }
+.feeling-bubble svg { width: 100%; height: 100%; overflow: visible; }
+.feeling-shape { fill: var(--brand-blue); }
+.feeling-face { fill: currentColor; }
+.liquid-slider { position: relative; display: block; height: 2.8rem; }
+.liquid-track { position: absolute; inset: .8rem 0; border-radius: 2rem; background: var(--brand-paper); overflow: hidden; box-shadow: inset 0 2px 6px #144bba12; }
+.liquid-fill { display: block; position: relative; width: var(--range-fill); height: 100%; overflow: hidden; background: #144bba33; border-radius: inherit; }
+.liquid-fill svg { position: absolute; inset: 0 auto 0 -25%; width: 150%; height: 100%; max-width: none; fill: var(--brand-blue); }
+.liquid-fill::after { content: ""; position: absolute; width: .3rem; height: .3rem; right: 20%; top: 55%; border-radius: 50%; background: var(--brand-paper); opacity: .6; }
+.experience-question input[type=range] { position: absolute; inset: 0; appearance: none; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 2rem; background: transparent; cursor: pointer; touch-action: pan-y; }
+.experience-question input::-webkit-slider-thumb { appearance: none; width: 2.8rem; height: 2.8rem; border: 7px solid var(--brand-paper); border-radius: 48% 52% 58% 42%; background: var(--brand-blue); box-shadow: 0 3px 12px #144bba33; }
+.experience-question input::-moz-range-thumb { width: 2rem; height: 2rem; border: 7px solid var(--brand-paper); border-radius: 48% 52% 58% 42%; background: var(--brand-blue); }
 .range-labels { display: flex; justify-content: space-between; font-size: .75rem; }
-.flow-stage-5 { padding-bottom: 0; }
-.flow-thanks { text-align: center; margin: 3rem auto 0; }
+.flow-stage-5 { padding-bottom: 0; display: flex; flex-direction: column; }
+.flow-thanks { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; margin: 2rem 0 0; }
 .thanks-kicker { font: 700 .75rem var(--brand-heading); letter-spacing: .12em; }
 .flow-thanks h2 { font-size: clamp(3rem,7vw,6rem); max-width: 48rem; margin: 1.4rem auto; }
 .flow-thanks > p { margin-inline: auto; }
 .flow-thanks .flow-small { margin-top: 1.5rem; }
-.water-results-button { position: relative; isolation: isolate; display: block; width: 100vw; min-height: 12rem; margin: 3rem 0 0 calc(50% - 50vw); padding: 3rem 1rem 1rem; background: var(--brand-blue); color: var(--brand-paper); border-radius: 48% 52% 0 0 / 30% 25% 0 0; font: 700 clamp(1.4rem,3vw,2rem) var(--brand-heading); cursor: pointer; }
-.water-results-button::before { content: ""; position: absolute; z-index: -1; inset: -1rem -1px 0; border-radius: 45% 55% 0 0 / 25% 32% 0 0; background: var(--brand-blue); }
+.water-results-button { position: relative; isolation: isolate; flex: 1; display: grid; place-items: center; align-self: center; width: 100vw; min-height: clamp(12rem,30svh,22rem); margin: 5rem 0 0; padding: 2rem 1rem calc(2rem + var(--dock-space,0px)); background: var(--brand-blue); color: var(--brand-paper); border: 0; border-radius: 0; font: 700 clamp(1.4rem,3vw,2rem) var(--brand-heading); cursor: pointer; }
+.water-results-button .water-surface { --wave-height: clamp(4rem,9vw,7rem); }
+body[data-test-thanks] .site-footer { margin-top: 0; }
+body[data-test-thanks] .footer-water { display: none; }
 .water-results-button > span { display: flex; justify-content: center; align-items: center; gap: 1.5rem; }
 .chlorine-results { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow-y: auto; background: var(--brand-blue); color: var(--brand-paper); }
 .chlorine-results::backdrop { background: var(--brand-blue); }
@@ -95,7 +109,6 @@
   .reagent-steps { display: block; font-size: .85rem; }
   .reagent-steps li { display: block; margin-top: .7rem; }
   .reagent-steps li::before { margin-right: .4rem; }
-  .water-results-button { min-height: 9rem; }
   .result-bubbles { gap: .6rem; margin-top: 2rem; }
   .result-bubble { width: 9rem; }
   .result-bubble:nth-child(2) { transform: none; }
@@ -105,12 +118,18 @@
 @media (prefers-reduced-motion:no-preference) {
   .timer-wave-path { animation: surface-wave 3s ease-in-out infinite alternate; }
   .timer-wave-back { animation-direction: alternate-reverse; }
-  .water-results-button { animation: water-rise .8s cubic-bezier(.2,.8,.2,1) both; }
-  .water-results-button::before { animation: timer-wave 4s ease-in-out infinite alternate; }
+  .water-results-button { animation: water-arrive .7s ease-out both; }
   .chlorine-results[open] { animation: results-rise .6s cubic-bezier(.2,.8,.2,1) both; }
-  .feeling-bubble { transition: border-radius .3s ease, transform .3s ease; }
-  @keyframes timer-wave { from { transform: translateX(-2%) rotate(-2deg); } to { transform: translateX(2%) rotate(2deg); } }
-  @keyframes water-rise { from { opacity: 0; transform: translateY(3rem); } to { opacity: 1; transform: none; } }
+  .feeling-body { transform-origin: 50% 60%; animation: feeling-breathe 4.7s ease-in-out infinite; }
+  .feeling-eyes { transform-origin: 34px 28px; animation: feeling-blink 6.5s infinite; }
+  .experience-question:nth-child(2) .feeling-body { animation-delay: -1.6s; }
+  .experience-question:nth-child(3) .feeling-body { animation-delay: -3.2s; }
+  .liquid-fill svg { animation: liquid-drift 2.8s ease-in-out infinite alternate; }
+  .liquid-slider:active .liquid-fill svg { animation-duration: .6s; }
+  @keyframes feeling-breathe { 0%,100% { transform: scale(1,1) rotate(-2deg); } 50% { transform: scale(1.045,.965) rotate(2deg); } }
+  @keyframes feeling-blink { 0%,43%,47%,100% { transform: scaleY(1); } 45% { transform: scaleY(.1); } }
+  @keyframes liquid-drift { from { transform: translateX(-8%) scaleY(.85); } to { transform: translateX(8%) scaleY(1.15); } }
+  @keyframes water-arrive { from { clip-path: inset(100% 0 0); } to { clip-path: inset(-8rem 0 0); } }
   @keyframes results-rise { from { transform: translateY(100%); } to { transform: none; } }
   @keyframes surface-wave { from { transform: translateX(-15px); } to { transform: translateX(15px); } }
 }

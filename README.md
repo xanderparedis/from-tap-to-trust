@@ -41,6 +41,8 @@ De bestaande Supabase-aanmelding blijft beschikbaar met SUPABASE_URL en SUPABASE
 
 ### Controles
 
+npm run test:camera controleert de stilstaande fotobevestiging, opnieuw nemen, het hergebruiken van de camera tussen beide foto's en de expliciete demo bij een camerafout. De footer en de resultatenknop delen een reactief wateroppervlak dat reageert op scrollsnelheid en nabije muisbewegingen, alleen animeert wanneer het zichtbaar is en verminderde beweging respecteert.
+
 npm run test:personal controleert echte SQLite-opslag, scrypt/sessies, accountisolatie, foto-opslag, tijdslimiet, toestemming en de routehandlers. npm run test:auth controleert de bestaande authenticatie-acties met een nagebootste dienst. Een fysieke testkit en verschillende telefoonmodellen zijn nog nodig voor wetenschappelijke/hardwarevalidatie.
 
 ## Bronnen en herkomst

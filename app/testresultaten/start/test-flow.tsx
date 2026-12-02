@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { PhotoCapture, type Capture } from "./photo-capture";
+import { WaterSurface } from "../../_components/water-surface";
 import "./test-flow.css";
 
 const steps = ["Your kit", "Get ready", "PHOTO 1", "PHOTO 2", "Your experience", "Thank you"];
@@ -12,15 +13,16 @@ function simulatedResult(kit: string) {
   return { free, combined, total: Number((free + combined).toFixed(2)) };
 }
 function Feeling({ score }: { score: number }) {
-  return <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="40" r="5" /><circle cx="65" cy="40" r="5" /><path d={score <= 2 ? "M30 62 Q50 85 70 62" : score === 3 ? "M30 67 Q50 64 70 67" : "M30 75 Q50 50 70 75"} fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" /></svg>;
+  return <svg viewBox="0 0 75 74" aria-hidden="true"><g className="feeling-body"><path className="feeling-shape" transform="translate(-720 -65)" d="M792.83,109.32c-.78,6.59-5.47,12.68-12.64,14.14-3.92.79-7.97-.43-11.41-2.41-6.48-3.73-13.82-2.77-18.47,3.69l-5.06,7.02c-5.9,6.01-15.48,4.93-20.39-1.76-3.34-4.54-3.73-10.03-1.17-15.06,2.37-4.65,2.75-9.52,1.84-14.69l-1.78-10.15c-.46-13.48,10.41-24.14,23.76-24.55,8.57-.27,16.25,3.65,20.46,11.26,3.81,6.87,8.73,11.95,15.7,15.71C790.03,95.96,793.67,102.28,792.83,109.32Z"/><g className="feeling-face"><g className="feeling-eyes"><circle cx="24" cy="28" r="3.2"/><circle cx="44" cy="28" r="3.2"/></g><path d={"M22 44 Q34 " + (65 - score * 6) + " 47 44"} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></g></g></svg>;
 }
 function ExperienceSlider({ label, value, onChange, impact = false }: { label: string; value: number; onChange: (value: number) => void; impact?: boolean }) {
   const max = impact ? 2 : 5;
   const min = impact ? 0 : 1;
-  const description = impact ? ["It does not bother me", "I notice it, but still drink it", "I avoid tap water because of it"][value] : ["Not noticed", "Slight", "Noticeable", "Strong", "Very strong"][value - 1];
-  return <label className="experience-question"><span className="experience-question-title">{label}</span>
-    <span className="experience-answer"><span className="feeling-bubble"><Feeling score={impact ? value * 2 + 1 : value} /></span><span><strong>{description}</strong>{!impact && <span>{value} / 5</span>}</span></span>
-    <input type="range" min={min} max={max} step="1" value={value} aria-valuetext={description} onChange={event => onChange(Number(event.target.value))} style={{ "--range-fill": ((value - min) / (max - min) * 100) + "%" } as CSSProperties} />
+  const description = impact ? ["It does not bother me", "I notice it, but still drink it", "I avoid tap water because of it"][Math.round(value)] : ["Not noticed", "Slight", "Noticeable", "Strong", "Very strong"][Math.round(value) - 1];
+  const id = useId();
+  return <label className="experience-question"><span id={id} className="experience-question-title">{label}</span>
+    <span className="experience-answer"><span className="feeling-bubble"><Feeling score={impact ? value * 2 + 1 : value} /></span><span><strong>{description}</strong>{!impact && <span>{value.toFixed(1)} / 5</span>}</span></span>
+    <span className="liquid-slider" style={{ "--range-fill": ((value - min) / (max - min) * 100) + "%" } as CSSProperties}><span className="liquid-track" aria-hidden="true"><span className="liquid-fill"><svg viewBox="0 0 400 40" preserveAspectRatio="none"><path d="M0 8 Q25 0 50 8 T100 8 T150 8 T200 8 T250 8 T300 8 T350 8 T400 8 V40 H0Z"/></svg></span></span><input type="range" min={min} max={max} step="0.01" value={value} aria-labelledby={id} aria-valuetext={description + (impact ? "" : ", " + value.toFixed(1) + " out of 5")} onChange={event => onChange(Number(event.target.value))} /></span>
     <span className="range-labels"><span>{impact ? "No impact" : "Not noticed"}</span><span>{impact ? "Avoid tap water" : "Very strong"}</span></span>
   </label>;
 }
@@ -53,6 +55,11 @@ export function TestFlow() {
   useEffect(() => { if (shouldFocus.current) { heading.current?.focus(); shouldFocus.current = false; } }, [step]);
   useEffect(() => { if (!cameraStage || second) return; const timer = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(timer); }, [cameraStage, second]);
   useEffect(() => {
+    if (step !== 5) return;
+    document.body.setAttribute("data-test-thanks", "");
+    return () => document.body.removeAttribute("data-test-thanks");
+  }, [step]);
+  useEffect(() => {
     if (!resultsOpen) return;
     dialog.current?.showModal();
     const overflow = document.body.style.overflow;
@@ -71,19 +78,19 @@ export function TestFlow() {
       <h2>{step === 2 ? "First, DPD1." : "Now, DPD3."}</h2><ol className="reagent-steps">{(step === 2 ? ["Add DPD1 to your fresh sample, following the steps on your kit.", "Mix as instructed, then place the cuvette in its holder.", "Keep the cuvette and reference card in view. Take PHOTO 1."] : ["Add DPD3 to the same sample, following your kit’s instructions.", "Mix and allow the reaction time stated on your kit.", "Return the cuvette to its holder. Take PHOTO 2."]).map(text => <li key={text}>{text}</li>)}</ol>
     </div><div className="photo-workspace">
       {expired && <div className="expired-notice" role="alert"><h2>Let’s try a fresh sample.</h2><p>The five-minute window has ended.</p><button className="button" onClick={event => start(Math.round(performance.timeOrigin + event.timeStamp))}>Restart the timer</button></div>}
-      <PhotoCapture key={started} active={cameraStage && !expired} number={step === 2 ? 1 : 2} captured={Boolean(step === 2 ? first : second)} onPhoto={photo => { if (step === 2) { setFirst(photo); setSecond(null); } else setSecond(photo); }} />
+      <PhotoCapture key={started} active={cameraStage && !expired} number={step === 2 ? 1 : 2} photo={step === 2 ? first : second} onPhoto={photo => { if (step === 2) { setFirst(photo); setSecond(null); } else setSecond(photo); }} />
       {!expired && <button className="button photo-next" disabled={step === 2 ? !first : !second} onClick={() => go(step === 2 ? 3 : 4)}>{step === 2 ? "Continue to PHOTO 2 →" : "Tell us about your water →"}</button>}
     </div></div>}
     {step === 4 && <div className="experience-space"><h2>How does your water feel?</h2><p>A fresh glass. Your own experience.</p><p className="flow-small">Use a separate glass, never the reagent sample. Skip tasting if the water looks or smells unusual.</p>
       <div className="experience-questions"><ExperienceSlider label="How strong is the chlorine taste?" value={taste} onChange={setTaste} /><ExperienceSlider label="How strong is the chlorine smell?" value={smell} onChange={setSmell} /><ExperienceSlider label="Does it change what you drink?" value={impact} onChange={setImpact} impact /></div>
       <button className="button" onClick={() => go(5)}>That’s my experience →</button>
     </div>}
-    {step === 5 && <div className="flow-thanks"><p className="thanks-kicker">EVERY EXPERIENCE COUNTS</p><h2>Thank you.<br />You make a difference.</h2><p>Your perspective helps us explore the way people experience tap water.</p><p className="flow-small">This prototype keeps your photos on this screen only. The next view shows simulated values, not a camera measurement.</p><button className="water-results-button" onClick={() => setResultsOpen(true)}><span>See my results <span aria-hidden="true">↑</span></span></button></div>}
+    {step === 5 && <div className="flow-thanks"><p className="thanks-kicker">EVERY EXPERIENCE COUNTS</p><h2>Thank you.<br />You make a difference.</h2><p>Your perspective helps us explore the way people experience tap water.</p><p className="flow-small">This prototype keeps your photos on this screen only. The next view shows simulated values, not a camera measurement.</p><button className="water-results-button" onClick={() => setResultsOpen(true)}><WaterSurface/><span>See my results <span aria-hidden="true">↑</span></span></button></div>}
     {step > 0 && step < 5 && <button className="text-link flow-back" onClick={() => { if (step === 3) setSecond(null); go(step - 1); }}>← Previous step</button>}
     <dialog ref={dialog} className="chlorine-results" aria-labelledby="chlorine-results-title" onClose={() => setResultsOpen(false)}>
       <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="simulation-tag">Simulated result · not a real measurement</p><h2 id="chlorine-results-title">Your water,<br />a little clearer.</h2><p className="result-kit">Kit {kit}</p>
         <div className="result-bubbles">{([["Free chlorine", result.free], ["Total chlorine", result.total], ["Combined chlorine", result.combined]] as const).map(([label, value]) => <div className="result-bubble" key={label}><span>{label}</span><strong>{value.toFixed(2)}</strong><span>mg/L</span></div>)}</div>
-        <p className="result-explanation">Combined chlorine = total − free chlorine.</p><div className="result-experience"><h3>And how did it feel?</h3><p>Taste {taste}/5 · Smell {smell}/5</p><p>{["It does not bother you.", "You notice it, but still drink it.", "You avoid tap water because of it."][impact]}</p></div><p className="result-note">These generated values demonstrate the result view. They do not assess your water quality and are not saved as research measurements.</p><div className="actions"><Link className="button" href="/testresultaten#chloor-tips">Explore taste tips</Link><button className="text-link" onClick={() => { dialog.current?.close(); go(4); }}>Back to my experience</button></div>
+        <p className="result-explanation">Combined chlorine = total − free chlorine.</p><div className="result-experience"><h3>And how did it feel?</h3><p>Taste {taste.toFixed(1)}/5 · Smell {smell.toFixed(1)}/5</p><p>{["It does not bother you.", "You notice it, but still drink it.", "You avoid tap water because of it."][Math.round(impact)]}</p></div><p className="result-note">These generated values demonstrate the result view. They do not assess your water quality and are not saved as research measurements.</p><div className="actions"><Link className="button" href="/testresultaten#chloor-tips">Explore taste tips</Link><button className="text-link" onClick={() => { dialog.current?.close(); go(4); }}>Back to my experience</button></div>
       </div>
     </dialog>
   </section>;
