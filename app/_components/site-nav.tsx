@@ -9,7 +9,7 @@ import { MediaPlaceholder } from "./media-placeholder";
 
 const primary = [
   ["/", "Home", "home"],
-  ["/testresultaten", "My tests", "tests"],
+  ["/account", "Account Centre", "account"],
   ["/ontdek", "Discover", "discover"],
   ["/kaart", "Map", "map"],
   ["/webshop", "Shop", "shop"],
@@ -28,19 +28,13 @@ const panels = [
     label: "Discover", href: "/ontdek",
     title: "Get to know your tap water", description: "Discover the source, explore the facts and find answers to your questions.",
     image: "Water intake at the Albert Canal",
-    links: [["/ontdek", "Explore everything"], ["/mijn-water", "Where does my tap water come from?"], ["/veelgestelde-vragen#keuzes", "Facts & misconceptions"], ["/veelgestelde-vragen", "Frequently asked questions"]],
+    links: [["/ontdek", "Explore everything"], ["/testresultaten", "Explore the tests"], ["/testresultaten#chloor", "Chlorine test"], ["/testresultaten#lood", "Lead self-check"], ["/mijn-water", "Where does my tap water come from?"], ["/veelgestelde-vragen#keuzes", "Facts & misconceptions"], ["/veelgestelde-vragen", "Frequently asked questions"]],
   },
   {
     label: "Trusted by us", href: "/kaart",
     title: "Tap water on the go", description: "See where you can refill your bottle in Antwerp.",
     image: "Public refill point in Antwerp",
     links: [["/kaart", "Open the refill map"]],
-  },
-  {
-    label: "My tests", href: "/testresultaten",
-    title: "Test your tap water", description: "Try the chlorine demo or explore the next steps from your lead self-check.",
-    image: "Test kit with cuvette and colour chart",
-    links: [["/testresultaten", "All tests"], ["/testresultaten#chloor", "Chlorine test"], ["/testresultaten#lood", "Lead self-check"]],
   },
   {
     label: "More", href: null,
@@ -62,7 +56,10 @@ export function SiteNav() {
   const panel = panels.find(({ label }) => label === open?.menu);
   const moreActive = secondary.some(([href]) => href === pathname);
   const isActive = (href: string) => href === pathname ||
-    (href === "/ontdek" && ["/mijn-water", "/veelgestelde-vragen"].includes(pathname));
+    (href !== "/" && pathname.startsWith(href + "/")) ||
+    (href === "/ontdek" && ["/mijn-water", "/veelgestelde-vragen", "/testresultaten"].some(
+      (route) => pathname === route || pathname.startsWith(route + "/"),
+    ));
 
   function toggleMenu(menu: Menu) {
     setOpenFor(open?.menu === menu && open.pinned ? null : { pathname, menu, pinned: true });
@@ -158,7 +155,7 @@ export function SiteNav() {
   function desktopTrigger({ label, href }: (typeof panels)[number]) {
     return (
       <button key={label} ref={(node) => { desktopToggles.current[label] = node; }}
-        type="button" className={href === "/testresultaten" ? "desktop-more nav-personal" : "desktop-more"}
+        type="button" className="desktop-more"
         aria-controls="desktop-navigation-panel" aria-expanded={open?.menu === label}
         data-active={(href ? isActive(href) : moreActive) || undefined}
         onPointerEnter={(event) => {
@@ -199,10 +196,15 @@ export function SiteNav() {
               {panels.slice(0, 2).map(desktopTrigger)}
             </div>
             <div className="site-nav-group">
-              {panels.slice(2, 3).map(desktopTrigger)}
+              <Link href="/account" className="nav-personal nav-account"
+                aria-current={pathname === "/account" ? "page" : undefined}
+                data-active={isActive("/account") || undefined}
+                onPointerEnter={() => setOpenFor(null)} onClick={() => setOpenFor(null)}>
+                <AppIcon name="account" />{"Account Centre"}
+              </Link>
               <Link href="/webshop" aria-current={pathname === "/webshop" ? "page" : undefined}
                 onClick={() => setOpenFor(null)}>{"Shop"}</Link>
-              {panels.slice(3).map(desktopTrigger)}
+              {panels.slice(2).map(desktopTrigger)}
             </div>
             <div id="desktop-navigation-panel" ref={desktopPanel} inert={!panel}
               data-align={panel && panels.indexOf(panel) < 2 ? "start" : undefined}
@@ -237,7 +239,7 @@ export function SiteNav() {
               aria-current={pathname === href ? "page" : undefined} data-active={isActive(href) || undefined}
               onClick={() => setOpenFor(null)}>
               <span className="dock-icon"><AppIcon name={icon} /></span>
-              <span>{label}</span>
+              <span className="dock-label">{href === "/account" ? <>Account<br />Centre</> : label}</span>
             </Link>
           ))}
         </nav>

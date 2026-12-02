@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Intro } from "../_components/content";
 import { MediaPlaceholder } from "../_components/media-placeholder";
 import { ChlorineDemo } from "./test-tools";
@@ -13,6 +14,10 @@ export default function TestsPage() {
       <Intro section={"Your personal space"} title={"My tests and results"}>
         <p>{"Choose your test. See what you can do, step by step."}</p>
       </Intro>
+      <aside className="panel account-invitation" aria-label={"Your personal account"}>
+        <div><h2>{"A home for your results"}</h2><p>{"Create your own account with your email address and password. Save your measurements, photos and self-checks in your personal account."}</p></div>
+        <Link className="button" href="/account">{"Go to Account Centre "}<span aria-hidden="true">↗</span></Link>
+      </aside>
       <TestRoutes
         chlorine={(
           <section className="test-section section-space" id="chloor" aria-labelledby="chlorine-title">
@@ -23,7 +28,7 @@ export default function TestsPage() {
               </div>
             </div>
             <div className="feature-grid test-grid">
-              <ChlorineDemo />
+              <div><section className="panel"><h3>Have your test kit ready?</h3><p>Follow the guided test, take both photos and save your readings.</p><Link className="button" href="/testresultaten/start">Start my chlorine test</Link></section><details className="section-space"><summary>Explore a fictional sample first</summary><ChlorineDemo /></details></div>
               <div className="panel test-guide">
                 <MediaPlaceholder label={"Cuvette with DPD and a colour chart"} />
                 <details className="test-details">

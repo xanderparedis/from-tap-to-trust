@@ -7,9 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test:mascot": "node --test tests/water-mascot.test.mjs"
+    "test:mascot": "node --test tests/water-mascot.test.mjs",
+    "test:auth": "node --test tests/account-auth.test.mjs",
+    "test:personal": "node --experimental-strip-types --test tests/personal-storage.test.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.119.2",
     "leaflet": "^1.9.4",
     "next": "16.4.6",
     "react": "19.3.0",

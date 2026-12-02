@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { WaterMascot } from "./water-mascot";
 import { MascotChat } from "./mascot-chat";
@@ -116,9 +117,9 @@ export function MascotHelper() {
           <div className="mascot-helper-window"><WaterMascot /></div>
         </div>
       )}
-      <button ref={launcher} type="button" className="mascot-helper-launcher" aria-expanded={open && !closing} aria-controls={open ? id : undefined} aria-haspopup="dialog" onClick={() => open && !closing ? close() : show()}>
-        <span className="mascot-helper-question" aria-hidden="true">?</span>
-        <span>{open && !closing ? "Close help" : "Need help?"}</span>
+      <button ref={launcher} type="button" className="mascot-helper-launcher" aria-label={open && !closing ? "Close help" : "Open your water guide"}
+        title={open && !closing ? "Close help" : "Ask your water guide"} aria-expanded={open && !closing} aria-controls={open ? id : undefined} aria-haspopup="dialog" onClick={() => open && !closing ? close() : show()}>
+        <Image className="mascot-helper-symbol" src="/brand/water-symbol.svg" alt="" width={42} height={42} unoptimized />
       </button>
     </aside>
   );

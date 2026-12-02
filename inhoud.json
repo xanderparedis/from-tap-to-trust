@@ -50,26 +50,66 @@
         "titel": "What we heard about tap water",
         "tekst": "Taste, trust, habit and convenience came up in our surveys and street interviews. Some participants trust tap water but still choose bottled water because of their taste preferences.",
         "beeldPlaceholder": "Street interview with participants",
-        "link": null
+        "link": null,
+        "inhoud": [
+          {
+            "titel": "Taste and trust",
+            "tekst": "Our conversations explored both what people think about tap water and what they choose to drink. Those are not always the same: taste preferences can influence everyday habits even when someone trusts their water."
+          },
+          {
+            "titel": "What we want to understand",
+            "tekst": "The project brings home testing and personal taste experiences together. We want to learn how clearer information and a better understanding of taste can help people make their own choices. These conversations are a starting point, not a representative conclusion about everyone’s drinking habits."
+          }
+        ]
       },
       {
         "rubriek": "Project",
         "titel": "Designing the test kit",
         "tekst": "We are developing a kit that lets participants measure chlorine in tap water at home. This article shows how the packaging and components are taking shape.",
         "beeldPlaceholder": "Test kit and components",
-        "link": null
+        "link": null,
+        "inhoud": [
+          {
+            "titel": "From measurement to experience",
+            "tekst": "The kit is being developed around a home chlorine test. Alongside the measurement, participants can describe what they smell or taste and how much it bothers them."
+          },
+          {
+            "titel": "Still in development",
+            "tekst": "The packaging, components and instructions are being worked out. The app already offers a fictional sample result so you can explore the idea; it does not yet save personal measurements."
+          }
+        ]
       },
       {
         "rubriek": "Example · Event",
         "titel": "Tasting tap water together",
         "tekst": "At a neighbourhood gathering, participants could compare their taste experiences and try the test kit. The location and date will appear here later.",
-        "beeldPlaceholder": "Tasting table with glasses of water"
+        "beeldPlaceholder": "Tasting table with glasses of water",
+        "inhoud": [
+          {
+            "titel": "An idea for a neighbourhood gathering",
+            "tekst": "This is an example of a possible project activity. Participants could describe their taste experience and discuss the role that trust, habit and convenience play in choosing drinking water."
+          },
+          {
+            "titel": "Practical information",
+            "tekst": "There is no confirmed event date, location or registration yet. Those details will be added when an activity is organised."
+          }
+        ]
       },
       {
         "rubriek": "Example · Partners",
         "titel": "Who is helping the research move forward?",
         "tekst": "This is where we will introduce the organisations contributing workshops, materials or expertise to the citizen science project.",
-        "beeldPlaceholder": "Portrait or logo of a project partner"
+        "beeldPlaceholder": "Portrait or logo of a project partner",
+        "inhoud": [
+          {
+            "titel": "Different ways to contribute",
+            "tekst": "This space is reserved for organisations that may contribute to the project through materials, workshops or relevant expertise."
+          },
+          {
+            "titel": "Partners to be announced",
+            "tekst": "No partner names are announced in this example. Once contributions are confirmed, this article can explain who is involved and what each organisation contributes."
+          }
+        ]
       }
     ]
   },

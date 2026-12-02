@@ -7,6 +7,12 @@ export const metadata: Metadata = { title: "Discover" };
 
 const topics = [
   {
+    href: "/testresultaten", icon: "tests",
+    title: "Explore the tests",
+    description: "Try a sample chlorine result or complete the lead self-check. No account needed to explore.",
+    action: "Choose your test",
+  },
+  {
     href: "/mijn-water", icon: "water",
     title: "Where does my tap water come from?",
     description: "Search your neighbourhood or postcode and follow the journey from source to tap.",
@@ -31,12 +37,12 @@ export default function DiscoverPage() {
     <Intro section={"Discover"} title={"Get to know your tap water."}>
       <p>{"From your water's source to the questions you have about it. What would you like to know?"}</p>
     </Intro>
-    <nav className="start-grid section-space" aria-label={"Discover your tap water"}>
+    <nav className="start-grid section-space" aria-label="Discover your tap water">
       {topics.map(({ href, icon, title, description, action }) => (
-        <Link className="start-tile" href={href} key={href}>
+        <Link className="start-tile" key={href} href={href}>
           <span className="tile-icon"><AppIcon name={icon} /></span>
           <div><h2>{title}</h2><p>{description}</p></div>
-          <span className="tile-action">{action}</span>
+          <span className="tile-action">{action}<span className="tile-arrow"><AppIcon name="arrow" /></span></span>
         </Link>
       ))}
     </nav>

@@ -1,24 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { AppIcon } from "./_components/app-icon";
-import { NextLink } from "./_components/content";
+import { NewsletterCarousel } from "./_components/newsletter-carousel";
 import { MascotSlot } from "./_components/mascot-slot";
 import { StartMotion } from "./_components/start-motion";
 import { start, nieuwsbrief } from "../inhoud.json";
-import { MediaPlaceholder } from "./_components/media-placeholder";
 import { HeroVideo } from "./_components/hero-video";
 import "./home-story.css";
 
-type NewsletterEntry = {
-  rubriek: string;
-  titel: string;
-  tekst: string;
-  beeldPlaceholder?: string;
-  afbeelding?: { pad: string; alt: string } | null;
-  link?: { adres: string; tekst: string } | null;
-};
-
-const entries: NewsletterEntry[] = nieuwsbrief.berichten;
 const featureIcons = { "/ontdek": "water", "/kaart": "map", "/testresultaten": "tests" } as const;
 
 export default function Home() {
@@ -43,7 +31,7 @@ export default function Home() {
         </section>
       </div>
 
-      <section id="ontdek" className="frame home-story" aria-labelledby="home-mission-title">
+      <section id="ontdek" className="home-band home-story" aria-labelledby="home-mission-title">
         <div className="home-mission" data-enter lang="en">
           <h2 id="home-mission-title">{start.missie.titel}</h2>
           <div className="home-mission-copy">
@@ -51,16 +39,19 @@ export default function Home() {
             <p>{start.missie.tekst}</p>
           </div>
         </div>
-        <div className="home-why" data-enter>
+      </section>
+
+      <section className="home-band home-why" aria-labelledby="home-why-title">
+        <div className="home-why-inner" data-enter>
           <div lang="en">
-            <h2>{start.waarom.titel}</h2>
+            <h2 id="home-why-title">{start.waarom.titel}</h2>
             <p className="home-why-statement">{start.waarom.tekst}</p>
           </div>
           <p>{"Discover "}<Link href="/ontdek">{"where your tap water comes from"}</Link>{" and browse the "}<Link href="/veelgestelde-vragen">{"frequently asked questions"}</Link>.</p>
         </div>
       </section>
 
-      <section className="frame start-features home-actions" lang="en" aria-labelledby="start-features-title">
+      <section className="home-band start-features home-actions" lang="en" aria-labelledby="start-features-title">
         <h2 id="start-features-title" data-enter>{start.functiesTitel}</h2>
         <div className="start-grid">
           {start.functies.map(({ titel, tekst, adres, actie }) => (
@@ -76,7 +67,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="nieuwsbrief" className="frame newsletter" aria-labelledby="newsletter-title">
+      <section id="nieuwsbrief" className="home-band home-news newsletter" aria-labelledby="newsletter-title">
         <header className="newsletter-header" data-enter>
           <div>
             <h2 id="newsletter-title">{nieuwsbrief.titel}</h2>
@@ -85,24 +76,7 @@ export default function Home() {
           <MascotSlot slot="nieuwsbrief" />
         </header>
 
-        <div className="newsletter-feed">
-          {entries.map(({ rubriek, titel, tekst, afbeelding, beeldPlaceholder, link }) => (
-            <article data-enter className={afbeelding || beeldPlaceholder ? "newsletter-entry has-image" : "newsletter-entry"} key={titel}>
-              <div className="newsletter-copy">
-                <p className="newsletter-category">{rubriek}</p>
-                <h3>{titel}</h3>
-                <p>{tekst}</p>
-                {link && <NextLink href={link.adres}>{link.tekst}</NextLink>}
-              </div>
-              {afbeelding ? (
-                <Image className="newsletter-image" src={afbeelding.pad} alt={afbeelding.alt}
-                  width={880} height={735} unoptimized />
-              ) : beeldPlaceholder && (
-                <MediaPlaceholder label={beeldPlaceholder} />
-              )}
-            </article>
-          ))}
-        </div>
+        <NewsletterCarousel entries={nieuwsbrief.berichten} />
       </section>
     </StartMotion>
   );

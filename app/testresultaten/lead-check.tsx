@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SaveSelfCheck } from "../account/personal-data";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, FormEvent, RefObject } from "react";
 import { getLeadResult, leadQuestions, leadResultLabels } from "./lead-questions";
@@ -80,6 +81,7 @@ export function LeadCheck() {
               }} />
             </>
           )}
+          <SaveSelfCheck key={JSON.stringify(answers)} answers={answers} />
           <div className="lead-actions lead-review">
             {followUp ? (
               <button type="button" className="button lead-secondary" onClick={() => goToStep(leadQuestions.length)}>{"Back to result"}</button>

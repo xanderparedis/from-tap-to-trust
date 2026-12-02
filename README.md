@@ -21,7 +21,27 @@ Ga naar [localhost:3000](http://localhost:3000). Als je wijziging naar `main` op
 
 Werkafspraak: blijf lokaal altijd op poort 3000 werken en publiceer aangevraagde wijzigingen na controle meteen naar de bestaande Vercel-app via `main`. Controleer vervolgens dat de Vercel-deployment geslaagd is en de wijziging live zichtbaar is.
 
-Deze versie is gebouwd en gecontroleerd met Node.js 24. Voer `npm run lint`, `npm run test:mascot` en `npm run build` uit om code, mascottegedrag en productiebuild te controleren.
+Deze versie is gebouwd en gecontroleerd met Node.js 24. Voer `npm run lint`, `npm run test:auth`, `npm run test:mascot` en `npm run build` uit om code, accounts, mascottegedrag en productiebuild te controleren. De authenticatietests controleren de lokale demo en gebruiken voor Supabase een nagebootste accountdienst; controle met echte accounts volgt na configuratie.
+
+## Werkende lokale accounts en persoonlijke tests
+
+Start met Node.js 24 of nieuwer op localhost:3000. Zonder Supabase-configuratie gebruikt de app nu serveraccounts en de ingebouwde SQLite-driver van Node.js. Er is lokaal geen abonnement, add-on of aparte databaseserver nodig. De database wordt automatisch aangemaakt in .data/tap-to-trust.sqlite; deze map wordt niet door Git gevolgd. Wachtwoorden gebruiken scrypt met een willekeurige salt; sessies staan gehasht op de server en gebruiken HttpOnly/SameSite-cookies met een looptijd van zeven dagen. E-mailadressen zijn in deze lokale modus niet geverifieerd. De oude browserdemo wordt niet gemigreerd: maak een nieuw serveraccount aan.
+
+Account Centre bevat een bewerkbaar profiel, opgeslagen chloormetingen met twee private foto's en opgeslagen loodzelfchecks. Iedere upload, download en verwijdering controleert opnieuw de accountidentiteit. Foto's zijn maximaal 4 MB per bestand, alleen JPEG/PNG/WebP; de server controleert ook de bestandskenmerken. Je kunt je eigen resultaten met foto's verwijderen. Er is geen automatische overdracht naar onderzoekers of waterbedrijven.
+
+Via /testresultaten/start volgt de gebruiker de flow uit Alea's pdf: kitcode of QR-foto, voorbereiding, staalname met vijfminutentimer, DPD1-foto, DPD3-foto, referentiewaarden, smaak/geur/hinder, controle en opslag. Kitcodes zijn door de gebruiker opgegeven referenties, geen geverifieerde serienummers. QR-herkenning gebruikt BarcodeDetector waar de browser dat ondersteunt; anders blijft handmatige invoer beschikbaar. Camerabeelden worden niet automatisch als concentratiemeting geïnterpreteerd. Live camera vereist cameratoestemming en een veilige context (HTTPS of localhost); foto kiezen blijft beschikbaar.
+
+De meetwaarden worden handmatig afgelezen van de meegeleverde referentie of fotometer. Voor automatische fotoanalyse ontbreken een gevalideerde referentiekaart, meetbereik, kalibratiedataset, model en validatie van belichting/telefoons. De app claimt geen automatische cuvetherkenning, laboratoriumuitslag of drinkwaterveiligheid. De grens voor vrije chloorresten is gecontroleerd bij VMM; de onzekerheid van de specifieke thuismethode blijft apart te valideren. Testkit-retourpunten en waarborgbetalingen zijn nog niet bevestigd en worden niet als werkende diensten voorgesteld.
+
+### Persistent hosten
+
+Deze database is klaar voor de lokale server, niet voor het tijdelijke bestandssysteem van Vercel. Voor productie op een server met een blijvend volume stel je TTT_DATABASE_PATH in op een absoluut SQLite-pad op dat volume en regel je backups en HTTPS. De app maakt in productie geen impliciete tijdelijke database aan. Voor de bestaande Vercel-hosting is een beheerde database plus private objectopslag nodig; zonder een verbonden provider/project kan deze chat geen cloudabonnement activeren of sleutels fabriceren.
+
+De bestaande Supabase-aanmelding blijft beschikbaar met SUPABASE_URL en SUPABASE_PUBLISHABLE_KEY. Stel AUTH_SITE_URL in voor de juiste /auth/callback-link en configureer e-mailbevestiging bij Supabase. Persoonlijke testopslag gebruikt in deze implementatie nog SQLite en vereist ook bij Supabase-aanmelding een blijvend volume. Voor Vercel moeten die records en foto's dus eerst naar een verbonden beheerde opslagprovider worden gemigreerd.
+
+### Controles
+
+npm run test:personal controleert echte SQLite-opslag, scrypt/sessies, accountisolatie, foto-opslag, tijdslimiet, toestemming en de routehandlers. npm run test:auth controleert de bestaande authenticatie-acties met een nagebootste dienst. Een fysieke testkit en verschillende telefoonmodellen zijn nog nodig voor wetenschappelijke/hardwarevalidatie.
 
 ## Bronnen en herkomst
 
