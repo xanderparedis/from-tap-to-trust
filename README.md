@@ -51,4 +51,6 @@ npm run test:personal controleert echte SQLite-opslag, scrypt/sessies, accountis
 
 ## Bronnen en herkomst
 
+De homepage bevat bij “Why drink tap water?” een interactieve jaarcalculator. Methode en bron staan bij de calculator: https://help.dopper.com/en/how-do-you-calculate-my-potential-impact-and-financial-savings. Voorbeeldprijzen zijn aanpasbaar; standaard €0,66/liter flessenwater en €0,0022/liter kraanwater. Per liter worden twee wegwerpflessen van 500 ml gerekend, elk 30 g plastic en 0,07 kg CO₂e. Dit zijn vooral Nederlandse referentiegegevens. Plastic/CO₂ tonen bruto vermeden wegwerpflessen, geen levenscyclusclaim voor onze conceptproducten; productie en wassen van een herbruikbare fles zijn niet meegerekend. Bij een nieuwe fles wordt het instelbare aankoopbudget voor de geldbesparing verdeeld over de gebruiksduur. `node --test tests/refill-impact.test.mjs` controleert de rekensommen en grensgevallen.
+
 De herkomstzoeker toont de gecontroleerde drinkwaterbedrijven voor Antwerpen en zijn districten, Mortsel, Edegem, Schoten en Brasschaat. De koppelingen staan in app/mijn-water/water-companies.ts. De interactieve waterreis staat in app/mijn-water/water-journey.tsx. Bronnen voor de waterwinning en leverancierscontrole staan op de pagina **Bronnen**, bereikbaar via de linkbalk onderaan.

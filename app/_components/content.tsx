@@ -4,7 +4,7 @@ import { MascotSlot } from "./mascot-slot";
 
 export function Intro({ section, title, children }: { section: string; title: string; children: ReactNode }) {
   return (
-    <header className="page-intro">
+    <header className="page-intro" data-header-tone="light">
       <div className="page-intro-top">
         <p className="section-label">{section}</p>
         <MascotSlot slot="paginas" />

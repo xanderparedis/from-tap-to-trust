@@ -91,6 +91,15 @@ p { max-width: 67ch; }
   background: var(--brand-paper);
   box-shadow: 0 1px var(--surface-border);
 }
+.site-header[data-on-dark] .site-topbar {
+  --topbar-highlight: #edf2fd29;
+  --topbar-personal-outline: var(--brand-paper);
+  background: var(--brand-blue);
+  box-shadow: none;
+  color: var(--brand-paper);
+}
+.site-header[data-on-dark] .site-logo { filter: brightness(0) invert(1); }
+.site-header[data-on-dark] .nav-personal { background: var(--topbar-highlight); }
 .site-header[data-scrolled-away]:not([data-menu-pinned]) .site-topbar:not(:has(:focus-visible)) {
   translate: 0 calc(-100% - 2px);
   pointer-events: none;
@@ -447,11 +456,29 @@ p { max-width: 67ch; }
 .shop-product .button { margin-top: .7rem; margin-inline-end: .9rem; }
 
 .page-intro {
-  margin-block: .35rem clamp(1.3rem, 3vw, 2.25rem);
-  padding: clamp(1.4rem, 4.4vw, 3rem);
-  border-radius: 1.4rem;
-  background: var(--brand-blue);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 58svh;
+  margin-block: 0 clamp(2rem, 5vw, 4rem);
+  padding-block: clamp(3.5rem, 8svh, 6rem);
   color: var(--brand-paper);
+}
+.page-intro::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--brand-blue);
+  box-shadow: 0 0 0 100vmax var(--brand-blue);
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
+}
+.page-intro:first-child {
+  margin-top: calc(-1 * var(--site-header-height));
+  padding-top: calc(var(--site-header-height) + clamp(3.5rem, 8svh, 6rem));
 }
 .page-intro h1 {
   max-width: 18ch;

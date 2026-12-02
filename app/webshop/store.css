@@ -188,6 +188,25 @@
   .store-bag-item { grid-template-columns: 5rem 1fr; }
 }
 @media (max-width:21rem) { .store-grid { grid-template-columns: 1fr; } }
+/* Large colour areas reach the viewport edges; product cards keep their shape. */
+.store-hero, .store-campaign {
+  position: relative;
+  isolation: isolate;
+  border-radius: 0;
+  overflow: visible;
+}
+.store-hero::before, .store-campaign::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--store-band, var(--brand-soft-blue));
+  box-shadow: 0 0 0 100vmax var(--store-band, var(--brand-soft-blue));
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
+}
+.store-campaign { --store-band: var(--brand-blue); }
+.store-hero-products, .store-campaign-art { overflow: hidden; }
 @media (prefers-reduced-motion:no-preference) {
   .store-card-image .store-product-art { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
   .store-card-image:hover .store-product-art { transform: rotate(-3deg) scale(1.04); }

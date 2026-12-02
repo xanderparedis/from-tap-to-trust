@@ -1,0 +1,47 @@
+.refill-impact { margin-top: clamp(3rem,7vw,5rem); padding-top: clamp(2.5rem,5vw,4rem); border-top: 1px solid #edf2fd40; }
+.refill-impact > header { margin-bottom: 2.3rem; }
+.impact-eyebrow, .impact-results-label { font: 700 .7rem var(--brand-heading); letter-spacing: .1em; }
+.refill-impact h3 { font-size: clamp(2.2rem,4vw,3.8rem); margin: .8rem 0 1rem; letter-spacing: -.04em; }
+.refill-impact > header > p:last-child { max-width: 45ch; font-size: 1.05rem; }
+.impact-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: clamp(2rem,6vw,5rem); }
+.impact-range-label { display: block; font: 700 1.3rem/1.2 var(--brand-heading); }
+.impact-quantity { display: flex; align-items: baseline; gap: .7rem; margin-top: 1.1rem; }
+.impact-quantity input { width: 5.2rem; background: transparent; border: 0; border-bottom: 2px solid #edf2fd66; color: inherit; font: 700 2.7rem var(--brand-heading); }
+.impact-quantity > span { font-size: .85rem; }
+.impact-liquid-range { position: relative; height: 3rem; margin-top: .8rem; }
+.impact-liquid-range > span { position: absolute; inset: .9rem 0; background: #edf2fd33; border-radius: 2rem; overflow: hidden; }
+.impact-liquid-range i { display: block; width: var(--impact-fill); height: 100%; background: var(--brand-soft-blue); border-radius: inherit; position: relative; }
+.impact-liquid-range i::after { content: ""; position: absolute; inset: -.25rem -1rem auto 0; height: .6rem; border-radius: 50%; background: var(--brand-paper); opacity: .6; }
+.impact-liquid-range input { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.impact-liquid-range input::-webkit-slider-thumb { appearance: none; width: 2.8rem; height: 2.8rem; border-radius: 48% 52% 55% 45%; border: 7px solid var(--brand-paper); background: var(--brand-blue); box-shadow: 0 3px 12px #06245c33; }
+.impact-liquid-range input::-moz-range-thumb { width: 2rem; height: 2rem; border-radius: 50%; border: 7px solid var(--brand-paper); background: var(--brand-blue); }
+.impact-range-ends { display: flex; justify-content: space-between; font-size: .72rem; }
+.impact-bottle-choice { display: grid; gap: .75rem; margin-top: 2rem; }
+.impact-bottle-choice legend { margin-bottom: 1rem; font-size: 1.25rem; }
+.impact-bottle-choice label { display: flex; gap: .7rem; align-items: center; cursor: pointer; font-size: .9rem; }
+.impact-bottle-choice input { width: 1.15rem; height: 1.15rem; accent-color: var(--brand-paper); }
+.impact-method { margin-top: 1.8rem; font-size: .75rem; border-top: 1px solid #edf2fd40; padding-top: 1rem; }
+.impact-method summary { font-size: .9rem; cursor: pointer; }
+.impact-method p { margin-top: 1rem; }
+.impact-method > a { display: inline-block; margin-top: 1rem; }
+.impact-settings { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.impact-settings label { display: grid; gap: .4rem; }
+.impact-settings input { min-width: 0; width: 100%; min-height: 2.7rem; padding: .6rem; border: 1px solid var(--brand-soft-blue); border-radius: .5rem; color: var(--brand-blue); background: var(--brand-paper); }
+.impact-open { display: none; }
+.impact-results { padding: clamp(1.4rem,3vw,2.4rem); background: var(--brand-paper); color: var(--brand-blue); }
+.impact-bottle-count { font-size: 1rem; margin: 1.2rem 0 1.5rem; max-width: 28ch; }
+.impact-result-bars { display: grid; gap: 1.4rem; }
+.impact-result-bars > div { display: flex; gap: 1rem; justify-content: space-between; align-items: center; padding-bottom: 1rem; border-bottom: 1px solid var(--brand-soft-blue); }
+.impact-result-bars > div > span { max-width: 17ch; font-size: .9rem; }
+.impact-result-bars strong { flex: none; font: 700 clamp(1.8rem,3vw,2.7rem)/1 var(--brand-heading); letter-spacing: -.04em; }
+.impact-result-bars small { font-size: .9rem; }
+.impact-footnote { font-size: .7rem; margin-top: 1.4rem; line-height: 1.6; }
+.impact-shop-link { display: inline-block; margin-top: 1.2rem; font: 700 .85rem var(--brand-heading); }
+@media(max-width:43rem) {
+  .impact-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .impact-results:not(.is-open) { display: none; }
+  .impact-open { display: flex; justify-content: space-between; width: 100%; margin-top: 1.8rem; padding: 1rem 1.2rem; border: 1px solid var(--brand-paper); border-radius: 2rem; font: 700 1rem var(--brand-heading); cursor: pointer; }
+  .impact-result-bars strong { font-size: 2.1rem; }
+  .impact-result-bars > div > span { font-size: .8rem; }
+}
+@media(prefers-reduced-motion:no-preference) { .impact-liquid-range i::after { animation: impact-water 3s ease-in-out infinite alternate; } @keyframes impact-water { to { translate: .7rem .2rem; rotate: -2deg; } } }

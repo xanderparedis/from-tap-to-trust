@@ -6,6 +6,7 @@ import { StartMotion } from "./_components/start-motion";
 import { start, nieuwsbrief } from "../inhoud.json";
 import { HeroVideo } from "./_components/hero-video";
 import "./home-story.css";
+import { RefillImpact } from "./_components/refill-impact";
 
 const featureIcons = { "/ontdek": "water", "/kaart": "map", "/testresultaten": "tests" } as const;
 
@@ -41,7 +42,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="home-band home-why" aria-labelledby="home-why-title">
+      <section className="home-band home-why" data-header-tone="light" aria-labelledby="home-why-title">
         <div className="home-why-inner" data-enter>
           <div lang="en">
             <h2 id="home-why-title">{start.waarom.titel}</h2>
@@ -49,6 +50,7 @@ export default function Home() {
           </div>
           <p>{"Discover "}<Link href="/ontdek">{"where your tap water comes from"}</Link>{" and browse the "}<Link href="/veelgestelde-vragen">{"frequently asked questions"}</Link>.</p>
         </div>
+        <RefillImpact />
       </section>
 
       <section className="home-band start-features home-actions" lang="en" aria-labelledby="start-features-title">

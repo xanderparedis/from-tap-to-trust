@@ -5,7 +5,11 @@
   isolation: isolate;
   width: min(100% - 3rem, 75rem);
   margin-inline: auto;
-  padding-block: clamp(3rem, 7vw, 6rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 78svh;
+  padding-block: clamp(5rem, 12svh, 8rem);
   scroll-margin-top: var(--site-header-height);
 }
 /* Paint to the screen edges without changing the shared page frame or width. */
@@ -60,7 +64,7 @@
 .home-news.newsletter { max-width: none; margin: 0 auto; }
 .home-news .newsletter-header { padding: 0 0 2rem; }
 @media (max-width: 43rem) {
-  .home-band { width: calc(100% - 1.4rem); }
+  .home-band { width: calc(100% - 1.4rem); min-height: 70svh; padding-block: 4rem; }
   .home-mission, .home-why-inner { grid-template-columns: 1fr; }
   .home-actions .start-tile { min-height: 14rem; }
   .home-why-inner > p { max-width: 36ch; }

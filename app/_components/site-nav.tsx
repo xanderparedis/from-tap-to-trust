@@ -100,7 +100,14 @@ export function SiteNav() {
       const scrollTop = document.scrollingElement?.scrollTop ?? window.scrollY;
       const atTop = pathname === "/" && scrollTop <= 0 && (viewport?.pageTop ?? 0) <= 0;
       const opening = atTop ? document.querySelector("[data-film-track]")?.getBoundingClientRect() : undefined;
-      element?.toggleAttribute("data-hero-top", Boolean(opening && opening.width > 0 && Math.abs(opening.top) < 1));
+      const onFilm = Boolean(opening && opening.width > 0 && Math.abs(opening.top) < 1);
+      const midpoint = (element?.querySelector(".site-topbar")?.getBoundingClientRect().height ?? 80) / 2;
+      const onDark = Array.from(document.querySelectorAll('[data-header-tone="light"]')).some(section => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.width > 0 && bounds.top <= midpoint && bounds.bottom > midpoint;
+      });
+      element?.toggleAttribute("data-hero-top", onFilm);
+      element?.toggleAttribute("data-on-dark", onFilm || onDark);
     }
 
     function updateHeader() {
@@ -135,6 +142,9 @@ export function SiteNav() {
     }
 
     syncHeaderTheme();
+    frame = window.requestAnimationFrame(() => { syncHeaderTheme(); updateHeader(); });
+    const observer = new MutationObserver(queueUpdate);
+    observer.observe(document.getElementById("inhoud") ?? document.body, { childList: true, subtree: true });
     window.addEventListener("scroll", queueUpdate, { passive: true, capture: true });
     window.addEventListener("pageshow", queueUpdate);
     window.addEventListener("resize", queueUpdate);
@@ -145,7 +155,9 @@ export function SiteNav() {
       window.removeEventListener("resize", queueUpdate);
       viewport?.removeEventListener("scroll", syncHeaderTheme);
       window.cancelAnimationFrame(frame);
+      observer.disconnect();
       element.removeAttribute("data-hero-top");
+      element.removeAttribute("data-on-dark");
       element.removeAttribute("data-scrolled-away");
     };
   }, [pathname]);

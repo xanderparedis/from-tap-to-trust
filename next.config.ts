@@ -4,8 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
-  // Avoid restoring stale Tailwind CSS from the hosted Turbopack build cache.
-  experimental: { turbopackFileSystemCacheForBuild: false },
+  // Avoid restoring stale Tailwind CSS from Turbopack's persistent caches.
+  experimental: { turbopackFileSystemCacheForBuild: false, turbopackFileSystemCacheForDev: false },
   turbopack: {
     rules: {
       "*.css": {
