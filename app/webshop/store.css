@@ -61,7 +61,8 @@
 .store-campaign h2 { margin: 1rem 0 1.4rem; font-size: clamp(2.5rem,4.6vw,4.4rem); }
 .store-campaign p { max-width: 35ch; }
 .store-light { background: var(--brand-paper); color: var(--brand-blue); margin-top: 1.7rem; }
-.store-campaign-art { max-height: 24rem; transform: rotate(13deg) scale(1.15); }
+.store-campaign-art { max-height: 24rem; }
+.store-campaign-art > .store-product-art { transform: rotate(13deg) scale(1.15); }
 .store-community { display: grid; grid-template-columns: 1fr 1.5fr; gap: 2rem; align-items: start; }
 .store-community > div > p:not(.store-eyebrow) { margin-top: 1rem; }
 .store-text-button { display: inline-block; cursor: pointer; text-decoration: underline; text-underline-offset: .25em; font-family: var(--brand-heading); font-weight: 700; margin-block: .7rem; }
