@@ -1,50 +1,90 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { postPersonal } from "../../account/personal-data";
-import { chlorineAdvice } from "../../../lib/data/test-validation";
-import { PhotoCapture } from "./photo-capture";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { PhotoCapture, type Capture } from "./photo-capture";
 import "./test-flow.css";
 
-type Photo={file:File;time:number};
-type Detector={detect(source:ImageBitmap):Promise<{rawValue:string}[]>};
-const steps=["Kit","Prepare","DPD1 photo","DPD3 photo","Readings","Your experience","Review","Saved"];
-export function TestFlow({name}:{name:string}) {
-  const [step,setStep]=useState(0);const [kit,setKit]=useState("");const [started,setStarted]=useState(0);const [now,setNow]=useState(0);
-  const [first,setFirst]=useState<Photo|null>(null);const [second,setSecond]=useState<Photo|null>(null);
-  const [free,setFree]=useState("");const [total,setTotal]=useState("");const [taste,setTaste]=useState("");const [smell,setSmell]=useState("");const [impact,setImpact]=useState("none");
-  const [unusual,setUnusual]=useState(false);const [consent,setConsent]=useState(false);const [error,setError]=useState("");const [busy,setBusy]=useState(false);const [saved,setSaved]=useState("");
-  const heading=useRef<HTMLHeadingElement>(null);const focus=useRef(false);
-  useEffect(()=>{if(focus.current){heading.current?.focus();focus.current=false;}},[step]);
-  useEffect(()=>{if(!started||second)return;const timer=setInterval(()=>setNow(Date.now()),500);return ()=>clearInterval(timer);},[started,second]);
-  useEffect(()=>{if(!started||saved)return;const warn=(event:BeforeUnloadEvent)=>{event.preventDefault();};window.addEventListener("beforeunload",warn);return ()=>window.removeEventListener("beforeunload",warn);},[started,saved]);
-  const expired=started>0&&(second?.time||now)-started>300000;
-  const numbersValid=free!==""&&total!==""&&Number(free)>=0&&Number(total)>=Number(free)&&Number(total)<=10;
-  const data={kit,free:Number(free),total:Number(total),taste:unusual?null:Number(taste),smell:unusual?null:Number(smell),impact,unusual,started,firstPhotoAt:first?.time,secondPhotoAt:second?.time,consent};
-  function go(next:number){focus.current=true;setError("");setStep(next);}
-  function startSample(time:number){setStarted(time);setNow(time);setFirst(null);setSecond(null);go(2);}
-  async function scan(file:File) {
-    const Constructor=(window as unknown as {BarcodeDetector?:new(options:{formats:string[]})=>Detector}).BarcodeDetector;
-    if(!Constructor){setError("QR recognition is unavailable in this browser. Type the printed kit code instead.");return;}
-    try {const bitmap=await createImageBitmap(file);let results;try{results=await new Constructor({formats:["qr_code"]}).detect(bitmap);}finally{bitmap.close();}const raw=results[0]?.rawValue;if(!raw)throw new Error();let value=raw;try{const url=new URL(raw);value=url.searchParams.get("kit")||url.pathname.split("/").pop()||"";}catch{}if(!/^[a-zA-Z0-9_-]{3,80}$/.test(value))throw new Error();setKit(value);setError("");}
-    catch{setError("Could not read the kit code. Type the printed code instead.");}
-  }
-  async function save(){setBusy(true);setError("");try{if(!first||!second)throw new Error("Both photos are required.");const result=await postPersonal("chlorine",data,{free:first.file,total:second.file});setSaved(result.id);go(7);}catch(error){setError(error instanceof Error?error.message:"Could not save. Try again.");}finally{setBusy(false);}}
-  return <section className="panel test-flow">
-    <ol className="flow-progress" aria-label="Test progress">{steps.map((label,index)=><li key={label} aria-current={index===step?"step":undefined} data-complete={index<step}>{index+1}<span>{label}</span></li>)}</ol>
-    <p className="accent-label">Step {step+1} of {steps.length}</p><h2 ref={heading} tabIndex={-1}>{steps[step]}</h2>
-    {started>0&&step>=2&&step<7&&<p className="flow-timer" role="timer">{second?`Sampling completed in ${Math.round((second.time-started)/1000)} seconds`:`Sampling window: ${Math.max(0,Math.ceil((300000-(now-started))/1000))} seconds remaining`}</p>}
-    {expired&&step<7?<div role="alert"><h3>Start with a fresh sample</h3><p>The five-minute window has passed. These photos cannot be saved as a valid timed test.</p><button className="button" onClick={event=>startSample(Math.round(performance.timeOrigin + event.timeStamp))}>Restart sampling</button></div>:<>
-    {step===0&&<><p>Welcome, {name}. Enter the code printed on your kit, or read its QR code from a photo. The code links your record to the kit; it does not certify the kit.</p><label className="field">Kit code<input value={kit} onChange={event=>setKit(event.target.value)} maxLength={80} placeholder="e.g. TTT-001"/></label><label className="field">Read a kit QR code<input type="file" accept="image/*" capture="environment" onChange={event=>{const file=event.target.files?.[0];if(file)void scan(file);}}/></label><button className="button" disabled={!/^[a-zA-Z0-9_-]{3,80}$/.test(kit)} onClick={()=>go(1)}>Continue</button></>}
-    {step===1&&<><h3>Get everything ready first</h3><ol className="test-steps"><li>Use your test kit’s instructions for sampling, reagent amounts and reaction times.</li><li>Prepare the cuvette, holder, DPD1, DPD3 and the supplied reference card or photometer.</li><li>Choose even lighting without direct sun or reflections. Only photograph the test setup.</li><li>Record both photos within five minutes of taking the fresh sample. Do not start until everything is ready.</li></ol><p>The camera records photos. Automatic colour calibration is not available; you will enter readings from your kit’s reference method.</p><button className="button" onClick={event=>startSample(Math.round(performance.timeOrigin + event.timeStamp))}>I have taken a fresh sample — start timer</button></>}
-    {step===2&&<><p>Measure free chlorine with DPD1, following your kit’s mixing and reaction instructions. Place the open cuvette in the holder beside the reference card.</p><PhotoCapture label="Photo 1 · DPD1 / free chlorine" value={first} onPhoto={photo=>{setFirst(photo);setSecond(null);}}/><button className="button" disabled={!first} onClick={()=>go(3)}>Continue to DPD3</button></>}
-    {step===3&&<><p>Add DPD3 to the same sample, following your kit’s instructions. Mix and wait for the specified reaction time, then photograph the cuvette with the reference card.</p><PhotoCapture label="Photo 2 · DPD3 / total chlorine" value={second} onPhoto={setSecond}/><button className="button" disabled={!second} onClick={()=>go(4)}>Record the readings</button></>}
-    {step===4&&<><p>Enter values read from the kit’s colour reference or photometer. Do not estimate concentrations from these screen colours. Both readings are required.</p><label className="field">Free chlorine (mg/L)<input type="number" min="0" max="10" step="any" value={free} onChange={event=>setFree(event.target.value)}/></label><label className="field">Total chlorine (mg/L)<input type="number" min="0" max="10" step="any" value={total} onChange={event=>setTotal(event.target.value)}/></label>{free!==""&&total!==""&&!numbersValid&&<p role="alert">Total chlorine must be at least free chlorine. Check both readings.</p>}<button className="button" disabled={!numbersValid} onClick={()=>go(5)}>Continue</button></>}
-    {step===5&&<><p>Describe a separate glass of fresh tap water. Never drink the reagent sample.</p><label className="flow-check"><input type="checkbox" checked={unusual} onChange={event=>setUnusual(event.target.checked)}/> There is a sudden unusual smell, discolouration or suspected contamination.</label>{unusual?<p>Skip tasting. Contact your water company and follow its advice.</p>:<>{([["Chlorine taste",taste,setTaste],["Chlorine smell",smell,setSmell]] as const).map(([label,value,setValue])=><label className="field" key={label}>{label}<select value={value} onChange={event=>setValue(event.target.value)}><option value="">Choose a score</option>{[1,2,3,4,5].map(score=><option key={score} value={score}>{score} / 5{score===1?" · not noticed":score===5?" · very strong":""}</option>)}</select></label>)}</>}<label className="field">Does this affect your drinking habits?<select value={impact} onChange={event=>setImpact(event.target.value)}><option value="none">No, I am not bothered</option><option value="some">It bothers me, but I still drink it</option><option value="avoid">I avoid tap water because of it</option></select></label><button className="button" disabled={!unusual&&(!taste||!smell)} onClick={()=>go(6)}>Review my test</button></>}
-    {(step===6||step===7)&&<><h3>{step===7?"Thank you for taking part.":"Check your result"}</h3><dl className="measurement-list"><div><dt>Free chlorine</dt><dd>{Number(free)} mg/L</dd></div><div><dt>Total chlorine</dt><dd>{Number(total)} mg/L</dd></div><div><dt>Combined chlorine · total − free</dt><dd>{Number((Number(total)-Number(free)).toFixed(4))} mg/L</dd></div></dl><p>Manual reference reading · not laboratory verified. This is not a drinking-water safety certificate.</p><p>{chlorineAdvice(data)}</p><a className="text-link" href="https://vmm.vlaanderen.be/beleid/waterbeleid/drinkwater/kwaliteit">Source: VMM drinking water quality ↗</a>
-      {step===6?<><p>Photos and your profile-linked result will be saved privately on this server. They are not automatically sent to a water company.</p><label className="flow-check"><input type="checkbox" checked={consent} onChange={event=>setConsent(event.target.checked)}/> I agree to save these photos, readings and answers to my account.</label><button className="button" disabled={!consent||busy} onClick={save}>{busy?"Saving…":"Save my test"}</button></>:<><p role="status">Saved to Account Centre. Your photos and readings are available there.</p><div className="actions"><Link className="button" href="/account">View my saved test</Link><Link className="text-link" href="/testresultaten#chloor-tips">Explore taste tips ↗</Link><Link className="text-link" href="/testresultaten#lood">Try the lead self-check ↗</Link></div><details><summary>Returning the test kit</summary><p>Follow the return instructions from the organisation that provided your kit. A return-point network and deposit refund scheme have not been confirmed; the refill map is not a map of kit return points.</p></details></>}
-    </>}
-    {step>0&&step<7&&<button type="button" className="text-link flow-back" disabled={busy} onClick={()=>go(step-1)}>Previous step</button>}
-    </>}{error&&<p role="alert">{error}</p>}
+const steps = ["Your kit", "Get ready", "PHOTO 1", "PHOTO 2", "Your experience", "Thank you"];
+function simulatedResult(kit: string) {
+  const seed = [...kit].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  const free = (4 + seed % 12) / 100;
+  const combined = (3 + seed % 15) / 100;
+  return { free, combined, total: Number((free + combined).toFixed(2)) };
+}
+function Feeling({ score }: { score: number }) {
+  return <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="35" cy="40" r="5" /><circle cx="65" cy="40" r="5" /><path d={score <= 2 ? "M30 62 Q50 85 70 62" : score === 3 ? "M30 67 Q50 64 70 67" : "M30 75 Q50 50 70 75"} fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" /></svg>;
+}
+function ExperienceSlider({ label, value, onChange, impact = false }: { label: string; value: number; onChange: (value: number) => void; impact?: boolean }) {
+  const max = impact ? 2 : 5;
+  const min = impact ? 0 : 1;
+  const description = impact ? ["It does not bother me", "I notice it, but still drink it", "I avoid tap water because of it"][value] : ["Not noticed", "Slight", "Noticeable", "Strong", "Very strong"][value - 1];
+  return <label className="experience-question"><span className="experience-question-title">{label}</span>
+    <span className="experience-answer"><span className="feeling-bubble"><Feeling score={impact ? value * 2 + 1 : value} /></span><span><strong>{description}</strong>{!impact && <span>{value} / 5</span>}</span></span>
+    <input type="range" min={min} max={max} step="1" value={value} aria-valuetext={description} onChange={event => onChange(Number(event.target.value))} style={{ "--range-fill": ((value - min) / (max - min) * 100) + "%" } as CSSProperties} />
+    <span className="range-labels"><span>{impact ? "No impact" : "Not noticed"}</span><span>{impact ? "Avoid tap water" : "Very strong"}</span></span>
+  </label>;
+}
+function WaterTimer({ seconds }: { seconds: number }) {
+  const fill = Math.max(0, Math.min(100, seconds / 3));
+  const clip = useId();
+  return <div className="water-timer" role="timer" aria-label={Math.floor(seconds / 60) + " minutes " + seconds % 60 + " seconds remaining"}>
+    <svg className="timer-drop" viewBox="0 0 200 260" aria-hidden="true"><defs><clipPath id={clip}><path d="M100 5 C85 55 18 105 18 170 C18 278 182 278 182 170 C182 105 115 55 100 5Z" /></clipPath></defs><g clipPath={"url(#" + clip + ")"}><rect width="200" height="260" fill="var(--brand-soft-blue)"/><g transform={"translate(0 " + (248 - fill * 2.25) + ")"}><path className="timer-wave-path" d="M-100 0 Q-50 -18 0 0 T100 0 T200 0 T300 0 V300 H-100Z" fill="var(--brand-blue)"/><path className="timer-wave-path timer-wave-back" d="M-100 6 Q-50 -12 0 6 T100 6 T200 6 T300 6 V300 H-100Z" fill="var(--brand-blue)" opacity=".4"/></g></g></svg>
+    <div className="timer-copy"><strong>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</strong><span>left for both photos</span></div>
+  </div>;
+}
+export function TestFlow() {
+  const [step, setStep] = useState(0);
+  const [kit, setKit] = useState("");
+  const [started, setStarted] = useState(0);
+  const [now, setNow] = useState(0);
+  const [first, setFirst] = useState<Capture | null>(null);
+  const [second, setSecond] = useState<Capture | null>(null);
+  const [taste, setTaste] = useState(1);
+  const [smell, setSmell] = useState(1);
+  const [impact, setImpact] = useState(0);
+  const [resultsOpen, setResultsOpen] = useState(false);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const shouldFocus = useRef(false);
+  const cameraStage = step === 2 || step === 3;
+  const seconds = Math.max(0, Math.ceil((300000 - ((second?.time || now) - started)) / 1000));
+  const expired = started > 0 && seconds === 0;
+  const result = simulatedResult(kit);
+  useEffect(() => { if (shouldFocus.current) { heading.current?.focus(); shouldFocus.current = false; } }, [step]);
+  useEffect(() => { if (!cameraStage || second) return; const timer = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(timer); }, [cameraStage, second]);
+  useEffect(() => {
+    if (!resultsOpen) return;
+    dialog.current?.showModal();
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => { document.body.style.overflow = overflow; };
+  }, [resultsOpen]);
+  function go(next: number) { shouldFocus.current = true; setStep(next); }
+  function start(time: number) { setStarted(time); setNow(time); setFirst(null); setSecond(null); go(2); }
+  return <section className={"chlorine-flow flow-stage-" + step}>
+    <header className="flow-top"><Link className="text-link" href="/testresultaten">← Tests</Link><span className="simulation-tag">Prototype · simulated results</span></header>
+    <div className="flow-stepper" aria-label="Test progress">{steps.map((label, index) => <span key={label} aria-current={step === index ? "step" : undefined} data-done={index < step}><span className="sr-only">{label}</span></span>)}</div>
+    <div className={step === 5 ? "sr-only" : "flow-heading"}><p className="section-label">{step < 4 ? "YOUR CHLORINE TEST" : "A MOMENT FOR YOU"} · {step + 1} / {steps.length}</p><h1 ref={heading} tabIndex={-1}>{steps[step]}</h1></div>
+    {step === 0 && <div className="flow-simple"><p>Enter the code printed on your kit.</p><label className="field">Kit code<input value={kit} onChange={event => setKit(event.target.value)} maxLength={80} placeholder="TTT-001" autoComplete="off" /></label><button className="button" disabled={!/^[a-zA-Z0-9_-]{3,80}$/.test(kit)} onClick={() => go(1)}>Let’s get started →</button></div>}
+    {step === 1 && <div className="flow-simple"><h2>A little preparation.</h2><p>Follow the steps printed on your test kit.</p><p>Set yourself up in a well-lit room, away from direct sunlight and glare. Keep your phone ready.</p><p className="flow-small">Take both photos within five minutes of collecting your sample.</p><button className="button" onClick={event => start(Math.round(performance.timeOrigin + event.timeStamp))}>Sample ready · start timer →</button></div>}
+    {cameraStage && <div className="photo-stage"><div className="photo-instructions"><WaterTimer seconds={seconds} />
+      <h2>{step === 2 ? "First, DPD1." : "Now, DPD3."}</h2><ol className="reagent-steps">{(step === 2 ? ["Add DPD1 to your fresh sample, following the steps on your kit.", "Mix as instructed, then place the cuvette in its holder.", "Keep the cuvette and reference card in view. Take PHOTO 1."] : ["Add DPD3 to the same sample, following your kit’s instructions.", "Mix and allow the reaction time stated on your kit.", "Return the cuvette to its holder. Take PHOTO 2."]).map(text => <li key={text}>{text}</li>)}</ol>
+    </div><div className="photo-workspace">
+      {expired && <div className="expired-notice" role="alert"><h2>Let’s try a fresh sample.</h2><p>The five-minute window has ended.</p><button className="button" onClick={event => start(Math.round(performance.timeOrigin + event.timeStamp))}>Restart the timer</button></div>}
+      <PhotoCapture active={cameraStage && !expired} number={step === 2 ? 1 : 2} captured={Boolean(step === 2 ? first : second)} onPhoto={photo => { if (step === 2) { setFirst(photo); setSecond(null); } else setSecond(photo); }} />
+      {!expired && <button className="button photo-next" disabled={step === 2 ? !first : !second} onClick={() => go(step === 2 ? 3 : 4)}>{step === 2 ? "Continue to PHOTO 2 →" : "Tell us about your water →"}</button>}
+    </div></div>}
+    {step === 4 && <div className="experience-space"><h2>How does your water feel?</h2><p>A fresh glass. Your own experience.</p><p className="flow-small">Use a separate glass, never the reagent sample. Skip tasting if the water looks or smells unusual.</p>
+      <div className="experience-questions"><ExperienceSlider label="How strong is the chlorine taste?" value={taste} onChange={setTaste} /><ExperienceSlider label="How strong is the chlorine smell?" value={smell} onChange={setSmell} /><ExperienceSlider label="Does it change what you drink?" value={impact} onChange={setImpact} impact /></div>
+      <button className="button" onClick={() => go(5)}>That’s my experience →</button>
+    </div>}
+    {step === 5 && <div className="flow-thanks"><p className="thanks-kicker">EVERY EXPERIENCE COUNTS</p><h2>Thank you.<br />You make a difference.</h2><p>Your perspective helps us explore the way people experience tap water.</p><p className="flow-small">This prototype keeps your photos on this screen only. The next view shows simulated values, not a camera measurement.</p><button className="water-results-button" onClick={() => setResultsOpen(true)}><span>See my results <span aria-hidden="true">↑</span></span></button></div>}
+    {step > 0 && step < 5 && <button className="text-link flow-back" onClick={() => { if (step === 3) setSecond(null); go(step - 1); }}>← Previous step</button>}
+    <dialog ref={dialog} className="chlorine-results" aria-labelledby="chlorine-results-title" onClose={() => setResultsOpen(false)}>
+      <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="simulation-tag">Simulated result · not a real measurement</p><h2 id="chlorine-results-title">Your water,<br />a little clearer.</h2><p className="result-kit">Kit {kit}</p>
+        <div className="result-bubbles">{([["Free chlorine", result.free], ["Total chlorine", result.total], ["Combined chlorine", result.combined]] as const).map(([label, value]) => <div className="result-bubble" key={label}><span>{label}</span><strong>{value.toFixed(2)}</strong><span>mg/L</span></div>)}</div>
+        <p className="result-explanation">Combined chlorine = total − free chlorine.</p><div className="result-experience"><h3>And how did it feel?</h3><p>Taste {taste}/5 · Smell {smell}/5</p><p>{["It does not bother you.", "You notice it, but still drink it.", "You avoid tap water because of it."][impact]}</p></div><p className="result-note">These generated values demonstrate the result view. They do not assess your water quality and are not saved as research measurements.</p><div className="actions"><Link className="button" href="/testresultaten#chloor-tips">Explore taste tips</Link><button className="text-link" onClick={() => { dialog.current?.close(); go(4); }}>Back to my experience</button></div>
+      </div>
+    </dialog>
   </section>;
 }
