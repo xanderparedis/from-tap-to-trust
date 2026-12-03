@@ -55,6 +55,14 @@ test("registration without configuration cannot claim a real account was created
   assert.ok((await actions().registerAccount({}, form())).error);
 });
 
+test("an existing username can sign in without relaxing email registration or password creation rules", () => {
+  const result = validation.accountInput(form({email:' Xander ',password:'abc'}),false);
+  assert.equal(result.email,'xander');
+  assert.equal(result.password,'abc');
+  assert.ok(validation.accountInput(form({email:'xander'}),true).error);
+  assert.ok(validation.accountInput(form({email:'bad user',password:'abc'}),false).error);
+});
+
 test("real signup uses password and a fixed email confirmation callback", async () => {
   let request;
   const api = actions({ signUp: async (value) => {
@@ -94,9 +102,9 @@ test("demo registration stores salted password hashes and supports logout and lo
   const { api, localStorage } = demo();
   assert.equal(await api.demoAuthenticate(form(), true), "demo@example.test");
   assert.equal(api.demoSession(), "demo@example.test");
-  const stored = localStorage.getItem("tap-to-trust.demo-accounts.v1");
+  const stored = localStorage.getItem("tap-to-trust.demo-accounts.v2");
   assert.doesNotMatch(stored, /Test-account-123/);
-  const record = JSON.parse(stored)[0];
+  const record = JSON.parse(stored).find(record => record.email === "demo@example.test");
   assert.match(record.salt, /^[a-f0-9]{32}$/);
   assert.match(record.digest, /^[a-f0-9]{64}$/);
   api.demoSignOut();
@@ -117,9 +125,27 @@ test("two demo accounts with identical passwords get different salted hashes", a
   const { api, localStorage } = demo();
   await api.demoAuthenticate(form(), true);
   await api.demoAuthenticate(form({ email: "second@example.test" }), true);
-  const records = JSON.parse(localStorage.getItem("tap-to-trust.demo-accounts.v1"));
+  const records = JSON.parse(localStorage.getItem("tap-to-trust.demo-accounts.v2"));
   assert.notEqual(records[0].salt, records[1].salt);
   assert.notEqual(records[0].digest, records[1].digest);
+});
+
+test("account reset removes legacy browser accounts and sessions once, preserving accounts created afterwards", async () => {
+  const {api,localStorage,sessionStorage} = demo();
+  localStorage.setItem("tap-to-trust.demo-accounts.v1", JSON.stringify([{email:"old@example.test",salt:"0".repeat(32),digest:"0".repeat(64)}]));
+  sessionStorage.setItem("tap-to-trust.demo-session.v1", "old@example.test");
+  assert.equal(api.demoSession(),null);
+  api.initialiseDemoAccounts();
+  assert.equal(localStorage.getItem("tap-to-trust.demo-accounts.v1"),null);
+  assert.equal(sessionStorage.getItem("tap-to-trust.demo-session.v1"),null);
+  const accounts = JSON.parse(localStorage.getItem("tap-to-trust.demo-accounts.v2"));
+  assert.equal(accounts.length,1);
+  assert.equal(accounts[0].email,"xander");
+  await assert.rejects(api.demoAuthenticate(form({email:"old@example.test"}),false),/incorrect/);
+  await api.demoAuthenticate(form(),true);
+  api.initialiseDemoAccounts();
+  assert.equal(api.demoSession(),"demo@example.test");
+  assert.equal(JSON.parse(localStorage.getItem("tap-to-trust.demo-accounts.v2")).length,2);
 });
 
 test("real logout revokes the current session and handles failure", async () => {

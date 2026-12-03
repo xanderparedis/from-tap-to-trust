@@ -1,12 +1,20 @@
 // Prototype only: browser records never authorize access to server data or uploads.
 import { accountInput } from "./validation";
 
-const ACCOUNTS = "tap-to-trust.demo-accounts.v1";
-const SESSION = "tap-to-trust.demo-session.v1";
+const ACCOUNTS = "tap-to-trust.demo-accounts.v2";
+const SESSION = "tap-to-trust.demo-session.v2";
 type DemoAccount = { email: string; salt: string; digest: string };
+// Public browser-only access; never used to authorize server data.
+const initialAccount: DemoAccount = {"email":"xander","salt":"2623eae90b4f50a74953511a75d6d516","digest":"0b29e48f11dbf75ef6232eb3203009dac64e794084923ec2160d940cb89d963d"};
+
+export function initialiseDemoAccounts() {
+  if (localStorage.getItem(ACCOUNTS) === null) localStorage.setItem(ACCOUNTS, JSON.stringify([initialAccount]));
+  localStorage.removeItem("tap-to-trust.demo-accounts.v1");
+  sessionStorage.removeItem("tap-to-trust.demo-session.v1");
+}
 
 function readAccounts(): DemoAccount[] {
-  const records: unknown = JSON.parse(localStorage.getItem(ACCOUNTS) || "[]");
+  const records: unknown = JSON.parse(localStorage.getItem(ACCOUNTS) || JSON.stringify([initialAccount]));
   if (!Array.isArray(records) || records.some((record) => !record || typeof record.email !== "string" ||
     typeof record.salt !== "string" || !/^[a-f0-9]{32}$/.test(record.salt) ||
     typeof record.digest !== "string" || !/^[a-f0-9]{64}$/.test(record.digest))) {
@@ -34,6 +42,7 @@ export function demoSession() {
 }
 
 export async function demoAuthenticate(form: FormData, register: boolean) {
+  initialiseDemoAccounts();
   const input = accountInput(form, register);
   if ("error" in input) throw new Error(input.error);
   const accounts = readAccounts();

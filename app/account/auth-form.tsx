@@ -1,9 +1,9 @@
 "use client";
 
-import { useActionState, useState, useSyncExternalStore } from "react";
+import { useActionState, useEffect, useState, useSyncExternalStore } from "react";
 import { useFormStatus } from "react-dom";
 import { registerAccount, loginAccount, type AuthState } from "./actions";
-import { demoAuthenticate, demoSession, demoSignOut } from "../../lib/auth/demo";
+import { demoAuthenticate, demoSession, demoSignOut, initialiseDemoAccounts } from "../../lib/auth/demo";
 
 function subscribeDemo(change: () => void) {
   window.addEventListener("storage", change);
@@ -41,8 +41,8 @@ function CredentialsForm({ register, demo, onDemoLogin }: { register: boolean; d
   return (
     <form action={action} className="account-form">
       <fieldset disabled={pending} className="account-fields">
-        <label htmlFor="account-email">{"Email address"}</label>
-        <input id="account-email" type="email" name="email" autoComplete="email" maxLength={254} placeholder="jij@voorbeeld.be" required />
+        <label htmlFor="account-email">{register ? "Email address" : "Username or email address"}</label>
+        <input id="account-email" type={register ? "email" : "text"} name="email" autoComplete={register ? "email" : "username"} maxLength={254} placeholder={register ? "jij@voorbeeld.be" : "Your username or email"} required />
         <label htmlFor="account-password">{"Password"}</label>
         <input id="account-password" type={visible ? "text" : "password"} name="password"
           autoComplete={register ? "new-password" : "current-password"} minLength={register ? 10 : 1} maxLength={128}
@@ -62,10 +62,20 @@ function CredentialsForm({ register, demo, onDemoLogin }: { register: boolean; d
 }
 
 export function AuthForm({ demo }: { demo: boolean }) {
-  const [register, setRegister] = useState(true);
+  const [register, setRegister] = useState(false);
   const session = useSyncExternalStore(subscribeDemo, demo ? demoSnapshot : noSession, serverSnapshot);
   const email = session !== "loading" && session !== "storage-unavailable" ? session : null;
   const [storageError, setStorageError] = useState(false);
+
+  useEffect(() => {
+    if (!demo) return;
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try { initialiseDemoAccounts(); refreshDemo(); } catch { setStorageError(true); }
+    });
+    return () => { active = false; };
+  }, [demo]);
 
   if (demo && session === "loading") return <p role="status">{"Loading your account…"}</p>;
 
