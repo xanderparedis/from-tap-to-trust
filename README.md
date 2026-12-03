@@ -1,5 +1,13 @@
 # From Tap to Trust
 
+## Aanpasbare QR-bestemming
+
+De gedrukte QR-code verwijst naar `https://from-tap-to-trust.vercel.app/qr`.
+Deze vaste link stuurt voorlopig door naar `/kaart`. Wijzig later alleen de
+`destination` van `/qr` in `next.config.ts` en publiceer de wijziging om dezelfde
+QR-code een andere bestemming te geven. Houd `permanent: false` zodat bezoekers
+geen permanente doorverwijzing opslaan. Behoud altijd de vaste `/qr`-link.
+
 ## Zelf inhoud aanpassen
 
 Open [inhoud.json](inhoud.json). Daar staan de teksten van **Start** en **Nieuwsbrief**. Kopieer een bericht in `nieuwsbrief.berichten` om een update, evenement of sponsor toe te voegen. Vul `rubriek`, een unieke `titel` en `tekst` in. Gebruik indien nodig een korte omschrijving in `beeldPlaceholder`. Voeg voor een echte foto `afbeelding` toe met `pad` en `alt`, zoals bij de mascottes. Een foto krijgt voorrang boven de placeholder. Voeg optioneel `link` toe met `adres` en `tekst`. Het label bij de plek voor de startvideo staat onder `start.videoPlaceholder`.
