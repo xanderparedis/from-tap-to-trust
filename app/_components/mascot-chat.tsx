@@ -43,7 +43,7 @@ export function MascotChat({ messages, replying, onAsk, onReset, onNavigate }: {
 
   return <div className="mascot-chat">
     <div className="mascot-chat-toolbar">
-      <p>Water tips, little chats & quick maths</p>
+      <p>Here to help</p>
       <button type="button" onClick={() => { onReset(); setDraft(""); input.current?.focus({ preventScroll: true }); }}
         disabled={messages.length === 1 && !replying}>New chat</button>
     </div>

@@ -102,7 +102,7 @@ export function answerWebsiteQuestion(question: string, pathname = "/", previous
   const conversation = conversationAnswer(question.trim().slice(0, 500));
   if (conversation) return conversation;
   if (!text) return {
-    topic: "welcome", text: "Hi! I’m your water guide: a little drop with a lot of curiosity. Ask me about tap water, have a little chat or try a quick sum. What’s on your mind?",
+    topic: "welcome", text: "Hi, I’m your water guide. What would you like to know?",
     links: [], suggestions: ["How can I test my water?", "Where can I refill my bottle?", "Where does my water come from?"],
   };
   if (/nearest|closest|dichtst|automati|gps|geolocation|my location|mijn locatie/.test(text)) return {
@@ -149,9 +149,9 @@ export function answerWebsiteQuestion(question: string, pathname = "/", previous
   if (faq && faq.score >= 2.5) return { topic: "faq", text: faq.answer, links: [{ href: faq.href, label: faq.question }], suggestions: ["Where can I find the sources?"] };
   return {
     topic: "unknown", text: /\b(hoe|wat|waar|wie|ik|je|een|het)\b/.test(text)
-      ? "Hmm, dat weet ik nog niet zo goed. Kun je iets meer vertellen? Ik kan je helpen met de waterinformatie op deze site, een babbeltje of een kleine rekensom."
-      : "Hmm, I’m not sure about that one yet. Could you tell me a little more? I can help with this site’s water information, a little chat or a quick sum.",
+      ? "Daar heb ik niet meteen een goed antwoord op. Wat zou je precies willen weten?"
+      : "I’m not sure about that one. What would you like to find out?",
     links: [],
-    suggestions: ["How can I test my water?", "Where can I refill my bottle?"],
+    suggestions: [],
   };
 }

@@ -50,7 +50,7 @@ export function conversationAnswer(question: string): GuideAnswer | null {
   const text = question.toLowerCase().trim().replace(/[?!]+$/, "").replace(/\.$/, "").trim();
   const dutch = /\b(hoe|hoeveel|wat|hallo|hoi|bedankt|dank|je|jij|bereken|reken|grap|grapje|gaat|ik)\b/.test(text);
   const reply = (en: string, nl: string, topic = "conversation"): GuideAnswer => ({
-    topic, text: dutch ? nl : en, links: [], suggestions: dutch ? ["Vertel een grapje", "Hoeveel is 12 × 3?"] : ["Tell me a joke", "How much is 12 × 3?"],
+    topic, text: dutch ? nl : en, links: [], suggestions: [],
   });
   const expression = text.replace(/^(?:how much is|what is|what's|calculate|compute|solve|hoeveel is|wat is|bereken|reken uit)\s+/, "")
     .replace(/\b(?:multiplied by|times|maal|keer)\b/g, "*").replace(/\b(?:divided by|gedeeld door)\b/g, "/")
@@ -70,8 +70,8 @@ export function conversationAnswer(question: string): GuideAnswer | null {
     }
   }
   if (/^(hi|hello|hey|hallo|hoi|good morning|good evening|goedemorgen|goedenavond)[!. ]*$/.test(text)) return reply(
-    "Hey! Good to see you. Ready for a water question, a little chat or a quick sum?",
-    "Hoi! Leuk dat je er bent. Een watervraag, een babbeltje of een rekensommetje?",
+    "Hey! What’s on your mind?",
+    "Hoi! Waar kan ik je mee helpen?",
   );
   if (/^(thanks|thank you|thank you so much|thx|bedankt|dank je|dankjewel|dank je wel|merci)[!. ]*$/.test(text)) return reply(
     "You’re welcome. That’s what a little water guide is for!", "Graag gedaan. Daar is een klein watergidsje voor!",
@@ -80,12 +80,18 @@ export function conversationAnswer(question: string): GuideAnswer | null {
     "Going with the flow! What’s on your mind today?", "Ik ga lekker met de stroom mee! Waar kan ik je mee helpen?",
   );
   if (/who are you|what(?:'s| is) your name|wie ben je|hoe heet je/.test(text)) return reply(
-    "I’m your water guide: a little drop with a lot of curiosity. I help you explore this site, and I’m up for a little chat too.",
-    "Ik ben je watergids: een klein druppeltje met veel nieuwsgierigheid. Ik wijs je de weg op deze site en ben ook altijd te vinden voor een babbeltje.",
+    "I’m your water guide. I’m here to help you find your way around and make sense of the water information. What would you like to know?",
+    "Ik ben je watergids. Ik help je de weg te vinden en de waterinformatie te begrijpen. Wat wil je weten?",
   );
   if (/what can you do|what can i ask|wat kan (ik|jij|je)|are you (an? )?ai|ben je (een )?ai/.test(text)) return reply(
-    "I can guide you around this website, explain its water information, do small calculations and have a little chat. I work locally; I don’t search the internet or know every topic.",
-    "Ik help je de weg te vinden op deze site, leg de waterinformatie uit, maak kleine rekensommen en babbel een beetje mee. Ik werk lokaal; ik doorzoek het internet niet en weet niet alles.",
+    "I’m here to help with your questions. I work locally with this site’s information and built-in replies, so I won’t always have an answer. What would you like to know?",
+    "Ik help je graag met je vragen. Ik werk lokaal met de informatie op deze site en ingebouwde antwoorden, dus ik weet niet alles. Wat wil je weten?",
+  );
+  if (/^(?:can you help(?: me)?|could you help(?: me)?|help me|kun je (?:mij |me )?helpen|kan je (?:mij |me )?helpen|help me even)$/.test(text)) return reply(
+    "Of course. What would you like a hand with?", "Natuurlijk. Waar loop je tegenaan?",
+  );
+  if (/^(?:i (?:don'?t|do not) understand|that'?s confusing|ik (?:snap|begrijp) (?:het|dat) niet|dat is onduidelijk)$/.test(text)) return reply(
+    "Which part is unclear? Tell me where you got stuck and we’ll take it from there.", "Welk stukje is onduidelijk? Zeg even waar je vastloopt, dan kijken we er samen naar.",
   );
   if (/tell me a joke|make me laugh|vertel.*grap|grapje|ik verveel me|i(?:'m| am) bored/.test(text)) return reply(
     "Why is a water guide so relaxed? It just goes with the flow.", "Waarom is een watergids zo ontspannen? Die gaat gewoon met de stroom mee.",

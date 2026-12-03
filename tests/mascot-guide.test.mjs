@@ -101,3 +101,13 @@ test("responds with personality to greetings, thanks, jokes and stray letters", 
   assert.match(answer("HHHHH").text, /splash of letters/);
   assert.match(answer("Are you an AI?").text, /work locally/);
 });
+
+test("conversation stays natural without advertising maths or unrelated follow-up tricks", () => {
+  for (const question of ["", "Hello", "Hallo", "What can you do?", "Ik zoek iets anders", "1+1"]) {
+    const result = answer(question);
+    assert.doesNotMatch(result.text, /quick sum|rekensom|small calculations|small sum/);
+    assert.ok(!result.suggestions.some(suggestion => /12|joke|grap|sum|math/i.test(suggestion)));
+  }
+  assert.match(answer("Can you help me?").text, /Of course/);
+  assert.match(answer("Ik snap het niet").text, /Welk stukje/);
+});
