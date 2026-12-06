@@ -27,14 +27,14 @@ function ExperienceSlider({ label, value, onChange, impact = false }: { label: s
   const min = impact ? 0 : 1;
   const max = impact ? 2 : 5;
   const position = value ?? (impact ? 1 : 3);
-  const answer = value === null ? "No answer yet" : options[value-min];
+  const answer = value === null ? "No answer yet" : options[Math.round(value)-min];
   return <fieldset className="experience-question"><legend id={id} className="experience-question-title">{label} <span className="optional-label">Optional</span></legend>
-    <div className="experience-answer"><span className="feeling-bubble"><SimpleWaterMascot /></span><output id={`${id}-answer`} htmlFor={`${id}-range`} aria-live="polite"><strong>{answer}</strong><span>{value===null?"Move or tap the slider to answer.":!impact?`${value} / 5`:"Your drinking habits"}</span></output></div>
+    <div className="experience-answer"><span className="feeling-bubble"><SimpleWaterMascot mood={value===null?.5:(value-min)/(max-min)} /></span><output id={`${id}-answer`} htmlFor={`${id}-range`} aria-live="polite"><strong>{answer}</strong><span>{value===null?"Move or tap the slider to answer.":!impact?`${value} / 5`:"Your drinking habits"}</span></output></div>
     <div className="liquid-slider" data-unanswered={value===null} style={{"--range-fill":`${(position-min)/(max-min)*100}%`} as CSSProperties}>
       <span className="liquid-track" aria-hidden="true"><span className="liquid-fill"><svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M0 10 Q37 0 75 10 T150 10 T225 10 T300 10 V30 H0Z"/></svg></span></span>
-      <input id={`${id}-range`} type="range" min={min} max={max} step={1} value={position} aria-labelledby={id} aria-describedby={`${id}-answer`} aria-valuetext={answer} onChange={event=>onChange(Number(event.currentTarget.value))} onPointerUp={event=>onChange(Number(event.currentTarget.value))} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onChange(position);}}}/>
+      <input id={`${id}-range`} type="range" min={min} max={max} step={.01} value={position} aria-labelledby={id} aria-describedby={`${id}-answer`} aria-valuetext={value===null?answer:`${answer}${impact?"":`, ${value} out of 5`}`} onChange={event=>onChange(Number(event.currentTarget.value))} onPointerUp={event=>onChange(Number(event.currentTarget.value))} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onChange(position);}}}/>
     </div>
-    <div className={`range-labels${impact?" range-labels-impact":""}`} aria-hidden="true">{options.map((text,index)=><span key={text} data-selected={value===index+min}>{!impact&&<b>{index+min}</b>}{text}</span>)}</div>
+    <div className={`range-labels${impact?" range-labels-impact":""}`} aria-hidden="true">{options.map((text,index)=><span key={text} data-selected={value!==null&&Math.round(value)===index+min}>{!impact&&<b>{index+min}</b>}{text}</span>)}</div>
     {value!==null && <button className="text-link" type="button" onClick={()=>onChange(null)}>Clear answer</button>}
   </fieldset>;
 }
@@ -97,11 +97,11 @@ export function TestFlow() {
       <PhotoCapture key={started} active={cameraStage && !expired} number={step === 3 ? 1 : 2} photo={step === 3 ? first : second} onPhoto={photo => { if (step === 3) { setFirst(photo); setSecond(null); } else setSecond(photo); }} />
       {!expired && <button className="button photo-next" disabled={step === 3 ? !first : !second} onClick={() => {if(step===4)setPreview(createSimulatedChlorineReadings());go(step === 3 ? 4 : 5);}}>{step === 3 ? "Continue to PHOTO 2 →" : "Complete my self-test →"}</button>}
     </div></div>}
-    {step === 5 && <div className="flow-thanks"><p className="thanks-kicker">YOUR SELF-TEST OVERVIEW</p><h2>Thank you.<br />For a closer look.</h2><p>Your answers about untreated water are ready to review alongside your photos.</p><StepInfo step={5}/><button className="water-results-button" onClick={() => setResultsOpen(true)}><WaterSurface/><span>View my test <span aria-hidden="true">↑</span></span></button></div>}
+    {step === 5 && <div className="flow-thanks"><p className="thanks-kicker">YOUR SELF-TEST OVERVIEW</p><h2>Thank you.<br />You make a difference.</h2><p>Your answers about untreated water are ready to review alongside your photos.</p><StepInfo step={5}/><button className="water-results-button" onClick={() => setResultsOpen(true)}><WaterSurface/><span>View my test <span aria-hidden="true">↑</span></span></button></div>}
     {step > 0 && step < 5 && <button className="text-link flow-back" onClick={() => go(step - 1)}>← Previous step</button>}
     <dialog ref={dialog} className="chlorine-results" aria-labelledby="chlorine-results-title" onClose={() => setResultsOpen(false)}>
-      <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="flow-account-label">A CLOSER LOOK AT YOUR WATER</p><h2 id="chlorine-results-title">A little chlorine.<br/>A clearer picture.</h2><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file?"captured":"not provided"} · PHOTO 2: {second?.file?"captured":"not provided"}</p>
-        <ChlorineResult readings={preview} experience={{taste,smell,impact}} mode="simulated"/>
+      <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="flow-account-label">YOUR WATER, A LITTLE BETTER UNDERSTOOD</p><h2 id="chlorine-results-title">Trust your tap.</h2><p className="result-subtitle">Your chlorine result, simply explained.</p><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file?"captured":"not provided"} · PHOTO 2: {second?.file?"captured":"not provided"}</p>
+        <ChlorineResult readings={preview} experience={{taste,smell,impact:impact===null?null:Math.round(impact)}} mode="simulated"/>
         <div className="actions"><Link className="button" href="/grandmothers-tips">Grandmother’s tips</Link><button className="text-link" onClick={() => { dialog.current?.close(); go(1); }}>Back to my experience</button></div>
       </div>
     </dialog>
