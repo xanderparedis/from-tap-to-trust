@@ -1,0 +1,13 @@
+.next-steps { margin-block: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--surface-border); }
+.next-steps header { margin-bottom: 1.4rem; }
+.next-steps h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-top: .5rem; }
+.next-steps nav { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
+.next-steps nav > a { display: flex; flex-direction: column; align-items: start; position: relative; border-radius: 1.3rem; padding: 1.5rem; border: 1px solid var(--surface-border); background: var(--surface); }
+.next-step-icon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: var(--brand-paper); margin-bottom: 1rem; }
+.next-steps svg { width: 1.25rem; height: 1.25rem; }
+.next-steps h3 { font-size: 1.3rem; line-height: 1.2; margin-bottom: .7rem; }
+.next-steps p { font-size: .9rem; line-height: 1.6; margin-bottom: 1.4rem; }
+.next-step-arrow { margin-top: auto; align-self: end; }
+.next-steps nav > a:hover { border-color: var(--brand-blue); }
+@media (prefers-reduced-motion: no-preference) { .next-step-arrow { transition: transform .2s ease; } .next-steps nav > a:hover .next-step-arrow { transform: translateX(4px); } }
+@media (max-width: 700px) { .next-steps nav { grid-template-columns: 1fr; } .next-steps nav > a { padding: 1.25rem; } }

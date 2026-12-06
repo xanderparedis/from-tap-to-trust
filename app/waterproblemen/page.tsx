@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Intro } from "../_components/content";
+import { NextSteps } from "../_components/next-steps";
 
 export const metadata: Metadata = { title: "Water issues" };
 
@@ -29,6 +30,7 @@ export default function ProblemsPage() {
         <Link className="button" href="/contact">{"Get in touch"}</Link>
         <Link className="text-link" href="/testresultaten#lood">{"Go to the lead self-check "}<span aria-hidden="true">↗</span></Link>
       </div>
+      <NextSteps from="issues" />
     </>
   );
 }

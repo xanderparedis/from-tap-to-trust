@@ -16,6 +16,7 @@ const primary = [
 ] as const;
 
 const secondary = [
+  ["/#citizen-science", "Citizen science & participation"],
   ["/veelgestelde-vragen", "Frequently asked questions"],
   ["/waterproblemen", "Water issues"],
   ["/#nieuwsbrief", "Newsletter"],
@@ -31,7 +32,7 @@ const panels = [
     links: [["/ontdek", "Explore everything"], ["/testresultaten", "Explore the tests"], ["/testresultaten#chloor", "Chlorine test"], ["/testresultaten#lood", "Lead self-check"], ["/grandmothers-tips", "Grandmother’s tips"], ["/mijn-water", "Where does my tap water come from?"], ["/veelgestelde-vragen#keuzes", "Facts & misconceptions"], ["/veelgestelde-vragen", "Frequently asked questions"]],
   },
   {
-    label: "Trusted by us", href: "/kaart",
+    label: "Refill map", href: "/kaart",
     title: "Tap water on the go", description: "See where you can refill your bottle in Antwerp.",
     image: "Public refill point in Antwerp",
     links: [["/kaart", "Open the refill map"]],

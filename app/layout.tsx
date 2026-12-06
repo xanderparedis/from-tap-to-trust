@@ -6,10 +6,11 @@ import { FooterWave } from "./_components/footer-wave";
 import { MascotHelper } from "./_components/mascot-helper";
 import "./globals.css";
 import "./_components/mascot-helper.css";
+import { start } from "../inhoud.json";
 
 export const metadata: Metadata = {
   title: { default: "From Tap to Trust", template: "%s | From Tap to Trust" },
-  description: "Discover where your tap water comes from, find a refill point and explore home testing.",
+  description: `${start.titel}. Explore the self-test demo, learn about citizen science and discover where your tap water comes from with From Tap to Trust.`,
 };
 
 export const viewport: Viewport = { themeColor: "#edf2fd", viewportFit: "cover" };
@@ -26,10 +27,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="frame footer-content">
             <Link href="/" className="footer-brand">
               <Image src="/brand/water-symbol.png" alt="" width={28} height={28} unoptimized />
-              <span>From Tap to Trust</span>
+              <span>From Tap to Trust<small className="footer-slogan">{start.titel}</small></span>
             </Link>
             <nav className="footer-links" aria-label={"Footer links"}>
               <Link href="/privacy">Your data & choices</Link>
+              <Link href="/#citizen-science">Citizen science & participation</Link>
               <Link href="/veelgestelde-vragen">{"Frequently asked questions"}</Link>
               <Link href="/bronnen">{"Sources"}</Link>
               <Link href="/contact">{"Something wrong? Get in touch "}<span aria-hidden="true">↗</span></Link>

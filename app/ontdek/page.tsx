@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AppIcon } from "../_components/app-icon";
 import { Intro } from "../_components/content";
+import { NextSteps } from "../_components/next-steps";
 
 export const metadata: Metadata = { title: "Discover" };
 
@@ -52,5 +53,6 @@ export default function DiscoverPage() {
         </Link>
       ))}
     </nav>
+    <NextSteps from="discover" />
   </>;
 }

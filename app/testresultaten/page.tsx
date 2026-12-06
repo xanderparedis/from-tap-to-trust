@@ -6,6 +6,7 @@ import { ChlorineDemo } from "./test-tools";
 import { LeadCheck } from "./lead-check";
 import { TestRoutes } from "./test-routes";
 import { DataNotice } from "../_components/data-notice";
+import { NextSteps } from "../_components/next-steps";
 
 export const metadata: Metadata = { title: "My tests and results" };
 
@@ -78,6 +79,7 @@ export default function TestsPage() {
           </section>
         )}
       />
+      <NextSteps from="tests" />
     </>
   );
 }

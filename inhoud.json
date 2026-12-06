@@ -7,25 +7,25 @@
   },
   "start": {
     "label": "Citizen science for tap water",
-    "titel": "You can trust your tap.",
-    "intro": "Help us make your tap water even better!",
+    "titel": "Trust your tap",
+    "intro": "Get to know your water. Start with the self-test demo, explore the science and find your own next step.",
     "videoPlaceholder": "From the tap to the test kit",
     "missie": {
       "titel": "What we do",
-      "intro": "We make tap water the natural choice by building trust, sharing reliable information, and improving its taste.",
-      "tekst": "Through accessible home testing and citizen science, we empower people to better understand their tap water and help make it even better."
+      "intro": "People and researchers, asking questions together.",
+      "tekst": "Citizen science means people contribute observations using a shared method, while researchers assess the data and explain what it means. From Tap to Trust aims to explore how chlorine readings relate to taste and smell at home."
     },
     "waarom": {
       "titel": "Why drink tap water?",
-      "tekst": "For our health, our planet and your wallet."
+      "tekst": "Understand your water. Explore your choices. Make room for a refill."
     },
     "functiesTitel": "Explore your tap water",
     "functies": [
       {
         "titel": "Test your tap",
-        "tekst": "Get to know your tap water through home testing and citizen science.",
+        "tekst": "Try the chlorine demo or complete the lead self-check. No account needed; exploring is separate from research participation.",
         "adres": "/testresultaten",
-        "actie": "Go to my tests"
+        "actie": "Choose your self-test"
       },
       {
         "titel": "Where does my tap water come from?",
@@ -43,7 +43,7 @@
   },
   "nieuwsbrief": {
     "titel": "Newsletter",
-    "intro": "From Tap to Trust updates on our citizen science research into tap water.",
+    "intro": "Follow From Tap to Trust as we develop the kit and prepare a future citizen science study. Research participation is not open yet.",
     "berichten": [
       {
         "rubriek": "Research",

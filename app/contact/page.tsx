@@ -25,7 +25,7 @@ export default function ContactPage() {
         <section className="panel">
           <h2>{"The research platform"}</h2>
           <p>{"The project team's contact channel will be available when the pilot starts."}</p>
-          <Link className="text-link" href="/#nieuwsbrief">{"Read the newsletter "}<span aria-hidden="true">↗</span></Link>
+          <Link className="text-link" href="/#citizen-science">{"How participation works "}<span aria-hidden="true">↗</span></Link>
         </section>
       </div>
     </>

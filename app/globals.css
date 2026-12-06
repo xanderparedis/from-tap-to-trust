@@ -69,6 +69,7 @@
 .experience-options [data-selected="true"] > span { background: var(--brand-blue); color: white; }
 .experience-options strong { font: 700 1.3rem/1 var(--brand-heading); }
 .account-help .text-link { font-size: inherit; }
+.footer-slogan { display: block; font: 400 .8rem/1.5 var(--brand-body); margin-top: .25rem; }
 
 body {
   min-height: 100svh;
