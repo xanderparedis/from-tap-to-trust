@@ -56,7 +56,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
           ) : (
             <>
               <h2 id="account-title">{"Account access"}</h2>
-              <p>{"Manage your access to From Tap to Trust."}</p>
+              <p>{"Manage your access to Trust your tap."}</p>
               <AuthForm demo={demo} />
             </>
           )}

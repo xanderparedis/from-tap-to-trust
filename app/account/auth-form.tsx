@@ -95,7 +95,7 @@ export function AuthForm({ demo, returnTo="/account" }: { demo: boolean; returnT
       {(storageError || session === "storage-unavailable") && <p className="account-message" role="alert">{"Your browser storage is unavailable. Allow local storage to use your account."}</p>}
       {demo && email ? <div className="account-demo-profile">
         <span className="account-badge">{"Signed in on this device"}</span>
-        <h3>{"Welcome to From Tap to Trust"}</h3>
+        <h3>{"Welcome to Trust your tap"}</h3>
         <p className="account-email">{email}</p>
         <p role="status">{"You are signed in. Choose a self-test to continue."}</p>
         <Link className="text-link" href="/testresultaten">Go to my tests ↗</Link>

@@ -212,7 +212,7 @@ function TenantDraft({ answers, result }: { answers: LeadAnswers; result: LeadRe
   const confirmed = result.category === "confirmed";
   const message = [
     landlord.trim() ? "Dear " + landlord.trim() + "," : "Dear landlord,",
-    "I completed the From Tap to Trust lead self-check for my rented home (" + (address.trim() || "[address of the rented home]") + ").",
+    "I completed the Trust your tap lead self-check for my rented home (" + (address.trim() || "[address of the rented home]") + ").",
     "The self-check highlighted the following: " + reason + ".",
     confirmed
       ? "According to the information I have, lead drinking water pipes have been identified and have not yet been fully replaced. Could you arrange for a plumber to replace them and let me know what follow-up you plan?"
@@ -266,7 +266,7 @@ function OwnerDraft({ answers, result }: { answers: LeadAnswers; result: LeadRes
       ...(String(data.get("name")||"").trim() ? ["Name: " + String(data.get("name")).trim()] : []),
       ...(String(data.get("address")||"").trim() ? ["Address: " + String(data.get("address")).trim()] : []),
       ...(date ? ["Preferred date: " + day + "/" + month + "/" + year] : []),
-      ...(data.has("share-answers") ? ["From Tap to Trust self-check: " + result.score + "/100 points (" + leadResultLabels[result.category] + ")"] : []),
+      ...(data.has("share-answers") ? ["Trust your tap self-check: " + result.score + "/100 points (" + leadResultLabels[result.category] + ")"] : []),
       ...(data.has("share-answers") ? summary : []),
       "Could you let me know how we can arrange sampling?",
     ];

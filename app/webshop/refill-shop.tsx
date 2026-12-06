@@ -113,7 +113,7 @@ export function RefillShop({ products, intro }: { products: StoreProduct[]; intr
   }
 
   return <div className="refill-shop">
-    <div className="store-top"><p>From Tap to Trust / Shop</p><button className="store-bag-button" onClick={openBag} aria-label={`Open shopping bag, ${count} items`}><AppIcon name="shop"/> Your bag <span>{count}</span></button></div>
+    <div className="store-top"><p>Trust your tap / Shop</p><button className="store-bag-button" onClick={openBag} aria-label={`Open shopping bag, ${count} items`}><AppIcon name="shop"/> Your bag <span>{count}</span></button></div>
     <section className="store-hero" aria-labelledby="store-title"><div className="store-hero-copy"><p className="store-eyebrow">A LITTLE REFILL GOES A LONG WAY</p><h1 id="store-title">Good habits.<br/>Great company.</h1><p>{intro}</p><a className="store-primary" href="#store-collection">Meet the collection <span aria-hidden="true">↗</span></a></div><div className="store-hero-products"><span className="store-hero-disc"/><div className="store-hero-bottle"><ProductVisual product={products[0]} colour="#144bba"/></div><div className="store-hero-cup"><ProductVisual product={products.find(product => product.soort === "test") ?? products[0]} colour="#EB5809"/></div><span className="store-hero-sticker">just<br/>refill.</span></div></section>
     <p className="store-demo-note">Prices coming soon.</p>
     {storageError && <p className="store-small" role="status">Your browser could not save everything. The shop still works in this open tab.</p>}

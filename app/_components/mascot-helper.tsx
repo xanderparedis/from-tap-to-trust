@@ -132,7 +132,7 @@ export function MascotHelper() {
   </button>;
 
   return (
-    <aside ref={root} className="mascot-helper" data-closing={closing} aria-label={"From Tap to Trust help"}>
+    <aside ref={root} className="mascot-helper" data-closing={closing} aria-label={"Trust your tap help"}>
       {open && (
         <div id={id} className="mascot-helper-popover" role="dialog" aria-modal="false" aria-labelledby={`${id}-title`} aria-hidden={closing || undefined} inert={closing}>
           <div className="mascot-helper-panel mascot-helper-chat-panel">

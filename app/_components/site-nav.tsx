@@ -193,7 +193,7 @@ export function SiteNav() {
           <Link href="/" className="site-brand" onClick={() => setOpenFor(null)}>
             <Image src="/brand/logo.svg" alt="" width={758} height={512} className="site-logo" unoptimized />
             <span className="brand-wordmark">
-              From <strong>tap</strong> to <strong>trust</strong><span className="brand-period" aria-hidden="true" />
+              <strong>Trust</strong> your <strong>tap</strong><span className="brand-period" aria-hidden="true" />
             </span>
           </Link>
           <nav className="site-nav" aria-label={"Main navigation"}

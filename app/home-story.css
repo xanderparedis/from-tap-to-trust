@@ -1,4 +1,13 @@
 /* Homepage only: broad brand colours, with the content kept on one grid. */
+.start-hero.frame { width: calc(100% - clamp(2rem,6vw,8rem)); max-width: none; padding-inline: 0; gap: clamp(2rem,5vw,6rem); }
+.start-hero h1 { font-size: clamp(3.2rem,7.8vw,8.5rem); max-width: 10ch; }
+@media (prefers-reduced-motion: reduce), (max-height: 33.999rem) {
+  .start-scene { display: grid; align-items: center; min-height: calc(100svh - var(--site-header-height)); padding-block: 1.5rem; }
+}
+@media (max-width:43rem) {
+  .start-hero.frame { width: calc(100% - 1.5rem); gap: 1.8rem; padding-block: 1.5rem; }
+  .start-hero h1 { font-size: clamp(3rem,13vw,5rem); }
+}
 .home-band {
   --home-band-colour: var(--brand-paper);
   position: relative;

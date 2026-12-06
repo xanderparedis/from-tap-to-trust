@@ -9,8 +9,8 @@ import "./_components/mascot-helper.css";
 import { start } from "../inhoud.json";
 
 export const metadata: Metadata = {
-  title: { default: "From Tap to Trust", template: "%s | From Tap to Trust" },
-  description: `${start.titel}. Take a self-test, learn about citizen science and discover where your tap water comes from with From Tap to Trust.`,
+  title: { default: "Trust your tap", template: "%s | Trust your tap" },
+  description: `${start.titel}. Take a self-test, learn about citizen science and discover where your tap water comes from.`,
 };
 
 export const viewport: Viewport = { themeColor: "#edf2fd", viewportFit: "cover" };
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="frame footer-content">
             <Link href="/" className="footer-brand">
               <Image src="/brand/water-symbol.png" alt="" width={28} height={28} unoptimized />
-              <span>From Tap to Trust<small className="footer-slogan">{start.titel}</small></span>
+              <span>{start.titel}<small className="footer-slogan">Citizen science for tap water</small></span>
             </Link>
             <nav className="footer-links" aria-label={"Footer links"}>
               <Link href="/privacy">Your data & choices</Link>

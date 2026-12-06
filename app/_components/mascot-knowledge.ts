@@ -58,7 +58,7 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   project: {
     topic: "project", keywords: "mission project website site platform purpose research citizen science onderzoek doel burgeronderzoek about newsletter nieuwsbrief news updates trust what do jullie",
-    text: "Trust your tap is the slogan of From Tap to Trust. Citizen science brings people and researchers together using a shared method. This project aims to explore chlorine readings alongside taste and smell experiences. The self-test starts after signing in. Your experience of untreated water is assessed before adding reagents. Research participation is a separate choice; an account does not enrol you. The home page explains participation and shares project updates.",
+    text: "Trust your tap brings people and researchers together through citizen science, using a shared method. This project aims to explore chlorine readings alongside taste and smell experiences. The self-test starts after signing in. Your experience of untreated water is assessed before adding reagents. Research participation is a separate choice; an account does not enrol you. The home page explains participation and shares project updates.",
     links: [{ href: "/#citizen-science", label: "How participation works" }, { href: "/#nieuwsbrief", label: "Read the newsletter" }],
     suggestions: ["How can I test my water?", "Where can I find the sources?"],
   },

@@ -47,7 +47,7 @@ const references = [
 export default function SourcesPage() {
   return (
     <>
-      <Intro section="From Tap to Trust" title={"Sources"}>
+      <Intro section="Trust your tap" title={"Sources"}>
         <p>{"Find the background information and map data used on this platform here."}</p>
       </Intro>
       <div className="card-grid section-space">
@@ -68,7 +68,7 @@ export default function SourcesPage() {
       </section>
       <section className="panel section-space">
         <h2>{"Our research"}</h2>
-        <p>{"The summary of our surveys and street interviews is based on the academic project report "}<cite>From Tap to Trust</cite>{", version 1.4, pp. 27–30."}</p>
+        <p>{"The summary of our surveys and street interviews is based on the original academic project report, version 1.4, pp. 27–30."}</p>
       </section>
     </>
   );

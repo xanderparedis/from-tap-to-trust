@@ -13,7 +13,7 @@
     "missie": {
       "titel": "What we do",
       "intro": "People and researchers, asking questions together.",
-      "tekst": "Citizen science means people contribute observations using a shared method, while researchers assess the data and explain what it means. From Tap to Trust aims to explore how chlorine readings relate to taste and smell at home."
+      "tekst": "Citizen science means people contribute observations using a shared method, while researchers assess the data and explain what it means. Trust your tap aims to explore how chlorine readings relate to taste and smell at home."
     },
     "waarom": {
       "titel": "Why drink tap water?",
@@ -43,7 +43,7 @@
   },
   "nieuwsbrief": {
     "titel": "Newsletter",
-    "intro": "Follow From Tap to Trust: our test kit, water experiences and citizen science project.",
+    "intro": "Follow Trust your tap: our test kit, water experiences and citizen science project.",
     "berichten": [
       {
         "rubriek": "Research",
