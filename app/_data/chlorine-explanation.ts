@@ -14,3 +14,10 @@ export type WaterExperience = {taste?:number|null;smell?:number|null;impact?:num
 
 // Fixed illustration, kept separate from personal readings and all measurement calculations.
 export const simulatedChlorineReadings: Readonly<ChlorineReadings> = Object.freeze({free:0.05,total:0.25,combined:0.20});
+
+// Presentation-only values for the school-project flow; never saved as measurements.
+export function createSimulatedChlorineReadings(): ChlorineReadings {
+  const free = (1 + Math.floor(Math.random() * 35)) / 100;
+  const combined = (1 + Math.floor(Math.random() * 15)) / 100;
+  return {free, combined, total: Number((free + combined).toFixed(2))};
+}

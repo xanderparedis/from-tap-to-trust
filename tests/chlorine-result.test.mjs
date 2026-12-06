@@ -21,7 +21,7 @@ const {ChlorineResult}=load('../app/_components/chlorine-result.tsx',{
 const render=props=>renderToStaticMarkup(React.createElement(ChlorineResult,props));
 
 test('missing readings stay pending and never become zero or simulated measurements',()=>{
- const html=render({allowExample:true});
+ const html=render({});
  assert.match(html,/Awaiting analysis/);assert.equal((html.match(/No reading available/g)||[]).length,3);
  assert.doesNotMatch(html,/>0\.00<|Fixed example values|safe to drink/);
 });
@@ -49,4 +49,24 @@ test('incomplete or non-finite readings never render as NaN or Infinity',()=>{
 test('older continuous experience scores are preserved without rounding to a category',()=>{
  const html=render({experience:{taste:2.35,smell:4.75}});
  assert.match(html,/Recorded intensity · 2\.35\/5/);assert.match(html,/Recorded intensity · 4\.75\/5/);
+});
+
+test('reference zones apply only to free chlorine and include the exact boundary',()=>{
+ for(const [free,label] of [[0,'Within'],[.249,'Within'],[.25,'Within'],[.251,'Above']]){
+  const html=render({readings:{free,total:free+.5,combined:.5}});
+  assert.match(html,new RegExp(`${label} the reference zone`));
+  assert.match(html,/FREE CHLORINE ONLY/);assert.doesNotMatch(html,/safe to drink|unsafe water/);
+ }
+});
+
+test('random examples have consistent totals and never change real readings',()=>{
+ for(let i=0;i<100;i++){
+  const values=explanation.createSimulatedChlorineReadings();
+  assert.ok(values.free>=.01&&values.free<=.35);
+  assert.ok(values.combined>=.01&&values.combined<=.15);
+  assert.equal(values.total,Number((values.free+values.combined).toFixed(2)));
+ }
+ const html=render({mode:'simulated',readings:explanation.simulatedChlorineReadings});
+ assert.doesNotMatch(html,/Choose result view|My test/);
+ assert.match(html,/IN EVERYDAY WORDS/);
 });

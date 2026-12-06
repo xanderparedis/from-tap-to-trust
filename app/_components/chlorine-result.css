@@ -55,3 +55,69 @@
 .chlorine-result :is(button,a,summary):focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 4px; }
 @media (max-width: 700px) { .chlorine-metrics { grid-template-columns: 1fr; } .chlorine-metric dd { margin-block: .7rem; } .chlorine-experience-item > div:first-child, .chlorine-behaviour { flex-wrap: wrap; } }
 @media (prefers-reduced-motion:no-preference) { .chlorine-view-switch button { transition: background-color .18s ease,color .18s ease; } .chlorine-metric { animation: chlorine-card-in .2s ease-out both; } @keyframes chlorine-card-in { from { opacity: .5; transform: translateY(3px); } to { opacity: 1; transform: none; } } }
+
+/* A water-like result landscape, with the plain-language reading directly below. */
+.chlorine-result { background: var(--brand-blue); color: var(--brand-paper); border-radius: 2rem; padding: clamp(1rem,3vw,2rem); }
+.chlorine-results .result-sheet { background: var(--brand-blue); color: var(--brand-paper); }
+.chlorine-results .result-sheet > h2 { font-size: clamp(2.5rem,5vw,4.7rem); max-width: 24ch; }
+.chlorine-result-status { text-align: center; margin-bottom: 0; }
+.chlorine-result-status > p { margin-inline: auto; font-size: .75rem; }
+.chlorine-playground { position: relative; isolation: isolate; padding-top: 5rem; padding-bottom: 1.5rem; }
+.chlorine-watermark { position: absolute; z-index: -1; top: .7rem; left: 50%; translate: -50% 0; color: #edf2fd24; font: 700 clamp(4.5rem,12vw,9rem)/1 var(--brand-heading); letter-spacing: -.06em; pointer-events: none; }
+.chlorine-result .chlorine-tap-hint { text-align: center; margin: 0 auto 2.5rem; font-size: .8rem; }
+.chlorine-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.7rem,3vw,2rem); align-items: center; max-width: 48rem; margin-inline: auto; }
+.chlorine-metric, .chlorine-metric.chlorine-total { padding: 0; border: 0; background: transparent; }
+.chlorine-metric dd { display: block; margin: 0; }
+.chlorine-metric dd > button { position: relative; width: 100%; aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.2rem; border: 2px solid transparent; border-radius: 46% 54% 56% 44% / 54% 46% 54% 46%; background: var(--brand-soft-blue); color: var(--brand-blue); cursor: pointer; }
+.chlorine-metric.chlorine-total dd > button { background: var(--brand-paper); border-radius: 52% 48% 44% 56% / 47% 54% 46% 53%; }
+.chlorine-metric.chlorine-combined dd > button { border-radius: 54% 46% 52% 48% / 43% 55% 45% 57%; background: #dce8ff; }
+.chlorine-metric dd > button[aria-pressed=true] { border-color: var(--brand-paper); box-shadow: 0 0 0 5px #edf2fd30; }
+.chlorine-metric .chlorine-step-label { font-size: .6rem; margin-bottom: .6rem; }
+.chlorine-metric button > strong { font: 700 clamp(.85rem,1.8vw,1.2rem)/1.2 var(--brand-heading); text-align: center; }
+.chlorine-metric .chlorine-number { font: 700 clamp(2.2rem,4vw,3.8rem)/1.1 var(--brand-heading); letter-spacing: -.06em; margin-top: .5rem; max-width: 100%; overflow-wrap: anywhere; }
+.chlorine-metric button > small { font-size: .75rem; }
+.chlorine-bubble-cue { position: absolute; right: 12%; bottom: 12%; font: 700 1.3rem var(--brand-heading); }
+.chlorine-bubble-info { position: relative; width: min(100%,25rem); padding: 1.3rem 1.7rem; margin: 1.5rem auto 0; border-radius: 46% 54% 49% 51% / 25% 35% 65% 75%; background: #f7edc9; color: var(--brand-blue); text-align: center; }
+.chlorine-bubble-info strong { font: 700 1rem var(--brand-heading); }
+.chlorine-result .chlorine-bubble-info p { font-size: .85rem; line-height: 1.5; margin-top: .5rem; }
+.chlorine-plain { background: var(--brand-paper); color: var(--brand-blue); border-radius: 1.7rem; padding: clamp(1.3rem,3vw,2rem); margin-block: 1rem 2rem; }
+.chlorine-zone { padding: 1.2rem; margin-block: 1.3rem; background: white; border-radius: 1.2rem; }
+.chlorine-zone > strong { display: block; font: 700 1.1rem var(--brand-heading); }
+.chlorine-zone > span { display: block; margin-top: .4rem; font-size: .65rem; letter-spacing: .06em; }
+.chlorine-zone-track { position: relative; display: flex; height: 1.2rem; margin-top: 1.7rem; border-radius: 2rem; }
+.chlorine-zone-track i { width: 50%; background: var(--brand-soft-blue); border: 1px solid var(--brand-blue); border-radius: 2rem 0 0 2rem; }
+.chlorine-zone-track i + i { border-radius: 0 2rem 2rem 0; background: repeating-linear-gradient(135deg,#f7edc9 0 5px,var(--brand-blue) 5px 7px); }
+.chlorine-zone-track b { position: absolute; top: -1.3rem; translate: -50% 0; font-size: 1.2rem; }
+.chlorine-zone-labels { display: flex; justify-content: space-between; font-size: .7rem; margin-top: .4rem; }
+.chlorine-zone-key { display: flex; justify-content: space-between; gap: 1rem; font-size: .75rem; line-height: 1.5; margin-top: .9rem; }
+.chlorine-deeper { background: var(--brand-paper); color: var(--brand-blue); border-radius: 1rem; margin-top: .7rem; padding: 1.1rem 1.3rem; }
+.chlorine-deeper > summary { cursor: pointer; font: 700 .95rem/1.5 var(--brand-heading); }
+.chlorine-deeper > section { margin-top: 1rem; padding: .5rem 0; background: transparent; border: 0; }
+.chlorine-reference > a { display: block; margin-top: .8rem; font-size: .8rem; text-decoration: underline; }
+.chlorine-next { color: var(--brand-blue); }
+.chlorine-result :is(button,a,summary):focus-visible { outline: 3px solid currentColor; outline-offset: 6px; }
+.chlorine-result button:focus-visible { outline-color: var(--brand-paper); }
+.chlorine-results .result-sheet > .actions .text-link { color: var(--brand-paper); }
+@media (min-width:701px) { .chlorine-metric:nth-child(2) { translate: 0 -1.5rem; } }
+@media (max-width:700px) {
+  .chlorine-result { padding: .5rem 0; }
+  .chlorine-playground { padding-top: 4.5rem; }
+  .chlorine-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); max-width: 24rem; gap: 1rem; }
+  .chlorine-metric:nth-child(2) { grid-column: 1 / -1; grid-row: 1; width: 10.5rem; justify-self: center; margin-bottom: -.8rem; }
+  .chlorine-metric button > strong { font-size: .9rem; }
+  .chlorine-metric dd > button { padding: 1rem .5rem; }
+  .chlorine-metric .chlorine-step-label { font-size: .55rem; margin-bottom: .3rem; }
+  .chlorine-metric .chlorine-number { font-size: 2.3rem; }
+  .chlorine-zone { padding: 1rem; }
+  .chlorine-zone-labels { font-size: .65rem; }
+  .chlorine-zone-key { font-size: .7rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .chlorine-metric { animation: chlorine-float 5s ease-in-out infinite alternate; }
+  .chlorine-metric:nth-child(2) { animation-delay: -1.5s; }
+  .chlorine-metric:nth-child(3) { animation-delay: -3s; }
+  .chlorine-metric button { transition: scale .2s ease, box-shadow .2s ease; }
+  .chlorine-metric button:hover { scale: 1.035; }
+  .chlorine-bubble-info { animation: chlorine-card-in .3s ease-out both; }
+  @keyframes chlorine-float { from { transform: translateY(-4px) rotate(-1deg); } to { transform: translateY(5px) rotate(1deg); } }
+}

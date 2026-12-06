@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { PhotoCapture, type Capture } from "./photo-capture";
 import { WaterSurface } from "../../_components/water-surface";
 import { ChlorineResult } from "../../_components/chlorine-result";
-import { chlorineSummary, strengthLabels, impactLabels } from "../../_data/chlorine-explanation";
+import { SimpleWaterMascot } from "../../_components/simple-water-mascot";
+import { chlorineSummary, strengthLabels, impactLabels, createSimulatedChlorineReadings, type ChlorineReadings } from "../../_data/chlorine-explanation";
 import "./test-flow.css";
 
 const steps = ["Your kit", "Your experience", "Get ready", "PHOTO 1", "PHOTO 2", "Thank you"];
@@ -20,15 +21,20 @@ function StepInfo({step}:{step:number}) {
   const info=information[step];
   return <details className="flow-more" key={step}><summary>More info<span className="sr-only"> · {info.title}</span></summary><h3>{info.title}</h3><p>{info.text}</p></details>;
 }
-function Feeling({ score }: { score: number }) {
-  return <svg viewBox="0 0 75 74" aria-hidden="true"><g className="feeling-body"><path className="feeling-shape" transform="translate(-720 -65)" d="M792.83,109.32c-.78,6.59-5.47,12.68-12.64,14.14-3.92.79-7.97-.43-11.41-2.41-6.48-3.73-13.82-2.77-18.47,3.69l-5.06,7.02c-5.9,6.01-15.48,4.93-20.39-1.76-3.34-4.54-3.73-10.03-1.17-15.06,2.37-4.65,2.75-9.52,1.84-14.69l-1.78-10.15c-.46-13.48,10.41-24.14,23.76-24.55,8.57-.27,16.25,3.65,20.46,11.26,3.81,6.87,8.73,11.95,15.7,15.71C790.03,95.96,793.67,102.28,792.83,109.32Z"/><g className="feeling-face"><g className="feeling-eyes"><circle cx="24" cy="28" r="3.2"/><circle cx="44" cy="28" r="3.2"/></g><path d={"M22 44 Q34 " + (65 - score * 6) + " 47 44"} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></g></g></svg>;
-}
 function ExperienceSlider({ label, value, onChange, impact = false }: { label: string; value: number|null; onChange: (value: number|null) => void; impact?: boolean }) {
   const options = impact ? impactLabels : strengthLabels;
   const id = useId();
+  const min = impact ? 0 : 1;
+  const max = impact ? 2 : 5;
+  const position = value ?? (impact ? 1 : 3);
+  const answer = value === null ? "No answer yet" : options[value-min];
   return <fieldset className="experience-question"><legend id={id} className="experience-question-title">{label} <span className="optional-label">Optional</span></legend>
-    {value!==null && <span className="experience-answer"><span className="feeling-bubble"><Feeling score={impact ? value * 2 + 1 : value} /></span><strong>{options[value-(impact?0:1)]}</strong></span>}
-    <div className="experience-options">{options.map((text,index)=>{const score=index+(impact?0:1);return <label key={text} data-selected={value===score}><input type="radio" name={id} value={score} checked={value===score} onChange={()=>onChange(score)}/><span>{!impact && <strong>{score}</strong>}{text}</span></label>;})}</div>
+    <div className="experience-answer"><span className="feeling-bubble"><SimpleWaterMascot /></span><output id={`${id}-answer`} htmlFor={`${id}-range`} aria-live="polite"><strong>{answer}</strong><span>{value===null?"Move or tap the slider to answer.":!impact?`${value} / 5`:"Your drinking habits"}</span></output></div>
+    <div className="liquid-slider" data-unanswered={value===null} style={{"--range-fill":`${(position-min)/(max-min)*100}%`} as CSSProperties}>
+      <span className="liquid-track" aria-hidden="true"><span className="liquid-fill"><svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M0 10 Q37 0 75 10 T150 10 T225 10 T300 10 V30 H0Z"/></svg></span></span>
+      <input id={`${id}-range`} type="range" min={min} max={max} step={1} value={position} aria-labelledby={id} aria-describedby={`${id}-answer`} aria-valuetext={answer} onChange={event=>onChange(Number(event.currentTarget.value))} onPointerUp={event=>onChange(Number(event.currentTarget.value))} onKeyDown={event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();onChange(position);}}}/>
+    </div>
+    <div className={`range-labels${impact?" range-labels-impact":""}`} aria-hidden="true">{options.map((text,index)=><span key={text} data-selected={value===index+min}>{!impact&&<b>{index+min}</b>}{text}</span>)}</div>
     {value!==null && <button className="text-link" type="button" onClick={()=>onChange(null)}>Clear answer</button>}
   </fieldset>;
 }
@@ -51,6 +57,7 @@ export function TestFlow() {
   const [smell, setSmell] = useState<number|null>(null);
   const [impact, setImpact] = useState<number|null>(null);
   const [resultsOpen, setResultsOpen] = useState(false);
+  const [preview, setPreview] = useState<ChlorineReadings>();
   const heading = useRef<HTMLHeadingElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const shouldFocus = useRef(false);
@@ -88,13 +95,13 @@ export function TestFlow() {
     </div><div className="photo-workspace">
       {expired && <div className="expired-notice" role="alert"><h2>Let’s try a fresh sample.</h2><p>The five-minute window has ended.</p><button className="button" onClick={event => start(Math.round(performance.timeOrigin + event.timeStamp))}>Restart the timer</button></div>}
       <PhotoCapture key={started} active={cameraStage && !expired} number={step === 3 ? 1 : 2} photo={step === 3 ? first : second} onPhoto={photo => { if (step === 3) { setFirst(photo); setSecond(null); } else setSecond(photo); }} />
-      {!expired && <button className="button photo-next" disabled={step === 3 ? !first : !second} onClick={() => go(step === 3 ? 4 : 5)}>{step === 3 ? "Continue to PHOTO 2 →" : "Complete my self-test →"}</button>}
+      {!expired && <button className="button photo-next" disabled={step === 3 ? !first : !second} onClick={() => {if(step===4)setPreview(createSimulatedChlorineReadings());go(step === 3 ? 4 : 5);}}>{step === 3 ? "Continue to PHOTO 2 →" : "Complete my self-test →"}</button>}
     </div></div>}
     {step === 5 && <div className="flow-thanks"><p className="thanks-kicker">YOUR SELF-TEST OVERVIEW</p><h2>Thank you.<br />For a closer look.</h2><p>Your answers about untreated water are ready to review alongside your photos.</p><StepInfo step={5}/><button className="water-results-button" onClick={() => setResultsOpen(true)}><WaterSurface/><span>View my test <span aria-hidden="true">↑</span></span></button></div>}
     {step > 0 && step < 5 && <button className="text-link flow-back" onClick={() => go(step - 1)}>← Previous step</button>}
     <dialog ref={dialog} className="chlorine-results" aria-labelledby="chlorine-results-title" onClose={() => setResultsOpen(false)}>
-      <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="flow-account-label">YOUR TEST OVERVIEW</p><h2 id="chlorine-results-title">Understand your result.</h2><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file?"captured":"not provided"} · PHOTO 2: {second?.file?"captured":"not provided"}</p>
-        <ChlorineResult experience={{taste,smell,impact}} allowExample/>
+      <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="flow-account-label">A CLOSER LOOK AT YOUR WATER</p><h2 id="chlorine-results-title">A little chlorine.<br/>A clearer picture.</h2><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file?"captured":"not provided"} · PHOTO 2: {second?.file?"captured":"not provided"}</p>
+        <ChlorineResult readings={preview} experience={{taste,smell,impact}} mode="simulated"/>
         <div className="actions"><Link className="button" href="/grandmothers-tips">Grandmother’s tips</Link><button className="text-link" onClick={() => { dialog.current?.close(); go(1); }}>Back to my experience</button></div>
       </div>
     </dialog>
