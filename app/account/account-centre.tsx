@@ -83,14 +83,14 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
         <section className="centre-feature">
           <p className="centre-eyebrow">START WITH YOUR TAP</p>
           <h3>A little curiosity.<br />A clearer picture.</h3>
-          <p>Explore a sample chlorine result or take a closer look at your home’s pipes. Start wherever you are curious.</p>
+          <p>Take a chlorine self-test or check for indications of lead pipes. Sign in, then start with your own water.</p>
           <Link className="button centre-light-button" href="/testresultaten">Explore the tests <AppIcon name="arrow" /></Link>
         </section>
         <section className="centre-next">
           <span className="centre-icon"><AppIcon name="account" /></span>
           <p className="centre-eyebrow">{signedIn ? "YOUR PERSONAL SPACE" : "YOUR NEXT STEP"}</p>
           <h3>{signedIn ? "Good to have you here." : "One place for your water."}</h3>
-          <p>{signedIn ? "Your profile, measurements and self-checks are together here." : "Set up your profile, or explore the tests first. You can get to know the project without an account."}</p>
+          <p>{signedIn ? "Your profile, measurements and self-checks are together here." : "Set up your profile, or explore the tests first. An account is needed to start a self-test."}</p>
           <button type="button" className="text-link" onClick={() => openSection("profile")}>{signedIn ? "View my profile" : "Sign in / create account"} <span aria-hidden="true">↗</span></button>
         </section>
       </div>
@@ -107,10 +107,10 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
     </section>
 
     <section id="centre-measurements" hidden={section !== "measurements"} aria-label="Measurements" className="centre-view">
-      {section === "measurements" && (storageAvailable && signedIn ? <TestHistory kind="chlorine" /> : <section className="panel"><h3>Your measurements</h3><p>{storageAvailable?"Sign in to view your saved records, or explore the demo without an account.":"Saving personal results is not available on this version yet."}</p><Link className="button" href="/testresultaten#chloor">Explore a sample result</Link></section>)}
+      {section === "measurements" && (storageAvailable && signedIn ? <TestHistory kind="chlorine" /> : <section className="panel"><h3>Your measurements</h3><p>{storageAvailable?"Sign in to view your records and start a self-test.":"No saved measurements to display. Open your self-test to review it on screen."}</p><Link className="button" href="/testresultaten#chloor">Go to my tests</Link></section>)}
     </section>
     <section id="centre-checks" hidden={section !== "checks"} aria-label="Self-checks" className="centre-view">
-      {section === "checks" && (storageAvailable && signedIn ? <TestHistory kind="lead" /> : <section className="panel"><h3>Your self-checks</h3><p>{storageAvailable?"Sign in to view your saved checks. You can complete a new check without an account.":"You can complete the self-check. Saving its history is not available on this version yet."}</p><Link className="button" href="/testresultaten#lood">Start the self-check</Link></section>)}
+      {section === "checks" && (storageAvailable && signedIn ? <TestHistory kind="lead" /> : <section className="panel"><h3>Your self-checks</h3><p>{storageAvailable?"Sign in to view your saved checks or start a new check.":"No saved self-checks to display. Sign in to complete a new check and view its advice."}</p><Link className="button" href="/testresultaten#lood">Start the self-check</Link></section>)}
     </section>
     <section id="centre-profile" hidden={section !== "profile"} aria-label="Profile" className="centre-view">
       {notice}
@@ -122,7 +122,7 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
           <p>Account access and research participation are separate. No address or household details are needed to sign in.</p>
           <Link className="text-link" href="/privacy">Your data & choices ↗</Link>
           <div className="centre-divider" />
-          <p>You can already explore the water journey, refill map and tests without signing in.</p>
+          <p>Explore the water journey and refill map freely. Sign in when you are ready to take a self-test.</p>
           <Link className="text-link" href="/ontdek">Keep exploring <span aria-hidden="true">↗</span></Link>
         </aside>
       </div>

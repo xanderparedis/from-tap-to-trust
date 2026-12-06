@@ -70,6 +70,9 @@
 .experience-options strong { font: 700 1.3rem/1 var(--brand-heading); }
 .account-help .text-link { font-size: inherit; }
 .footer-slogan { display: block; font: 400 .8rem/1.5 var(--brand-body); margin-top: .25rem; }
+.test-sign-in { max-width: 39rem; width: 100%; margin: 2rem auto; padding: clamp(1.3rem,4vw,2.5rem); }
+.test-sign-in > :is(h1,h2) { font-size: clamp(1.8rem,4vw,2.8rem); margin-block: .7rem 1rem; }
+.test-sign-in > p { line-height: 1.65; }
 
 body {
   min-height: 100svh;

@@ -1,3 +1,7 @@
+export function authDestination(value:unknown) {
+  return ["/testresultaten/start","/testresultaten#lood","/testresultaten"].includes(String(value)) ? String(value) : "/account";
+}
+
 export function accountInput(form: FormData, register: boolean): { email: string; password: string } | { error: string } {
   const email = String(form.get("email") ?? "").trim().toLowerCase();
   const password = String(form.get("password") ?? "");

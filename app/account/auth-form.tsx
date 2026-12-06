@@ -27,7 +27,7 @@ function Submit({ register }: { register: boolean }) {
   return <button className="button" type="submit" disabled={pending}>{pending ? "Please wait…" : register ? "Create account" : "Sign in"}</button>;
 }
 
-function CredentialsForm({ register, demo, onDemoLogin, email, onEmailChange }: { register: boolean; demo: boolean; onDemoLogin: (email: string) => void; email: string; onEmailChange: (email: string) => void }) {
+function CredentialsForm({ register, demo, onDemoLogin, email, onEmailChange, returnTo }: { register: boolean; demo: boolean; onDemoLogin: (email: string) => void; email: string; onEmailChange: (email: string) => void; returnTo:string }) {
   async function submit(previous: AuthState, form: FormData): Promise<AuthState> {
     if (!demo) return register ? registerAccount(previous, form) : loginAccount(previous, form);
     try {
@@ -42,6 +42,7 @@ function CredentialsForm({ register, demo, onDemoLogin, email, onEmailChange }: 
 
   return (
     <form action={action} className="account-form">
+      <input type="hidden" name="returnTo" value={returnTo}/>
       {register && <DataNotice kind="account" />}
       <fieldset disabled={pending} className="account-fields">
         <legend className="sr-only">{register ? "Create your account" : "Sign in with your existing account"}</legend>
@@ -66,7 +67,7 @@ function CredentialsForm({ register, demo, onDemoLogin, email, onEmailChange }: 
   );
 }
 
-export function AuthForm({ demo }: { demo: boolean }) {
+export function AuthForm({ demo, returnTo="/account" }: { demo: boolean; returnTo?:string }) {
   const [register, setRegister] = useState(false);
   const [emailInput,setEmailInput]=useState("");
   const session = useSyncExternalStore(subscribeDemo, demo ? demoSnapshot : noSession, serverSnapshot);
@@ -96,7 +97,8 @@ export function AuthForm({ demo }: { demo: boolean }) {
         <span className="account-badge">{"Signed in on this device"}</span>
         <h3>{"Welcome to From Tap to Trust"}</h3>
         <p className="account-email">{email}</p>
-        <p role="status">{"You are signed in. In future, you will be able to save your own test results here."}</p>
+        <p role="status">{"You are signed in. Choose a self-test to continue."}</p>
+        <Link className="text-link" href="/testresultaten">Go to my tests ↗</Link>
         <button className="button" type="button" onClick={() => {
           try { demoSignOut(); refreshDemo(); setRegister(false); } catch { setStorageError(true); }
         }}>{"Sign out"}</button>
@@ -105,7 +107,7 @@ export function AuthForm({ demo }: { demo: boolean }) {
           <button type="button" aria-pressed={register} onClick={() => setRegister(true)}>{"Create account"}</button>
           <button type="button" aria-pressed={!register} onClick={() => setRegister(false)}>{"Sign in"}</button>
         </div>
-        <CredentialsForm key={register ? "register" : "login"} register={register} demo={demo} onDemoLogin={refreshDemo} email={emailInput} onEmailChange={setEmailInput} />
+        <CredentialsForm key={register ? "register" : "login"} register={register} demo={demo} onDemoLogin={refreshDemo} email={emailInput} onEmailChange={setEmailInput} returnTo={returnTo} />
       </>}
     </div>
   );

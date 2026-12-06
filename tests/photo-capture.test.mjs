@@ -85,17 +85,17 @@ test('capture shows a still frame, retaking restores live view, and PHOTO 2 reus
   assert.equal(env.counts().stops, 1);
 });
 
-test('camera failure has an explicit demo confirmation without claiming a real photo', async () => {
+test('camera failure allows skipping without claiming a photo was captured', async () => {
   const env = cameraHarness(true);
   const props = {active: true, number: 1, photo: null, onPhoto: photo => { props.photo = photo; }};
   try {
     env.render(props); await flush();
     let ui = env.render(props);
-    ui.find(node => node.props.children === 'Continue with a sample photo').props.onClick();
+    ui.find(node => node.props.children === 'Continue without a photo').props.onClick();
     ui = env.render(props);
     assert.equal(props.photo.file, null);
     assert.equal(props.photo.preview, null);
-    assert.ok(ui.some(node => node.props.children === 'Sample PHOTO 1 selected'));
+    assert.ok(ui.some(node => node.props.children === 'PHOTO 1 skipped'));
     assert.ok(!ui.some(node => node.props.alt === 'Captured PHOTO 1'));
   } finally { env.cleanup(); }
 });

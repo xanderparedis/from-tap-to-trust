@@ -89,6 +89,23 @@ test("confirmed password login redirects to the account", async () => {
   await assert.rejects(api.loginAccount({}, form()), /REDIRECT:\/account$/);
 });
 
+test("test login returns only to allowlisted in-app destinations", async()=>{
+  const api=actions({signInWithPassword:async()=>({error:null,data:{user:{email_confirmed_at:'confirmed'}}})});
+  for(const [returnTo,expected] of [['/testresultaten/start','/testresultaten/start'],['/testresultaten#lood','/testresultaten#lood'],['https://unrelated.test','/account'],['//unrelated.test','/account']]){
+    await assert.rejects(api.loginAccount({},form({returnTo})),error=>error.message===`REDIRECT:${expected}`);
+  }
+});
+
+test("test registration preserves a safe return destination in its confirmation link",async()=>{
+  let request;
+  const api=actions({signUp:async value=>{request=value;return {error:null,data:{session:null,user:null}};}});
+  await api.registerAccount({},form({returnTo:'/testresultaten/start'}));
+  const url=new URL(request.options.emailRedirectTo);
+  assert.equal(url.origin,'https://example.test');assert.equal(url.searchParams.get('next'),'/testresultaten/start');
+  await api.registerAccount({},form({returnTo:'https://unrelated.test'}));
+  assert.equal(new URL(request.options.emailRedirectTo).searchParams.has('next'),false);
+});
+
 test("service failures do not disclose provider details or passwords", async () => {
   const fail = async () => { throw new Error("provider-secret"); };
   const api = actions({ signUp: fail, signInWithPassword: fail });

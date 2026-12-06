@@ -32,7 +32,7 @@ export function LeadCheck() {
 
   return (
     <div className="panel lead-check">
-      <p className="account-help">No account needed. Pipe questions include “I don’t know”; housing and household questions can be skipped. Answers stay on screen unless you choose to save. <Link className="text-link" href="/privacy#tests">Your data & choices ↗</Link></p>
+      <p className="account-help">Pipe questions include “I don’t know”; housing and household questions can be skipped. Answers stay on screen unless you choose to save. <Link className="text-link" href="/privacy#tests">Your data & choices ↗</Link></p>
       <ol className="lead-progress" aria-label={"Lead self-check progress"}>
         {leadQuestions.map(({ id, label }, index) => (
           <li key={id} aria-current={step === index ? "step" : undefined} data-complete={index < step}>

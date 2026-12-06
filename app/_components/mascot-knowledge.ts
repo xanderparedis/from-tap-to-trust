@@ -30,13 +30,13 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   tests: {
     topic: "tests", keywords: "test tests testing results result uitslag uitslagen testen thuistest zelfcheck resultaten meting proef proeven",
-    text: "My tests has two options: a chlorine example to compare sample measurements with taste and smell, and a five-question lead self-check about your home and pipes. The chlorine example uses fictional values; the lead self-check gives an indication, not a measurement of lead in your water.",
+    text: "My tests has two options after signing in: a chlorine test and a five-question lead self-check. For chlorine, first describe untreated water, then prepare the kit and take two photos. The lead self-check gives an indication, not a measurement of lead in your water.",
     links: [{ href: "/testresultaten#chloor", label: "Explore a chlorine example" }, { href: "/testresultaten#lood", label: "Start the lead self-check" }],
     suggestions: ["How does the chlorine example work?", "How do I check for lead pipes?"],
   },
   chlorine: {
     topic: "chlorine", keywords: "chlorine chloor dpd cuvette cuvet measurement demo free total combined vrij totaal gebonden",
-    text: "Explore the chlorine guide without signing in. Use a sample code and sample photos, or choose your camera. Experience questions are optional and have no preselected answers. Photos and answers stay on this screen and are not submitted. Results are generated examples, not camera measurements, and do not establish whether water is safe to drink.",
+    text: "Sign in and enter your kit code. First answer the taste, smell and drinking-habit questions using untreated tap water. Then prepare the kit and start the five-minute timer when you collect the sample. Follow DPD1 for PHOTO 1 and DPD3 for PHOTO 2. More info is available at every step. Answers remain when you go back. Chlorine readings are shown once analysis is available.",
     links: [{ href: "/testresultaten/start", label: "Open the chlorine test" }],
     suggestions: ["Why is chlorine added?", "Does a chlorine smell mean there is too much chlorine?"],
   },
@@ -58,7 +58,7 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   project: {
     topic: "project", keywords: "mission project website site platform purpose research citizen science onderzoek doel burgeronderzoek about newsletter nieuwsbrief news updates trust what do jullie",
-    text: "Trust your tap is the slogan of From Tap to Trust. Citizen science brings people and researchers together using a shared method. This project aims to explore chlorine readings alongside taste and smell experiences. The self-test demo uses fictional results and does not submit research data. Research participation is not open yet; an account does not enrol you. The home page explains the difference and shares project updates.",
+    text: "Trust your tap is the slogan of From Tap to Trust. Citizen science brings people and researchers together using a shared method. This project aims to explore chlorine readings alongside taste and smell experiences. The self-test starts after signing in. Your experience of untreated water is assessed before adding reagents. Research participation is a separate choice; an account does not enrol you. The home page explains participation and shares project updates.",
     links: [{ href: "/#citizen-science", label: "How participation works" }, { href: "/#nieuwsbrief", label: "Read the newsletter" }],
     suggestions: ["How can I test my water?", "Where can I find the sources?"],
   },
@@ -111,7 +111,7 @@ export function answerWebsiteQuestion(question: string, pathname = "/", previous
   if (/\b(no|not|missing|without|geen|ontbreekt)\b.{0,45}\b(tap|fountain|refill|tappunt|kraan|kraantje)\b|\b(request|aanvraag|ingediend|aangevraagd)\b/.test(text)) return reply("request");
   if (/\b(book|booking|appointment|afspraak|boeken)\b/.test(text)) return reply("lead");
   if (/\b(safe|veilig|drinkbaar)\b/.test(text) && /right now|my (home|house|tap|water)|mijn (huis|woning|water)|op dit moment/.test(text)) return {
-    topic: "contact", text: "I can explain the website’s information, but I can’t assess the safety of water from your own tap. Check your water company’s local information and use the Contact page for a concern about your home. The sample home-test results do not establish whether water is safe to drink.",
+    topic: "contact", text: "I can explain the website’s information, but I can’t assess the safety of water from your own tap. Check your water company’s local information and use the Contact page for a concern about your home. A chlorine self-test alone cannot establish overall drinking-water safety.",
     links: [{ href: "/contact#water-test", label: "Contact your water company" }, { href: "/veelgestelde-vragen#veiligheid", label: "Read about safety and quality" }], suggestions: ["How can I test my water?"],
   };
   if (/\b(here|this page|hier|deze pagina)\b/.test(text) && /\b(do|find|help|kan|vind|hulp)\b/.test(text)) {

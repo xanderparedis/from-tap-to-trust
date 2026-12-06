@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { Intro } from "../_components/content";
 import { MediaPlaceholder } from "../_components/media-placeholder";
-import { ChlorineDemo } from "./test-tools";
+import { TestAccess } from "../_components/test-access";
 import { LeadCheck } from "./lead-check";
 import { TestRoutes } from "./test-routes";
 import { DataNotice } from "../_components/data-notice";
@@ -17,7 +18,7 @@ export default function TestsPage() {
         <p>{"Choose your test. See what you can do, step by step."}</p>
       </Intro>
       <aside className="panel account-invitation" aria-label={"Your personal account"}>
-        <div><h2>{"Start with your curiosity"}</h2><p>{"Explore both tests without an account. The chlorine guide is a demo; saving self-checks is a separate choice where server storage is available."}</p></div>
+        <div><h2>{"Your water, your self-test"}</h2><p>{"Sign in to start your chlorine test or lead self-check. First assess untreated water, then follow the kit instructions."}</p></div>
         <Link className="button" href="/account">{"Go to Account Centre "}<span aria-hidden="true">↗</span></Link>
       </aside>
       <DataNotice kind="test" />
@@ -31,15 +32,15 @@ export default function TestsPage() {
               </div>
             </div>
             <div className="feature-grid test-grid">
-              <div><section className="panel"><h3>Explore the chlorine guide</h3><p>Try the steps with sample photos or your camera. Results are fictional; photos are not analysed, uploaded or saved.</p><Link className="button" href="/testresultaten/start">Explore the demo</Link></section><details className="section-space"><summary>Explore a fictional sample first</summary><ChlorineDemo /></details></div>
+              <div><section className="panel"><h3>Get to know your tap water</h3><p>Start with taste, smell and your drinking habits. Then prepare the kit and take both photos within five minutes of sampling.</p><Link className="button" href="/testresultaten/start">Start my chlorine test</Link></section></div>
               <div className="panel test-guide">
                 <MediaPlaceholder label={"Cuvette with DPD and a colour chart"} />
                 <details className="test-details">
                   <summary>{"How does the chlorine test work?"}</summary>
                   <ol className="test-steps">
-                    <li>{"Take a fresh water sample."}</li>
+                    <li>{"Assess a fresh glass of untreated water: taste, smell and your drinking habits."}</li>
                     <li>{"Measure free chlorine with DPD1 and total chlorine with DPD3, following the test kit instructions."}</li>
-                    <li>{"Calculate the difference and record what you smell, taste and whether it bothers you."}</li>
+                    <li>{"Take both photos within five minutes of collecting the sample. Combined chlorine is total minus free chlorine."}</li>
                   </ol>
                 </details>
                 <details className="test-details" id="chloor-tips" name="chlorine-guide">
@@ -63,7 +64,7 @@ export default function TestsPage() {
               </div>
             </div>
             <div className="feature-grid test-grid">
-              <LeadCheck />
+              <Suspense fallback={<p role="status">Checking your account…</p>}><TestAccess returnTo="/testresultaten#lood"><LeadCheck /></TestAccess></Suspense>
               <div className="panel test-guide">
                 <MediaPlaceholder label={"Water meter with a visible pipe and connection"} />
                 <details className="test-details" name="lead-guide">

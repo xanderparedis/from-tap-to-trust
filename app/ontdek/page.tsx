@@ -16,7 +16,7 @@ const topics = [
   {
     href: "/testresultaten", icon: "tests",
     title: "Explore the tests",
-    description: "Try a sample chlorine result or complete the lead self-check. No account needed to explore.",
+    description: "Sign in to take the chlorine test or complete the lead self-check.",
     action: "Choose your test",
   },
   {

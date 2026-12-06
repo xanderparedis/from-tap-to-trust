@@ -10,7 +10,7 @@ import { start } from "../inhoud.json";
 
 export const metadata: Metadata = {
   title: { default: "From Tap to Trust", template: "%s | From Tap to Trust" },
-  description: `${start.titel}. Explore the self-test demo, learn about citizen science and discover where your tap water comes from with From Tap to Trust.`,
+  description: `${start.titel}. Take a self-test, learn about citizen science and discover where your tap water comes from with From Tap to Trust.`,
 };
 
 export const viewport: Viewport = { themeColor: "#edf2fd", viewportFit: "cover" };

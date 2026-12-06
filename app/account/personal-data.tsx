@@ -69,7 +69,7 @@ export function SaveSelfCheck({answers}:{answers:Record<string,string|undefined>
     return ()=>controller.abort();
   },[retry]);
   return <div className="data-notice section-space"><span className="data-notice-label">KEEP THIS CHECK · OPTIONAL</span><h4>Your result, your choice.</h4>
-    <p>{available===false?"Saving is not available in this version. Your answers stay on this screen; you can use the advice without an account.":"Save the pipe-related answers, optional housing answer and indication to your account. Household context and its follow-up urgency are excluded. This does not submit anything to research."}</p>
+    <p>{available===false?"Account history is unavailable. Your answers and advice stay on this screen.":"Save the pipe-related answers, optional housing answer and indication to your account. Household context and its follow-up urgency are excluded. This does not submit anything to research."}</p>
     {available===null && !message && <p role="status">Checking saving availability…</p>}
     {available===null && message && <button className="text-link" onClick={()=>{setMessage("");setRetry(value=>value+1);}}>Try again</button>}
     {available && (signedIn ? <button className="button" disabled={busy||message==="Self-check saved."} onClick={async()=>{

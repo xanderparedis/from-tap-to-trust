@@ -8,7 +8,7 @@
   "start": {
     "label": "Citizen science for tap water",
     "titel": "Trust your tap",
-    "intro": "Get to know your water. Start with the self-test demo, explore the science and find your own next step.",
+    "intro": "Get to know your water. Sign in for your self-test, explore the science and find your own next step.",
     "videoPlaceholder": "From the tap to the test kit",
     "missie": {
       "titel": "What we do",
@@ -23,7 +23,7 @@
     "functies": [
       {
         "titel": "Test your tap",
-        "tekst": "Try the chlorine demo or complete the lead self-check. No account needed; exploring is separate from research participation.",
+        "tekst": "Sign in to take the chlorine test or complete the lead self-check. Start with your own tap water.",
         "adres": "/testresultaten",
         "actie": "Choose your self-test"
       },
@@ -43,7 +43,7 @@
   },
   "nieuwsbrief": {
     "titel": "Newsletter",
-    "intro": "Follow From Tap to Trust as we develop the kit and prepare a future citizen science study. Research participation is not open yet.",
+    "intro": "Follow From Tap to Trust: our test kit, water experiences and citizen science project.",
     "berichten": [
       {
         "rubriek": "Research",
@@ -75,7 +75,7 @@
           },
           {
             "titel": "Still in development",
-            "tekst": "The packaging, components and instructions are being worked out. The app already offers a fictional sample result so you can explore the idea; it does not yet save personal measurements."
+            "tekst": "The app guides you from your experience of untreated water to the preparation, DPD1 and DPD3 photos, and your test overview."
           }
         ]
       },
@@ -168,7 +168,7 @@
         "details": [
           "One chlorine self-test kit",
           "Guided PHOTO 1 and PHOTO 2 flow in the app",
-          "The app currently shows simulated results, not a camera measurement",
+          "Assess untreated water first, then follow the two-photo test",
           "This is not a full drinking-water safety test"
         ],
         "afbeelding": null
