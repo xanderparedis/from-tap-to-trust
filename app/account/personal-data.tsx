@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import type { Profile, SavedTest } from "../../lib/data/database";
 import { chlorineAdvice } from "../../lib/data/test-validation";
+import { ChlorineResult } from "../_components/chlorine-result";
 
 export async function postPersonal(action:string,data:unknown,files?:{free:File;total:File}) {
   const form=new FormData(); form.set("action",action); form.set("data",JSON.stringify(data));
@@ -41,10 +42,7 @@ export function TestHistory({kind}:{kind:"chlorine"|"lead"}) {
     {tests.filter(test=>test.kind===kind).map(test=><details className="panel section-space" key={test.id}>
       <summary>{kind==="chlorine"?`Kit ${test.data.kit}`:"Lead self-check"} · {new Date(test.created).toLocaleString("en-GB")}</summary>
       {kind==="chlorine"?<>
-        <dl className="measurement-list">{["free","total","combined"].map(key=><div key={key}><dt>{key} chlorine</dt><dd>{Number(test.data[key])} mg/L</dd></div>)}</dl>
-        <p>Self-reported reference reading · not laboratory verified.</p>
-        <p>{test.data.unusual?"Unusual change reported. Tasting was skipped.":`Taste: ${test.data.taste??"not answered"} · Smell: ${test.data.smell??"not answered"}`} · Impact: {String(test.data.impact??"not answered")}</p>
-        <p>{chlorineAdvice(test.data as {free:number;total:number;impact:string;unusual:boolean})}</p>
+        <ChlorineResult readings={{free:test.data.free as number,total:test.data.total as number,combined:test.data.combined as number}} experience={{taste:test.data.taste as number|null,smell:test.data.smell as number|null,impact:test.data.impact as "none"|"some"|"avoid"|null,unusual:test.data.unusual as boolean}} advice={chlorineAdvice(test.data as {free:number;total:number;impact:string;unusual:boolean})}/>
         {test.data.savePhotos!==false && <p><a className="text-link" href={`/api/personal/photos/${test.id}/free`} target="_blank" rel="noreferrer">View DPD1 photo ↗</a>{" · "}<a className="text-link" href={`/api/personal/photos/${test.id}/total`} target="_blank" rel="noreferrer">View DPD3 photo ↗</a></p>}
       </>:<><p>Indication: {String((test.data.result as {category?:string})?.category)}. This is not a water measurement.</p><p>Answers: {Object.entries(test.data.answers as Record<string,string>).map(([key,value])=>`${key}: ${value}`).join(" · ")}</p></>}
       <button className="text-link" onClick={()=>setRemove(test.id)}>Delete this record</button>

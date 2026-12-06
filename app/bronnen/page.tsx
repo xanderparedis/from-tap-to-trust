@@ -28,6 +28,8 @@ const references = [
       ["VMM – Identifying and replacing lead pipes", sources.lead],
       ["Flanders – Lead water pipes in rented and owner-occupied homes", sources.leadHousing],
       ["Health Canada – Free, total and combined chlorine", sources.chlorine],
+      ["VMM – Drinking-water quality requirements and free chlorine indicator", sources.chlorineRequirements],
+      ["Flemish Drinking Water Decree – Annex I", sources.drinkingWaterDecree],
       ["De Watergroep – Drinking water quality and taste tips", sources.taste],
       ["AquaFlanders – Contact your water company", sources.waterContact],
     ],

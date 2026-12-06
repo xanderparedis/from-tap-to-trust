@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { PhotoCapture, type Capture } from "./photo-capture";
 import { WaterSurface } from "../../_components/water-surface";
+import { ChlorineResult } from "../../_components/chlorine-result";
+import { chlorineSummary, strengthLabels, impactLabels } from "../../_data/chlorine-explanation";
 import "./test-flow.css";
 
 const steps = ["Your kit", "Your experience", "Get ready", "PHOTO 1", "PHOTO 2", "Thank you"];
@@ -12,7 +14,7 @@ const information = [
   {title:"Set up before collecting your sample",text:"Place the kit in a well-lit spot near your tap, away from direct sunlight, lamps shining onto the kit and hard shadows. Take out the cuvette and cap. Run the tap for 10 seconds, fill the cuvette to its rim and complete both photos within five minutes of sampling. Start the timer when the sample is collected."},
   {title:"DPD1 · free chlorine",text:"In the kit, the first cap click releases DPD1 into the water. Mix for three seconds so the colour is even. Return the cuvette to its holder and remove the cap. Include the cuvette and printed code in PHOTO 1. DPD1 is used for the free-chlorine reading. Follow the supplied reagent instructions if they specify additional handling."},
   {title:"DPD3 · total chlorine",text:"Use the same sample after PHOTO 1. The next cap click releases DPD3. Mix for three seconds, put the cuvette back in its holder and remove the cap. Follow any reaction-time instruction supplied with the reagents, then take PHOTO 2 with the printed code in view. This stage gives total chlorine; combined chlorine is total minus free chlorine."},
-  {title:"Understanding the next step",text:"DPD1 relates to free chlorine. The DPD3 stage relates to total chlorine. A combined-chlorine value is calculated from their difference once readings are available. These values alone cannot establish overall drinking-water safety. Your taste and smell answers describe the untreated water you assessed before preparing the kit."},
+  {title:"Understanding the next step",text:chlorineSummary},
 ];
 function StepInfo({step}:{step:number}) {
   const info=information[step];
@@ -22,7 +24,7 @@ function Feeling({ score }: { score: number }) {
   return <svg viewBox="0 0 75 74" aria-hidden="true"><g className="feeling-body"><path className="feeling-shape" transform="translate(-720 -65)" d="M792.83,109.32c-.78,6.59-5.47,12.68-12.64,14.14-3.92.79-7.97-.43-11.41-2.41-6.48-3.73-13.82-2.77-18.47,3.69l-5.06,7.02c-5.9,6.01-15.48,4.93-20.39-1.76-3.34-4.54-3.73-10.03-1.17-15.06,2.37-4.65,2.75-9.52,1.84-14.69l-1.78-10.15c-.46-13.48,10.41-24.14,23.76-24.55,8.57-.27,16.25,3.65,20.46,11.26,3.81,6.87,8.73,11.95,15.7,15.71C790.03,95.96,793.67,102.28,792.83,109.32Z"/><g className="feeling-face"><g className="feeling-eyes"><circle cx="24" cy="28" r="3.2"/><circle cx="44" cy="28" r="3.2"/></g><path d={"M22 44 Q34 " + (65 - score * 6) + " 47 44"} fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></g></g></svg>;
 }
 function ExperienceSlider({ label, value, onChange, impact = false }: { label: string; value: number|null; onChange: (value: number|null) => void; impact?: boolean }) {
-  const options = impact ? ["It does not bother me", "I notice it, but still drink it", "I avoid tap water because of it"] : ["Not noticed", "Slight", "Noticeable", "Strong", "Very strong"];
+  const options = impact ? impactLabels : strengthLabels;
   const id = useId();
   return <fieldset className="experience-question"><legend id={id} className="experience-question-title">{label} <span className="optional-label">Optional</span></legend>
     {value!==null && <span className="experience-answer"><span className="feeling-bubble"><Feeling score={impact ? value * 2 + 1 : value} /></span><strong>{options[value-(impact?0:1)]}</strong></span>}
@@ -91,9 +93,9 @@ export function TestFlow() {
     {step === 5 && <div className="flow-thanks"><p className="thanks-kicker">YOUR SELF-TEST OVERVIEW</p><h2>Thank you.<br />For a closer look.</h2><p>Your answers about untreated water are ready to review alongside your photos.</p><StepInfo step={5}/><button className="water-results-button" onClick={() => setResultsOpen(true)}><WaterSurface/><span>View my test <span aria-hidden="true">↑</span></span></button></div>}
     {step > 0 && step < 5 && <button className="text-link flow-back" onClick={() => go(step - 1)}>← Previous step</button>}
     <dialog ref={dialog} className="chlorine-results" aria-labelledby="chlorine-results-title" onClose={() => setResultsOpen(false)}>
-      <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="flow-account-label">YOUR TEST OVERVIEW</p><h2 id="chlorine-results-title">Your water,<br />a little clearer.</h2><p className="result-kit">Kit {kit}</p>
-        <div className="result-bubbles">{["Free chlorine","Total chlorine","Combined chlorine"].map(label => <div className="result-bubble" key={label}><span>{label}</span><strong aria-label="No reading available">—</strong><span>mg/L</span></div>)}</div><p className="result-explanation">Readings are awaiting analysis. Combined chlorine = total − free chlorine.</p>
-        <div className="result-experience"><h3>Your untreated water</h3><p>Taste: {taste===null?"not answered":`${taste}/5`} · Smell: {smell===null?"not answered":`${smell}/5`}</p><p>{impact===null?"Impact: not answered":["It does not bother you.", "You notice it, but still drink it.", "You avoid tap water because of it."][impact]}</p><p>PHOTO 1: {first?.file?"captured":"not provided"} · PHOTO 2: {second?.file?"captured":"not provided"}</p></div><div className="actions"><Link className="button" href="/grandmothers-tips">Grandmother’s tips</Link><button className="text-link" onClick={() => { dialog.current?.close(); go(1); }}>Back to my experience</button></div>
+      <div className="result-sheet"><button className="result-close" aria-label="Close results" onClick={() => dialog.current?.close()}>×</button><p className="flow-account-label">YOUR TEST OVERVIEW</p><h2 id="chlorine-results-title">Understand your result.</h2><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file?"captured":"not provided"} · PHOTO 2: {second?.file?"captured":"not provided"}</p>
+        <ChlorineResult experience={{taste,smell,impact}} allowExample/>
+        <div className="actions"><Link className="button" href="/grandmothers-tips">Grandmother’s tips</Link><button className="text-link" onClick={() => { dialog.current?.close(); go(1); }}>Back to my experience</button></div>
       </div>
     </dialog>
   </section>;

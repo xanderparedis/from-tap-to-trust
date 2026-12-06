@@ -15,6 +15,8 @@ export const sources = {
   lead: "https://vmm.vlaanderen.be/waterloket/gezond-water/loden-leidingen",
   leadHousing: "https://www.vlaanderen.be/bouwen-wonen-en-energie/water/leidingen-en-afvoer/loden-waterleidingen",
   chlorine: "https://www.canada.ca/en/health-canada/services/publications/healthy-living/guidelines-canadian-drinking-water-quality-chlorine-guideline-technical-document/page-3-guidelines-canadian-drinking-water-quality-chlorine-guideline-technical-document.html",
+  chlorineRequirements: "https://vmm.vlaanderen.be/beleid/waterbeleid/drinkwater/kwaliteit/webdocument_kwaliteitseisen_drinkwater_okt24_tw.pdf/@@download/file",
+  drinkingWaterDecree: "https://codex.vlaanderen.be/PrintDocument.ashx?geannoteerd=true&id=1038091",
   taste: "https://www.dewatergroep.be/nl-be/drinkwater/veelgestelde-vragen/drinkwaterkwaliteit",
   fountains: "https://www.antwerpen.be/info/62aaf431afdf37202f5b9592/drinkwaterfonteinen-district-antwerpen",
   fountainData: "https://geodata.antwerpen.be/arcgissql/rest/services/P_Portal/portal_publiek4/MapServer/265",

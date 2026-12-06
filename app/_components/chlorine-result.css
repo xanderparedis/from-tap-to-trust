@@ -1,0 +1,57 @@
+.chlorine-result { --result-ink: var(--brand-blue); color: var(--result-ink); text-align: left; width: min(100%,64rem); margin: 2rem auto; }
+.chlorine-view-switch { display: flex; flex-wrap: wrap; width: fit-content; padding: .3rem; gap: .3rem; border: 1px solid var(--surface-border); border-radius: 2rem; background: var(--surface); margin-bottom: 1.3rem; }
+.chlorine-view-switch button { padding: .65rem 1rem; border-radius: 2rem; font: 700 .9rem/1.3 var(--brand-heading); cursor: pointer; }
+.chlorine-view-switch [aria-pressed="true"] { background: var(--brand-blue); color: var(--brand-paper); }
+.chlorine-result-status { margin-bottom: 1.5rem; }
+.chlorine-status-pill { display: inline-flex; border: 1px solid currentColor; border-radius: 2rem; padding: .45rem .8rem; font: 700 .75rem/1.4 var(--brand-heading); }
+.chlorine-result-status > p { font-size: .9rem; line-height: 1.6; margin-top: .8rem; }
+.chlorine-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }
+.chlorine-metric { position: relative; padding: clamp(1.1rem,2.4vw,1.8rem); border-radius: 1.4rem; border: 1px solid var(--surface-border); background: var(--surface); }
+.chlorine-metric.chlorine-total { background: var(--brand-soft-blue); border-color: var(--brand-soft-blue); }
+.chlorine-step-label { display: block; font: 700 .65rem/1.5 var(--brand-heading); letter-spacing: .06em; margin-bottom: .75rem; }
+.chlorine-metric dt > strong { display: block; font: 700 1.2rem/1.3 var(--brand-heading); }
+.chlorine-metric dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem; margin-block: 1rem; }
+.chlorine-metric dd > span { font: 700 clamp(2.2rem,4.2vw,3.8rem)/1.1 var(--brand-heading); letter-spacing: -.05em; font-variant-numeric: tabular-nums; max-width: 100%; overflow-wrap: anywhere; }
+.chlorine-metric dd > small { font-size: .8rem; }
+.chlorine-metric dd > p { flex-basis: 100%; font-size: .85rem; line-height: 1.55; margin-top: .5rem; }
+.chlorine-composition, .chlorine-experience, .chlorine-reference, .chlorine-next { padding: clamp(1.2rem,3vw,2rem); margin-top: 1rem; border: 1px solid var(--surface-border); border-radius: 1.4rem; background: var(--surface); }
+.chlorine-result h3 { font: 700 clamp(1.4rem,2.5vw,1.9rem)/1.2 var(--brand-heading); margin-block: .4rem .8rem; letter-spacing: -.025em; }
+.chlorine-section-label { font: 700 .65rem/1.5 var(--brand-heading); letter-spacing: .07em; }
+.chlorine-result p { font-size: .9rem; line-height: 1.7; max-width: 70ch; }
+.chlorine-result p + p { margin-top: .8rem; }
+.chlorine-composition figure { margin-top: 1.4rem; }
+.chlorine-composition-bar { display: flex; height: 2.8rem; border: 1px solid var(--brand-blue); border-radius: .7rem; overflow: hidden; background: var(--brand-paper); }
+.chlorine-composition-bar > span { display: block; height: 100%; }
+.chlorine-free-part, .chlorine-key-free { background: var(--brand-blue); }
+.chlorine-combined-part, .chlorine-key-combined { background: repeating-linear-gradient(135deg,var(--brand-soft-blue) 0 7px,var(--brand-blue) 7px 10px); }
+.chlorine-composition-bar[data-empty="true"] { border-style: dashed; background: var(--brand-paper); }
+.chlorine-composition figcaption { margin-top: .8rem; font: 700 .9rem/1.6 var(--brand-heading); }
+.chlorine-chart-key { display: flex; flex-wrap: wrap; gap: .7rem 1.4rem; margin-block: .8rem 1.2rem; font-size: .8rem; }
+.chlorine-chart-key > span { display: inline-flex; align-items: center; gap: .5rem; }
+.chlorine-chart-key i { width: 1.1rem; height: 1.1rem; flex: none; border: 1px solid var(--brand-blue); border-radius: .2rem; }
+.chlorine-result .chlorine-scope { border-left: 3px solid var(--brand-blue); padding-left: .85rem; font-weight: 700; }
+.chlorine-details { margin-top: 1.2rem; border-top: 1px solid var(--surface-border); padding-top: 1rem; }
+.chlorine-details summary { font: 700 .95rem/1.5 var(--brand-heading); cursor: pointer; }
+.chlorine-details p, .chlorine-details dl { margin-top: .8rem; }
+.chlorine-details dl > div + div { margin-top: .9rem; }
+.chlorine-details dt { font: 700 1rem/1.4 var(--brand-heading); }
+.chlorine-details dd { font-size: .9rem; line-height: 1.65; margin-top: .3rem; }
+.chlorine-details a { display: block; width: fit-content; margin-top: .7rem; font-size: .85rem; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+.chlorine-details ul { list-style: disc; margin-top: 1rem; padding-left: 1rem; }
+.chlorine-experience-item { padding-block: 1rem; border-bottom: 1px solid var(--surface-border); }
+.chlorine-experience-item > div:first-child, .chlorine-behaviour { display: flex; justify-content: space-between; gap: .8rem; font-size: .9rem; line-height: 1.6; }
+.chlorine-experience-item strong, .chlorine-behaviour strong { font-family: var(--brand-heading); }
+.chlorine-intensity { display: flex; gap: .5rem; margin-top: .65rem; }
+.chlorine-intensity > span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--brand-blue); font: 700 .75rem/1 var(--brand-heading); }
+.chlorine-intensity > [data-selected="true"] { background: var(--brand-blue); color: var(--brand-paper); outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.chlorine-behaviour { padding-top: 1rem; }
+.chlorine-reference { background: var(--brand-soft-blue); }
+.chlorine-reference h3 { font-size: clamp(2rem,4vw,3rem); }
+.chlorine-reference h3 small { font-size: 1rem; }
+.chlorine-next > .text-link { display: inline-block; margin-top: 1rem; }
+.chlorine-results .result-sheet { background: var(--brand-paper); color: var(--brand-blue); padding-inline: max(1rem,env(safe-area-inset-left)); }
+.chlorine-results .result-sheet > h2 { font-size: clamp(2.3rem,5vw,4rem); max-width: 18ch; }
+.chlorine-results .result-kit { margin-bottom: 1rem; }
+.chlorine-result :is(button,a,summary):focus-visible { outline: 3px solid var(--brand-blue); outline-offset: 4px; }
+@media (max-width: 700px) { .chlorine-metrics { grid-template-columns: 1fr; } .chlorine-metric dd { margin-block: .7rem; } .chlorine-experience-item > div:first-child, .chlorine-behaviour { flex-wrap: wrap; } }
+@media (prefers-reduced-motion:no-preference) { .chlorine-view-switch button { transition: background-color .18s ease,color .18s ease; } .chlorine-metric { animation: chlorine-card-in .2s ease-out both; } @keyframes chlorine-card-in { from { opacity: .5; transform: translateY(3px); } to { opacity: 1; transform: none; } } }
