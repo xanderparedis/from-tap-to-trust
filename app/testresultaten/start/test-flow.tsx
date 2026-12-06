@@ -49,6 +49,7 @@ function WaterTimer({ seconds }: { seconds: number }) {
 export function TestFlow() {
   const [step, setStep] = useState(0);
   const [kit, setKit] = useState("");
+  const [anonymousUseConsent, setAnonymousUseConsent] = useState(false);
   const [started, setStarted] = useState(0);
   const [now, setNow] = useState(0);
   const [first, setFirst] = useState<Capture | null>(null);
@@ -78,13 +79,15 @@ export function TestFlow() {
     document.body.style.overflow = "hidden";
     return () => { document.body.style.overflow = overflow; };
   }, [resultsOpen]);
-  function go(next: number) { shouldFocus.current = true; setStep(next); }
+  function go(next: number) { if(next>0&&!anonymousUseConsent)return; shouldFocus.current = true; setStep(next); }
   function start(time: number) { setStarted(time); setNow(time); setFirst(null); setSecond(null); go(3); }
   return <section className={"chlorine-flow flow-stage-" + step}>
     <header className="flow-top"><Link className="text-link" href="/testresultaten">← Tests</Link><span className="flow-account-label">YOUR SELF-TEST</span></header>
     <div className="flow-stepper" aria-label="Test progress">{steps.map((label, index) => <span key={label} aria-current={step === index ? "step" : undefined} data-done={index < step}><span className="sr-only">{label}</span></span>)}</div>
     <div className={step === 5 ? "sr-only" : "flow-heading"}><p className="section-label">{step===1 ? "BEFORE YOU PREPARE THE KIT" : "YOUR CHLORINE TEST"} · {step + 1} / {steps.length}</p><h1 ref={heading} tabIndex={-1}>{steps[step]}</h1></div>
-    {step === 0 && <div className="flow-simple"><h2>Let’s get to know your water.</h2><p>First, tell us how your untreated tap water tastes and smells. Then prepare the kit and take two photos.</p><label className="field">Kit code<input value={kit} onChange={event => setKit(event.target.value)} maxLength={80} placeholder="TTT-001" autoComplete="off" required /></label><StepInfo step={0}/><button className="button" disabled={!/^[a-zA-Z0-9_-]{3,80}$/.test(kit)} onClick={() => go(1)}>Start with my experience →</button></div>}
+    {step === 0 && <div className="flow-simple"><h2>Let’s get to know your water.</h2><p>First, tell us how your untreated tap water tastes and smells. Then prepare the kit and take two photos.</p><label className="field">Kit code<input value={kit} onChange={event => setKit(event.target.value)} maxLength={80} placeholder="TTT-001" autoComplete="off" required /></label><StepInfo step={0}/>
+      <div className="test-consent"><label><input type="checkbox" checked={anonymousUseConsent} onChange={event=>setAnonymousUseConsent(event.target.checked)} required aria-describedby="anonymous-use-details anonymous-use-required"/><span>Yes, I agree that my test answers and results may be used anonymously to improve the project and inform next steps.</span></label><p id="anonymous-use-details">Account details and photos are not included in this choice. No data is submitted for research in the current flow. Your choice stays in this open test and is not saved. <Link href="/privacy#research" target="_blank" rel="noreferrer">Read about data and participation ↗</Link></p><p id="anonymous-use-required">Tick yes to continue with the test.</p></div>
+      <button className="button" disabled={!anonymousUseConsent||!/^[a-zA-Z0-9_-]{3,80}$/.test(kit)} onClick={() => go(1)}>Start with my experience →</button></div>}
     {step === 1 && <div className="experience-space"><h2>Before the kit.<br/>How does your water feel?</h2><p>Take a fresh glass of plain tap water. Answer before preparing the cuvette or adding DPD.</p><p className="flow-small">Do not taste water that looks or smells unusual. Never taste water mixed with reagents.</p><StepInfo step={1}/>
       <div className="experience-questions"><ExperienceSlider label="How strong is the chlorine taste?" value={taste} onChange={setTaste} /><ExperienceSlider label="How strong is the chlorine smell?" value={smell} onChange={setSmell} /><ExperienceSlider label="Does it change what you drink?" value={impact} onChange={setImpact} impact /></div>
       <div className="actions"><button className="button" onClick={() => go(2)}>Continue to preparation →</button><button className="text-link" onClick={()=>go(2)}>Skip optional questions</button></div>

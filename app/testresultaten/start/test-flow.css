@@ -14,6 +14,11 @@
 .flow-simple > p { margin-bottom: 1.2rem; }
 .flow-simple .field { margin-block: 2rem; }
 .flow-simple input { font: 700 1.5rem var(--brand-heading); padding: 1rem; }
+.test-consent { padding: 1.2rem; background: var(--brand-soft-blue); border-radius: 1.2rem; margin-top: 1.5rem; }
+.test-consent label { display: flex; align-items: flex-start; gap: .8rem; cursor: pointer; font: 700 1rem/1.5 var(--brand-heading); }
+.test-consent input[type=checkbox] { flex: none; width: 1.3rem; height: 1.3rem; min-height: 0; margin-top: .15rem; padding: 0; appearance: auto; accent-color: var(--brand-blue); cursor: pointer; }
+.test-consent p { font-size: .8rem; line-height: 1.6; margin-top: .8rem; }
+.test-consent a { text-decoration: underline; text-underline-offset: .2em; }
 .flow-small { font-size: .82rem; line-height: 1.6; max-width: 55ch; }
 .flow-account-label { font: 700 .7rem/1.5 var(--brand-heading); letter-spacing: .08em; }
 .flow-more { max-width: 52rem; margin-block: 1.3rem; padding: 1rem 1.2rem; background: var(--brand-paper); border: 1px solid var(--surface-border); border-radius: 1rem; text-align: left; }
