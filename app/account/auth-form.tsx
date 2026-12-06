@@ -4,6 +4,8 @@ import { useActionState, useEffect, useState, useSyncExternalStore } from "react
 import { useFormStatus } from "react-dom";
 import { registerAccount, loginAccount, type AuthState } from "./actions";
 import { demoAuthenticate, demoSession, demoSignOut, initialiseDemoAccounts } from "../../lib/auth/demo";
+import Link from "next/link";
+import { DataNotice } from "../_components/data-notice";
 
 function subscribeDemo(change: () => void) {
   window.addEventListener("storage", change);
@@ -25,7 +27,7 @@ function Submit({ register }: { register: boolean }) {
   return <button className="button" type="submit" disabled={pending}>{pending ? "Please wait…" : register ? "Create account" : "Sign in"}</button>;
 }
 
-function CredentialsForm({ register, demo, onDemoLogin }: { register: boolean; demo: boolean; onDemoLogin: (email: string) => void }) {
+function CredentialsForm({ register, demo, onDemoLogin, email, onEmailChange }: { register: boolean; demo: boolean; onDemoLogin: (email: string) => void; email: string; onEmailChange: (email: string) => void }) {
   async function submit(previous: AuthState, form: FormData): Promise<AuthState> {
     if (!demo) return register ? registerAccount(previous, form) : loginAccount(previous, form);
     try {
@@ -40,9 +42,11 @@ function CredentialsForm({ register, demo, onDemoLogin }: { register: boolean; d
 
   return (
     <form action={action} className="account-form">
+      {register && <DataNotice kind="account" />}
       <fieldset disabled={pending} className="account-fields">
+        <legend className="sr-only">{register ? "Create your account" : "Sign in with your existing account"}</legend>
         <label htmlFor="account-email">{register ? "Email address" : "Username or email address"}</label>
-        <input id="account-email" type={register ? "email" : "text"} name="email" autoComplete={register ? "email" : "username"} maxLength={254} placeholder={register ? "jij@voorbeeld.be" : "Your username or email"} required />
+        <input id="account-email" type={register ? "email" : "text"} name="email" autoComplete={register ? "email" : "username"} maxLength={254} value={email} onChange={event=>onEmailChange(event.target.value)} placeholder={register ? "jij@voorbeeld.be" : "Your username or email"} required />
         <label htmlFor="account-password">{"Password"}</label>
         <input id="account-password" type={visible ? "text" : "password"} name="password"
           autoComplete={register ? "new-password" : "current-password"} minLength={register ? 10 : 1} maxLength={128}
@@ -57,12 +61,14 @@ function CredentialsForm({ register, demo, onDemoLogin }: { register: boolean; d
       {state.error && <p className="account-message" role="alert">{state.error}</p>}
       {state.message && <p className="account-message" role="status">{state.message}</p>}
       <Submit register={register} />
+      <p className="account-help">{register ? "Creating an account does not sign you up for research or marketing. " : "Use your existing details. Your choices are not requested again. "}<Link className="text-link" href="/privacy">Your data & choices ↗</Link></p>
     </form>
   );
 }
 
 export function AuthForm({ demo }: { demo: boolean }) {
   const [register, setRegister] = useState(false);
+  const [emailInput,setEmailInput]=useState("");
   const session = useSyncExternalStore(subscribeDemo, demo ? demoSnapshot : noSession, serverSnapshot);
   const email = session !== "loading" && session !== "storage-unavailable" ? session : null;
   const [storageError, setStorageError] = useState(false);
@@ -99,7 +105,7 @@ export function AuthForm({ demo }: { demo: boolean }) {
           <button type="button" aria-pressed={register} onClick={() => setRegister(true)}>{"Create account"}</button>
           <button type="button" aria-pressed={!register} onClick={() => setRegister(false)}>{"Sign in"}</button>
         </div>
-        <CredentialsForm key={register ? "register" : "login"} register={register} demo={demo} onDemoLogin={refreshDemo} />
+        <CredentialsForm key={register ? "register" : "login"} register={register} demo={demo} onDemoLogin={refreshDemo} email={emailInput} onEmailChange={setEmailInput} />
       </>}
     </div>
   );

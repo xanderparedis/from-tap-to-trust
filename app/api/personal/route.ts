@@ -24,9 +24,9 @@ export async function POST(request: Request) {
     if(raw.length>16000) throw new Error("Too much form data.");
     const data = JSON.parse(raw);
     if(action==="profile") {
-      const {name,address,postcode,city,housing} = data;
-      if(![name,address,postcode,city].every(v=>typeof v==="string" && v.trim().length>0 && v.length<=200) || !["tenant","owner","other"].includes(housing)) throw new Error("Complete your name, address, postcode, city and housing situation.");
-      saveProfile(user.id,{name:name.trim(),address:address.trim(),postcode:postcode.trim(),city:city.trim(),housing});
+      const {name = ""} = data;
+      if(typeof name!=="string" || name.length>80) throw new Error("Use up to 80 characters for your optional display name.");
+      saveProfile(user.id,{name:name.trim()});
       return Response.json({ok:true},{headers});
     }
     if(action==="delete") {
@@ -34,22 +34,22 @@ export async function POST(request: Request) {
       deleteTest(user.id,data.id); return Response.json({ok:true},{headers});
     }
     if(action==="lead") {
-      if(data.consent!==true) throw new Error("Confirm permission to save your self-check.");
       const answers: LeadAnswers = {};
-      for(const q of leadQuestions) {
+      // Household context is used only on screen. Never store it or derived urgency.
+      for(const q of leadQuestions.filter(q=>q.id!=="household")) {
         const answer=data.answers?.[q.id];
         if(!q.options.some(([value])=>value===answer)) throw new Error("Complete all self-check questions.");
         Object.assign(answers,{[q.id]:answer});
       }
-      const id=saveTest(user.id,"lead",{answers,result:getLeadResult(answers),consent:true});
+      const {score,category,hasUnknowns}=getLeadResult(answers);
+      const id=saveTest(user.id,"lead",{answers,result:{score,category,hasUnknowns},storage:"personal-account",noticeVersion:"2026-12-06"});
       return Response.json({id},{headers});
     }
     if(action!=="chlorine") throw new Error("Unknown action.");
-    const home=profileFor(user.id);
-    if(!home) throw new Error("Complete your profile before saving a measurement.");
     const value=chlorineInput(data);
     const photos=[];
-    for(const stage of ["free","total"]) {
+    if(data.savePhotos!==true && ["free","total"].some(stage=>form.has(stage))) throw new Error("Choose whether to save the optional photos before uploading them.");
+    for(const stage of data.savePhotos===true ? ["free","total"] : []) {
       const file=form.get(stage);
       if(!(file instanceof File) || file.size<12 || file.size>4000000) throw new Error("Add both test photos, each up to 4 MB.");
       const image=new Uint8Array(await file.arrayBuffer());
@@ -57,7 +57,7 @@ export async function POST(request: Request) {
       if(!mime) throw new Error("Use a JPEG, PNG or WebP photo.");
       photos.push({stage,mime,image});
     }
-    const id=saveTest(user.id,"chlorine",{...value,home},photos);
+    const id=saveTest(user.id,"chlorine",{...value,savePhotos:data.savePhotos===true,storage:"personal-account",noticeVersion:"2026-12-06"},photos);
     return Response.json({id},{headers});
   } catch(error) {
     const message = error instanceof Error && !/SQL|table|database|JSON|token|constraint/i.test(error.message) ? error.message : "Could not save your data. Check your input and try again.";

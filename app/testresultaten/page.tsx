@@ -5,6 +5,7 @@ import { MediaPlaceholder } from "../_components/media-placeholder";
 import { ChlorineDemo } from "./test-tools";
 import { LeadCheck } from "./lead-check";
 import { TestRoutes } from "./test-routes";
+import { DataNotice } from "../_components/data-notice";
 
 export const metadata: Metadata = { title: "My tests and results" };
 
@@ -15,9 +16,10 @@ export default function TestsPage() {
         <p>{"Choose your test. See what you can do, step by step."}</p>
       </Intro>
       <aside className="panel account-invitation" aria-label={"Your personal account"}>
-        <div><h2>{"A home for your results"}</h2><p>{"Create your own account with your email address and password. Save your measurements, photos and self-checks in your personal account."}</p></div>
+        <div><h2>{"Start with your curiosity"}</h2><p>{"Explore both tests without an account. The chlorine guide is a demo; saving self-checks is a separate choice where server storage is available."}</p></div>
         <Link className="button" href="/account">{"Go to Account Centre "}<span aria-hidden="true">↗</span></Link>
       </aside>
+      <DataNotice kind="test" />
       <TestRoutes
         chlorine={(
           <section className="test-section section-space" id="chloor" aria-labelledby="chlorine-title">
@@ -28,7 +30,7 @@ export default function TestsPage() {
               </div>
             </div>
             <div className="feature-grid test-grid">
-              <div><section className="panel"><h3>Have your test kit ready?</h3><p>Follow the guided test, take both photos and save your readings.</p><Link className="button" href="/testresultaten/start">Start my chlorine test</Link></section><details className="section-space"><summary>Explore a fictional sample first</summary><ChlorineDemo /></details></div>
+              <div><section className="panel"><h3>Explore the chlorine guide</h3><p>Try the steps with sample photos or your camera. Results are fictional; photos are not analysed, uploaded or saved.</p><Link className="button" href="/testresultaten/start">Explore the demo</Link></section><details className="section-space"><summary>Explore a fictional sample first</summary><ChlorineDemo /></details></div>
               <div className="panel test-guide">
                 <MediaPlaceholder label={"Cuvette with DPD and a colour chart"} />
                 <details className="test-details">

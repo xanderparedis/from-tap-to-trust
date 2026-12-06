@@ -1,5 +1,17 @@
 # From Tap to Trust
 
+## Gegevens en keuzes
+
+`/privacy` beschrijft de actieve opslagmodus (Supabase-account, serveraccount of browseraccount), zelftests, optionele opslag en ontbrekende onderzoeksafspraken. Registratie vraagt alleen e-mail en wachtwoord (met bevestiging); login vraagt geen nieuwe toestemmingen. Er is geen algemene privacy-akkoordcheckbox.
+
+- Het optionele profiel bevat alleen een weergavenaam. Nieuwe profielopslag negeert adres/wooncontext en wist de oude locatievelden in die profielrij. Bestaande meetrecords worden niet automatisch verwijderd of gemigreerd; hun oude profielkopieën zijn via recordverwijdering te wissen.
+- Nieuwe meetrecords kopiëren geen profiel. Smaak, geur, impact en foto’s zijn optioneel. Foto-upload vereist afzonderlijk `savePhotos: true`; onbekende velden worden niet opgeslagen. De opslagroute accepteert uitsluitend handmatige referentiewaarden en markeert ze als ongeverifieerd.
+- De zichtbare chloorflow is een demo met tijdelijke paginastaat; geen analyse, upload of accountopslag. Camera is een afzonderlijke keuze. Beide tests zijn toegankelijk zonder account.
+- Bij het expliciet bewaren van een loodzelfcheck worden huishoudcontext en de afgeleide urgentie zowel vóór het verzenden als op de server uitgesloten. Alleen leidingantwoorden, optionele woonstatus, score/categorie, recordtijd en accountkoppeling worden bewaard.
+- Citizen-science-, marketing- en contacttoestemming worden niet verzameld: de bijbehorende verwerkingen bestaan nog niet. Accountopslag is geen onderzoekstoestemming. Open vóór echte deelname de afspraken over verantwoordelijke/contact, protocol, rechtsgrond, ontvangers, bewaartermijn, hosting/doorgiften, intrekken en minderjarigen. Introduceer dan pas aparte, niet vooraf geselecteerde keuzes met versie/tijdstip en een werkende intrekroute.
+
+Serveraccountverwijdering, export, backuptermijnen en beheerderstoegang zijn nog niet uitgewerkt. Maak daarvan geen toezegging in productteksten. De opslag op Vercel blijft uitgeschakeld totdat een ondersteunde persistente opslag is ingericht.
+
 ## Aanpasbare QR-bestemming
 
 De gedrukte QR-code verwijst naar `https://from-tap-to-trust.vercel.app/qr`.

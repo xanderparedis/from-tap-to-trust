@@ -35,7 +35,7 @@ export async function loginAccount(_state: AuthState, form: FormData): Promise<A
   if (!client) return { error: "The account service has not been configured yet. Use the local demo." };
   try {
     const { data, error } = await client.auth.signInWithPassword({ email: input.email, password: input.password });
-    if (error || !data.user?.email_confirmed_at) return { error: "Sign-in failed. Check your email address and password, and confirm your email first." };
+    if (error || !data.user?.email_confirmed_at) return { error: "Sign-in failed. Check your details. If you received a verification email, confirm it first." };
   } catch {
     return { error: "The account service is temporarily unavailable. Please try again later." };
   }

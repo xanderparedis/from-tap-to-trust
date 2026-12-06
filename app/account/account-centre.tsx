@@ -6,6 +6,7 @@ import { AppIcon } from "../_components/app-icon";
 import { demoSession } from "../../lib/auth/demo";
 import "./account-centre.css";
 import { TestHistory } from "./personal-data";
+import { DataNotice } from "../_components/data-notice";
 
 const sections = [
   ["overview", "Overview", "discover"],
@@ -94,7 +95,7 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
         </section>
       </div>
       <div className="centre-collection">
-        <div className="centre-collection-heading"><h3>Your research, together.</h3><span>Your records</span></div>
+        <div className="centre-collection-heading"><h3>Your personal records.</h3><span>Your records</span></div>
         <button className="centre-row" onClick={() => openSection("measurements")}>
           <span className="centre-icon"><AppIcon name="tests" /></span><span><strong>My measurements</strong><span>View your saved measurements and test photos.</span></span><AppIcon name="arrow" />
         </button>
@@ -102,13 +103,14 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
           <span className="centre-icon"><AppIcon name="water" /></span><span><strong>My self-checks</strong><span>View your saved self-checks or start a new one.</span></span><AppIcon name="arrow" />
         </button>
       </div>
+      <DataNotice kind="research" />
     </section>
 
     <section id="centre-measurements" hidden={section !== "measurements"} aria-label="Measurements" className="centre-view">
-      {section === "measurements" && (storageAvailable ? <TestHistory kind="chlorine" /> : <section className="panel"><h3>Your measurements</h3><p>Saving personal results is not available on this version yet.</p><Link className="button" href="/testresultaten#chloor">Explore a sample result</Link></section>)}
+      {section === "measurements" && (storageAvailable && signedIn ? <TestHistory kind="chlorine" /> : <section className="panel"><h3>Your measurements</h3><p>{storageAvailable?"Sign in to view your saved records, or explore the demo without an account.":"Saving personal results is not available on this version yet."}</p><Link className="button" href="/testresultaten#chloor">Explore a sample result</Link></section>)}
     </section>
     <section id="centre-checks" hidden={section !== "checks"} aria-label="Self-checks" className="centre-view">
-      {section === "checks" && (storageAvailable ? <TestHistory kind="lead" /> : <section className="panel"><h3>Your self-checks</h3><p>You can complete the self-check. Saving its history is not available on this version yet.</p><Link className="button" href="/testresultaten#lood">Start the self-check</Link></section>)}
+      {section === "checks" && (storageAvailable && signedIn ? <TestHistory kind="lead" /> : <section className="panel"><h3>Your self-checks</h3><p>{storageAvailable?"Sign in to view your saved checks. You can complete a new check without an account.":"You can complete the self-check. Saving its history is not available on this version yet."}</p><Link className="button" href="/testresultaten#lood">Start the self-check</Link></section>)}
     </section>
     <section id="centre-profile" hidden={section !== "profile"} aria-label="Profile" className="centre-view">
       {notice}
@@ -116,8 +118,9 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
         <section className="centre-profile-form">{profile}</section>
         <aside className="centre-profile-note">
           <span className="centre-icon"><AppIcon name="water" /></span>
-          <h3>Your own corner of the project.</h3>
-          <p>Manage your profile and return to your saved measurements and self-checks here.</p>
+          <h3>A little space.<br/>Your own pace.</h3>
+          <p>Account access and research participation are separate. No address or household details are needed to sign in.</p>
+          <Link className="text-link" href="/privacy">Your data & choices ↗</Link>
           <div className="centre-divider" />
           <p>You can already explore the water journey, refill map and tests without signing in.</p>
           <Link className="text-link" href="/ontdek">Keep exploring <span aria-hidden="true">↗</span></Link>

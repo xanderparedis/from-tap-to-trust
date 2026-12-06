@@ -43,7 +43,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
               <span className="account-badge">{local ? "Local server account" : "Account verified"}</span>
               <h2 id="account-title">{"Welcome back"}</h2>
               <p className="account-email">{user?.email}</p>
-              <p>{local ? "Your account and results are saved on this local server. No email verification is sent." : "Your personal research account."}</p>
+              <p>{local ? "Your account and saved results are held on this server. No email verification is sent." : "Your account access is managed through Supabase. Creating an account does not enrol you in research."}</p>
               {storageAvailable ? <ProfileEditor profile={user ? profileFor(user.id) : null} /> : <p>Saving personal profiles and test results is not available on this version yet.</p>}
               <form action={signOut}><button className="button" type="submit">{"Sign out"}</button></form>
             </>

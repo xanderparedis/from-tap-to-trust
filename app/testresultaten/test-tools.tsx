@@ -49,13 +49,15 @@ export function ChlorineDemo() {
           <input type="number" name="total" step="any" min="0" required defaultValue="0.25"
             aria-invalid={Boolean(error)} aria-describedby={error ? "chlorine-error" : undefined} />
         </label>
-        <label className="field field-wide"><span>{"What do you notice?"}</span>
-          <select name="experience" defaultValue={experiences[1]}>
+        <label className="field field-wide"><span>{"What do you notice? · optional"}</span>
+          <select name="experience" defaultValue="">
+            <option value="">Not answered</option>
             {experiences.map((experience) => <option key={experience}>{experience}</option>)}
           </select>
         </label>
-        <label className="field field-wide"><span>{"How much does it bother you?"}</span>
-          <select name="impact">
+        <label className="field field-wide"><span>{"How much does it bother you? · optional"}</span>
+          <select name="impact" defaultValue="">
+            <option value="">Not answered</option>
             {impactOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
@@ -71,10 +73,8 @@ export function ChlorineDemo() {
               <div><dt>{"Total chlorine"}</dt><dd>{formatNumber.format(result.total)} mg/L</dd></div>
               <div><dt>{"Combined chlorine"}</dt><dd>{formatNumber.format(result.total - result.free)} mg/L</dd></div>
             </dl>
-            <p>{result.experience}. {impactOptions.find(([value]) => value === result.impact)?.[1]}.</p>
-            <p>{result.impact === "none"
-              ? "In this scenario, you report no discomfort. Your experience counts as a comparison in the research."
-              : "For a follow-up measurement, record what you notice and how much it bothers you again, so you can compare your experiences."}</p>
+            <p>{result.experience||"Experience: not answered"}. {impactOptions.find(([value]) => value === result.impact)?.[1]||"Impact: not answered"}.</p>
+            <p>This sample stays on this screen. It is not saved or included in research.</p>
             <p>{"More extensive testing is needed to assess whether the water is suitable for drinking."}</p>
             {result.impact !== "none" && <a className="text-link" href="#chloor-tips">{"Explore the taste comparison "}<span aria-hidden="true">↓</span></a>}
           </div>

@@ -53,13 +53,14 @@ export function sessionUser(token: string) {
   return row ? { id: String(row.id), email: String(row.email), email_confirmed_at: String(row.created) } : null;
 }
 export function revokeSession(token: string) { db().prepare("DELETE FROM sessions WHERE token=?").run(digest(token)); }
-export type Profile = { name: string; address: string; postcode: string; city: string; housing: string };
+export type Profile = { name: string };
 export function profileFor(id: string): Profile | null {
-  const row = db().prepare("SELECT name,address,postcode,city,housing FROM profiles WHERE user_id=?").get(id);
+  const row = db().prepare("SELECT name FROM profiles WHERE user_id=?").get(id);
   return row ? Object.fromEntries(Object.entries(row).map(([k,v]) => [k,String(v)])) as Profile : null;
 }
 export function saveProfile(id: string, profile: Profile) {
-  db().prepare("INSERT INTO profiles VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET name=excluded.name,address=excluded.address,postcode=excluded.postcode,city=excluded.city,housing=excluded.housing").run(id, profile.name, profile.address, profile.postcode, profile.city, profile.housing);
+  // Keep the existing schema compatible. New saves clear legacy location fields.
+  db().prepare("INSERT INTO profiles VALUES(?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET name=excluded.name,address='',postcode='',city='',housing=''").run(id, profile.name, "", "", "", "");
 }
 export type SavedTest = { id: string; kind: string; created: string; data: Record<string, unknown> };
 export function testsFor(id: string): SavedTest[] {

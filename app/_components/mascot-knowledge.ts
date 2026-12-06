@@ -36,7 +36,7 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   chlorine: {
     topic: "chlorine", keywords: "chlorine chloor dpd cuvette cuvet measurement demo free total combined vrij totaal gebonden",
-    text: "Start with your kit code and follow the preparation on the kit. Take PHOTO 1 with DPD1 and PHOTO 2 with DPD3, then describe your experience with the sliders. After the thank-you screen, open your results. The app generates example values, not a camera measurement, and does not establish whether your water is safe to drink.",
+    text: "Explore the chlorine guide without signing in. Use a sample code and sample photos, or choose your camera. Experience questions are optional and have no preselected answers. Photos and answers stay on this screen and are not submitted. Results are generated examples, not camera measurements, and do not establish whether water is safe to drink.",
     links: [{ href: "/testresultaten/start", label: "Open the chlorine test" }],
     suggestions: ["Why is chlorine added?", "Does a chlorine smell mean there is too much chlorine?"],
   },

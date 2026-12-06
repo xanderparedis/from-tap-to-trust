@@ -29,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <span>From Tap to Trust</span>
             </Link>
             <nav className="footer-links" aria-label={"Footer links"}>
+              <Link href="/privacy">Your data & choices</Link>
               <Link href="/veelgestelde-vragen">{"Frequently asked questions"}</Link>
               <Link href="/bronnen">{"Sources"}</Link>
               <Link href="/contact">{"Something wrong? Get in touch "}<span aria-hidden="true">↗</span></Link>

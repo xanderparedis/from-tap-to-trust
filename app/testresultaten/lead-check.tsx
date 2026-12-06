@@ -32,6 +32,7 @@ export function LeadCheck() {
 
   return (
     <div className="panel lead-check">
+      <p className="account-help">No account needed. Pipe questions include “I don’t know”; housing and household questions can be skipped. Answers stay on screen unless you choose to save. <Link className="text-link" href="/privacy#tests">Your data & choices ↗</Link></p>
       <ol className="lead-progress" aria-label={"Lead self-check progress"}>
         {leadQuestions.map(({ id, label }, index) => (
           <li key={id} aria-current={step === index ? "step" : undefined} data-complete={index < step}>
@@ -81,7 +82,8 @@ export function LeadCheck() {
               }} />
             </>
           )}
-          <SaveSelfCheck key={JSON.stringify(answers)} answers={answers} />
+              {answers.household==="skip" && <p className="lead-notice">Household context was not provided, so urgency is not personalised for it. If babies, young children or pregnant people use this water, discuss suitable precautions with your water company.</p>}
+              <SaveSelfCheck key={JSON.stringify(answers)} answers={answers} />
           <div className="lead-actions lead-review">
             {followUp ? (
               <button type="button" className="button lead-secondary" onClick={() => goToStep(leadQuestions.length)}>{"Back to result"}</button>
@@ -178,6 +180,7 @@ function LeadFollowUp({ answers, result, headingRef }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
 }) {
   const tenant = answers.housing === "tenant";
+  if(answers.housing==="skip") return <><h3 ref={headingRef} tabIndex={-1}>Choose your next step.</h3><p>Your housing situation was skipped. If you rent, contact your landlord. If you own your home, ask a qualified professional or your water company about inspection and testing.</p><Link className="text-link" href="/contact#water-test">Find your water company ↗</Link></>;
   return (
     <>
       <h3 ref={headingRef} tabIndex={-1}>{tenant ? "Contact your landlord" : "Prepare for your professional lead test"}</h3>
@@ -221,7 +224,7 @@ function TenantDraft({ answers, result }: { answers: LeadAnswers; result: LeadRe
 
   return (
     <>
-      <p>{"Fill in the details to draft a message that you can send to your landlord yourself."}</p>
+      <p>{"Optional details for a draft you send yourself. They stay on this screen and are not saved to your account or sent by this app."}</p>
       <div className="lead-draft-fields">
         <label className="field"><span>{"Your name"}</span><input autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} /></label>
         <label className="field"><span>{"Your landlord's name"}</span><input value={landlord} onChange={(event) => setLandlord(event.target.value)} /></label>
@@ -251,7 +254,8 @@ function OwnerDraft({ answers, result }: { answers: LeadAnswers; result: LeadRes
   function prepareRequest(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const [year, month, day] = String(data.get("preferred-date")).split("-");
+    const date=String(data.get("preferred-date")||"");
+    const [year, month, day] = date.split("-");
     const summary = leadQuestions.slice(0, 3).map((question) => {
       const answer = question.options.find(([value]) => value === answers[question.id]);
       return question.label + ": " + answer?.[1];
@@ -259,11 +263,10 @@ function OwnerDraft({ answers, result }: { answers: LeadAnswers; result: LeadRes
     const lines = [
       "Dear Sir or Madam,",
       "I would like to discuss how to arrange a professional lead test for my tap water.",
-      "Name: " + String(data.get("name")).trim(),
-      "Address: " + String(data.get("address")).trim(),
-      "Preferred date: " + day + "/" + month + "/" + year,
-      "From Tap to Trust self-check: " + result.score + "/100 points (" + leadResultLabels[result.category] + ")",
-      "Follow-up urgency: " + result.urgencyLabel,
+      ...(String(data.get("name")||"").trim() ? ["Name: " + String(data.get("name")).trim()] : []),
+      ...(String(data.get("address")||"").trim() ? ["Address: " + String(data.get("address")).trim()] : []),
+      ...(date ? ["Preferred date: " + day + "/" + month + "/" + year] : []),
+      ...(data.has("share-answers") ? ["From Tap to Trust self-check: " + result.score + "/100 points (" + leadResultLabels[result.category] + ")"] : []),
       ...(data.has("share-answers") ? summary : []),
       "Could you let me know how we can arrange sampling?",
     ];
@@ -272,18 +275,18 @@ function OwnerDraft({ answers, result }: { answers: LeadAnswers; result: LeadRes
 
   return (
     <>
-      <p>{"Your indication score and urgency are already included in your draft. Choose a preferred date and send the request to your water company yourself. Your water company will confirm the appointment and discuss the result with you."}</p>
+      <p>{"Prepare a draft to send to your water company yourself. All details below are optional and stay on this screen. Your score and pipe answers are included only if you choose; household details and urgency are excluded. This does not book an appointment."}</p>
       <dl className="lead-draft-meta">
         <div><dt>{"Indication score"}</dt><dd>{result.score}{" / 100 points"}</dd></div>
         <div><dt>{"Urgency"}</dt><dd>{result.urgencyLabel}</dd></div>
       </dl>
       <form className="lead-draft-fields" onSubmit={prepareRequest} onChange={() => setDraft("")}>
-        <label className="field"><span>{"Your name"}</span><input name="name" autoComplete="name" required pattern=".*\S.*" /></label>
-        <label className="field"><span>{"Home address"}</span><input name="address" autoComplete="street-address" required pattern=".*\S.*" /></label>
-        <label className="field"><span>{"Preferred appointment date"}</span><input name="preferred-date" type="date" min={new Date().toLocaleDateString("sv-SE")} required /></label>
+        <label className="field"><span>{"Your name · optional"}</span><input name="name" autoComplete="name" maxLength={120} /></label>
+        <label className="field"><span>{"Home address · optional"}</span><input name="address" autoComplete="street-address" maxLength={200} /></label>
+        <label className="field"><span>{"Preferred appointment date · optional"}</span><input name="preferred-date" type="date" min={new Date().toLocaleDateString("sv-SE")} /></label>
         <label className="lead-option">
           <input type="checkbox" name="share-answers" />
-          <span>{"Include my answers about the year of construction, pipe replacement and previous inspections."}</span>
+          <span>{"Include my indication score and answers about construction, pipe replacement and previous inspections in this draft."}</span>
         </label>
         <button type="submit" className="button">{"Prepare my request"}</button>
       </form>

@@ -39,16 +39,18 @@ export const leadQuestions = [
     options: [
       ["tenant", "I am a tenant"],
       ["owner", "I am the owner"],
+      ["skip", "Skip · show general next steps"],
     ],
   },
   {
     id: "household",
     label: "Household",
     title: "Are there babies, children under six or pregnant women in your household?",
-    hint: "This helps determine how urgent follow-up is. This answer does not change your indication score.",
+    hint: "Optional. Used only on this screen for follow-up advice; excluded when saving. It does not change your indication score.",
     options: [
       ["yes", "Yes"],
       ["no", "No"],
+      ["skip", "Prefer not to answer"],
     ],
   },
 ] as const;
