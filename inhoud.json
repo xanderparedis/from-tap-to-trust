@@ -13,7 +13,7 @@
     "missie": {
       "titel": "What we do",
       "intro": "People and researchers, asking questions together.",
-      "tekst": "Citizen science means people contribute observations using a shared method, while researchers assess the data and explain what it means. Trust your tap aims to explore how chlorine readings relate to taste and smell at home."
+      "tekst": "Citizen science brings people and researchers together. We want to understand how chlorine in tap water relates to the taste and smell people notice at home."
     },
     "waarom": {
       "titel": "Why drink tap water?",
@@ -23,19 +23,19 @@
     "functies": [
       {
         "titel": "Test your tap",
-        "tekst": "Sign in to take the chlorine test or complete the lead self-check. Start with your own tap water.",
+        "tekst": "Explore chlorine with your kit or check for signs of lead pipes.",
         "adres": "/testresultaten",
         "actie": "Choose your self-test"
       },
       {
         "titel": "Where does my tap water come from?",
-        "tekst": "Follow the journey from source to tap and find answers to your questions.",
-        "adres": "/ontdek",
+        "tekst": "Follow the journey from source to tap.",
+        "adres": "/mijn-water",
         "actie": "Discover my tap water"
       },
       {
         "titel": "I’m thirsty",
-        "tekst": "Closest public tap point? Explore the map for a refill nearby and discover our project’s participating places.",
+        "tekst": "Find a public refill point in Antwerp. Search by street, neighbourhood or postcode.",
         "adres": "/kaart",
         "actie": "Find a refill"
       }
@@ -77,7 +77,11 @@
             "titel": "Still in development",
             "tekst": "The app guides you from your experience of untreated water to the preparation, DPD1 and DPD3 photos, and your test overview."
           }
-        ]
+        ],
+        "afbeelding": {
+          "pad": "/brand/testkit.webp",
+          "alt": "Trust your tap chlorine test kit"
+        }
       },
       {
         "rubriek": "Example · Event",

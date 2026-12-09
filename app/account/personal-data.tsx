@@ -21,10 +21,10 @@ export function ProfileEditor({profile}:{profile:Profile|null}) {
     catch(error) {setMessage(error instanceof Error?error.message:"Could not save.");} finally {setBusy(false);}
   }
   return <form className="account-form" onSubmit={submit}>
-    <h3>A name, if you like.</h3><p>Optional. Use a display name for your profile. No home address or housing details are needed.</p>
+    <h3>Your display name.</h3><p>No address or housing details are needed.</p>
     <fieldset className="account-fields" disabled={busy}>
       <label>Display name <span className="optional-label">Optional</span><input name="name" defaultValue={profile?.name??""} maxLength={80} autoComplete="nickname" aria-describedby="profile-name-help"/></label>
-      <p className="account-help" id="profile-name-help">Leave blank and save to clear your display name. Saving also clears location and housing fields from an older profile; older measurement copies are kept until that record is deleted.</p>
+      <p className="account-help" id="profile-name-help">Leave blank and save to remove your display name.</p><details className="account-help"><summary>Updating an older profile?</summary><p>Saving clears old location and housing fields from your profile. Copies in older measurements remain until you delete those records.</p></details>
     </fieldset><button className="button" disabled={busy}>{busy?"Saving…":"Save profile"}</button><p role="status">{message}</p>
   </form>;
 }
@@ -35,8 +35,8 @@ export function TestHistory({kind}:{kind:"chlorine"|"lead"}) {
     fetch("/api/personal",{signal:controller.signal}).then(async response=>{const data=await response.json();if(!response.ok)throw new Error(data.error);setTests(data.tests);setMessage("");}).catch(error=>{if(error.name!=="AbortError")setMessage(error.message);});
     return ()=>controller.abort();
   },[]);
-  return <div className="panel"><h3>{kind==="chlorine"?"Your measurements":"Your self-checks"}</h3>
-    <p role="status">{message}</p>
+  return <div className="panel">
+    {message && <p role="status">{message}</p>}
     {!message && !tests.some(test=>test.kind===kind) && <p>No saved {kind==="chlorine"?"measurements":"self-checks"} yet.</p>}
     {tests.filter(test=>test.kind===kind).map(test=><details className="panel section-space" key={test.id}>
       <summary>{kind==="chlorine"?`Kit ${test.data.kit}`:"Lead self-check"} · {new Date(test.created).toLocaleString("en-GB")}</summary>
@@ -47,7 +47,7 @@ export function TestHistory({kind}:{kind:"chlorine"|"lead"}) {
       <button className="text-link" onClick={()=>setRemove(test.id)}>Delete this record</button>
       {remove===test.id && <div><p>Delete this result and its photos permanently?</p><button className="button" onClick={async()=>{try{await postPersonal("delete",{id:test.id});setTests(tests.filter(item=>item.id!==test.id));setRemove(null);}catch(error){setMessage(String(error));}}}>Delete result</button>{" "}<button className="text-link" onClick={()=>setRemove(null)}>Keep result</button></div>}
     </details>)}
-    <Link className="button" href={kind==="chlorine"?"/testresultaten/start":"/testresultaten#lood"}>{kind==="chlorine"?"Start a new measurement":"Start a self-check"}</Link>
+    <Link className="button" href={kind==="chlorine"?"/testresultaten/start":"/testresultaten#lood"}>{kind==="chlorine"?"Start a new self-test":"Start a self-check"}</Link>
   </div>;
 }
 export function SaveSelfCheck({answers}:{answers:Record<string,string|undefined>}) {

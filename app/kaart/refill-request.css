@@ -28,3 +28,5 @@
   .refill-request { grid-template-columns: 1fr; }
   .refill-request-form { grid-template-columns: 1fr; }
 }
+
+.refill-request-address { font-style: normal; font-weight: 700; margin-block: .8rem; overflow-wrap: anywhere; }

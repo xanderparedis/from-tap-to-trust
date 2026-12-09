@@ -17,8 +17,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 78svh;
-  padding-block: clamp(5rem, 12svh, 8rem);
+  min-height: 0;
+  padding-block: clamp(3rem, 7vw, 5rem);
   scroll-margin-top: var(--site-header-height);
 }
 /* Paint to the screen edges without changing the shared page frame or width. */
@@ -125,14 +125,28 @@
   .home-participation .text-link:hover svg { transform: translateX(4px); }
 }
 @media (max-width: 43rem) {
-  .home-band { width: calc(100% - 1.4rem); min-height: 70svh; padding-block: 4rem; }
+  .home-band { width: calc(100% - 1.5rem); min-height: 0; padding-block: 2.5rem; }
   .home-mission, .home-why-inner { grid-template-columns: 1fr; }
-  .home-actions .start-tile { min-height: 14rem; }
+  .home-actions .start-tile { min-height: 0; }
   .home-why-inner > p { max-width: 36ch; }
   .home-selftest-grid, .home-participation, .home-science .home-mission { grid-template-columns: 1fr; }
-  .home-selftest { padding-block: 3rem; }
+  .home-selftest { padding-block: 2.5rem; }
   .home-science { gap: 1.7rem; }
   .home-kit { border-radius: 1.4rem; }
   .home-hero-actions { align-items: start; flex-direction: column; gap: .9rem; }
   .home-hero-actions .button { font-size: .9rem; }
+}
+
+@media (max-width:43rem) {
+  .home-actions .start-grid > .start-tile { grid-template-columns: 2rem minmax(0,1fr); gap: .55rem .75rem; padding: 1rem; }
+  .home-actions .start-tile > .tile-icon { grid-column: 1; grid-row: 1; width: 2rem; height: 2rem; }
+  .home-actions .start-tile > div { grid-column: 2; grid-row: 1; }
+  .home-actions .start-tile h3 { font-size: 1.25rem; line-height: 1.15; }
+  .home-actions .start-tile p { font-size: .85rem; line-height: 1.5; }
+  .home-actions .start-tile > .tile-action { grid-column: 2; grid-row: 2; font-size: .8rem; }
+  .home-selftest h2 { margin-bottom: 1rem; }
+  .home-test-steps { margin-block: 1.2rem 1.4rem; }
+  .home-selftest-grid { gap: 1.5rem; }
+  .home-participation h3 { margin-top: .9rem; }
+  .home-participation article { padding: 1.2rem; }
 }

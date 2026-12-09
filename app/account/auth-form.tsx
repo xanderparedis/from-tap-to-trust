@@ -47,7 +47,7 @@ function CredentialsForm({ register, demo, onDemoLogin, email, onEmailChange, re
       <fieldset disabled={pending} className="account-fields">
         <legend className="sr-only">{register ? "Create your account" : "Sign in with your existing account"}</legend>
         <label htmlFor="account-email">{register ? "Email address" : "Username or email address"}</label>
-        <input id="account-email" type={register ? "email" : "text"} name="email" autoComplete={register ? "email" : "username"} maxLength={254} value={email} onChange={event=>onEmailChange(event.target.value)} placeholder={register ? "jij@voorbeeld.be" : "Your username or email"} required />
+        <input id="account-email" type={register ? "email" : "text"} name="email" autoComplete={register ? "email" : "username"} maxLength={254} value={email} onChange={event=>onEmailChange(event.target.value)} placeholder={register ? "you@example.be" : "Your username or email"} required />
         <label htmlFor="account-password">{"Password"}</label>
         <input id="account-password" type={visible ? "text" : "password"} name="password"
           autoComplete={register ? "new-password" : "current-password"} minLength={register ? 10 : 1} maxLength={128}

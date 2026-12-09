@@ -65,3 +65,5 @@
   .impact-water-fill { transition: height .75s cubic-bezier(.2,.8,.2,1), opacity .3s ease; }
   @keyframes impact-water { to { translate: .7rem .2rem; rotate: -2deg; } }
 }
+
+@media(max-width:43rem) { .refill-impact { margin-top: 2rem; padding-top: 1.5rem; } .refill-impact > header { margin-bottom: 1.3rem; } .refill-impact h3 { font-size: 1.9rem; } }

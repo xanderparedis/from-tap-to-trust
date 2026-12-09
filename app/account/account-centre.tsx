@@ -57,12 +57,12 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
         <h1>Account Centre<span className="centre-heading-dot" aria-hidden="true">.</span></h1>
         <p>Your water. Your next step.</p>
       </div>
-      <button className="centre-identity" onClick={() => openSection("profile")}>
+      {section !== "profile" && <button className="centre-identity" onClick={() => openSection("profile")}>
         <span className="centre-icon"><AppIcon name="account" /></span>
         <span><strong>{signedIn ? "Welcome back" : "Make yourself at home"}</strong>
           <span>{signedIn ? "View your profile" : "Sign in or create an account"}</span></span>
         <AppIcon name="arrow" />
-      </button>
+      </button>}
     </header>
 
     <nav className="centre-nav" aria-label="Account Centre sections">
@@ -95,7 +95,7 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
         </section>
       </div>
       <div className="centre-collection">
-        <div className="centre-collection-heading"><h3>Your personal records.</h3><span>Your records</span></div>
+        <div className="centre-collection-heading"><h3>Your saved records.</h3></div>
         <button className="centre-row" onClick={() => openSection("measurements")}>
           <span className="centre-icon"><AppIcon name="tests" /></span><span><strong>My measurements</strong><span>View your saved measurements and test photos.</span></span><AppIcon name="arrow" />
         </button>
@@ -107,10 +107,10 @@ export function AccountCentre({ email, demo, profile, notice, storageAvailable =
     </section>
 
     <section id="centre-measurements" hidden={section !== "measurements"} aria-label="Measurements" className="centre-view">
-      {section === "measurements" && (storageAvailable && signedIn ? <TestHistory kind="chlorine" /> : <section className="panel"><h3>Your measurements</h3><p>{storageAvailable?"Sign in to view your records and start a self-test.":"No saved measurements to display. Open your self-test to review it on screen."}</p><Link className="button" href="/testresultaten#chloor">Go to my tests</Link></section>)}
+      {section === "measurements" && (storageAvailable && signedIn ? <TestHistory kind="chlorine" /> : <section className="panel"><p>{storageAvailable?"Sign in to view your records and start a self-test.":"No saved measurements to display. Open your self-test to review it on screen."}</p><Link className="button" href="/testresultaten#chloor">Go to my tests</Link></section>)}
     </section>
     <section id="centre-checks" hidden={section !== "checks"} aria-label="Self-checks" className="centre-view">
-      {section === "checks" && (storageAvailable && signedIn ? <TestHistory kind="lead" /> : <section className="panel"><h3>Your self-checks</h3><p>{storageAvailable?"Sign in to view your saved checks or start a new check.":"No saved self-checks to display. Sign in to complete a new check and view its advice."}</p><Link className="button" href="/testresultaten#lood">Start the self-check</Link></section>)}
+      {section === "checks" && (storageAvailable && signedIn ? <TestHistory kind="lead" /> : <section className="panel"><p>{storageAvailable?"Sign in to view your saved checks or start a new check.":"No saved self-checks to display. Sign in to complete a new check and view its advice."}</p><Link className="button" href="/testresultaten#lood">Start the self-check</Link></section>)}
     </section>
     <section id="centre-profile" hidden={section !== "profile"} aria-label="Profile" className="centre-view">
       {notice}

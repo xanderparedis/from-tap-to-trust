@@ -116,25 +116,25 @@ export function WaterMap() {
     <section className="map-workspace" aria-label={"Find drinking water points"}>
       <div className="switcher" role="group" aria-label={"Type of drinking water point"}>
         <button type="button" aria-pressed={category === "public"} onClick={() => setCategory("public")}>{"Public refill points"}</button>
-        <button type="button" aria-pressed={category === "horeca"} onClick={() => setCategory("horeca")}>{"Restaurants and bars"}</button>
+        <button type="button" aria-pressed={category === "horeca"} onClick={() => setCategory("horeca")}>{"Restaurants & bars"}</button>
       </div>
 
       {category === "horeca" ? (
         <div className="panel panel-after-switcher motion-reveal">
-          <h2>{"Restaurants and bars"}</h2>
-          <p>{"This is where we will list participating venues that have confirmed you can ask for tap water. No locations have been confirmed yet."}</p>
+          <h2>{"Restaurants & bars"}</h2>
+          <p>{"No participating venues have been confirmed yet. Use the public refill points tab to find a tap."}</p>
         </div>
       ) : (
         <>
           <div className="map-filters">
             <label className="field">
-              <span>{"Search by place, street or postcode"}</span>
-              <input value={query} onChange={(event) => setSearch(event.target.value)} placeholder={"E.g. Sint-Andries or 2000"} />
+              <span>{"Street, place or postcode"}</span>
+              <input value={query} onChange={(event) => setSearch(event.target.value)} placeholder={"E.g. 2000"} />
             </label>
             <label className="field">
               <span>District</span>
               <select value={district} onChange={(event) => setDistrict(event.target.value)}>
-                <option value="">{"All districts"}</option>
+                <option value="">All</option>
                 {districts.map((name) => <option key={name}>{name}</option>)}
               </select>
             </label>

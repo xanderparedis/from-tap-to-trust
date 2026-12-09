@@ -6,10 +6,13 @@ import { AppIcon } from "../_components/app-icon";
 
 export function RefillRequest() {
   const [submitted, setSubmitted] = useState(false);
+  const [location, setLocation] = useState("");
   const street = useRef<HTMLInputElement>(null);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    setLocation([data.get("street"), [data.get("postcode"), data.get("city")].join(" ")].join(", "));
     event.currentTarget.reset();
     setSubmitted(true);
   }
@@ -42,10 +45,11 @@ export function RefillRequest() {
         </form>
         <div className="refill-request-confirmation" role="status" aria-live="polite" aria-atomic="true">
           {submitted && <div className="motion-reveal">
-            <p className="refill-request-success">Your suggested location has been previewed.</p>
-            <p>Thank you for helping us imagine more places to refill.</p>
+            <p className="refill-request-success">Your request preview.</p>
+            <address className="refill-request-address">{location}</address>
             <button className="text-link" type="button" onClick={() => {
               setSubmitted(false);
+              setLocation("");
               window.requestAnimationFrame(() => street.current?.focus());
             }}>Suggest another location</button>
           </div>}

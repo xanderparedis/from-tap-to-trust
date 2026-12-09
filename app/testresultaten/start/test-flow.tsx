@@ -118,7 +118,7 @@ export function TestFlow() {
       <div className="actions experience-actions"><button className="button" disabled={(taste===null&&!tasteNotAssessed)||smell===null||impact===null} onClick={()=>go(2)}>Continue to Get ready →</button></div>
       <StepInfo step={1}/></div>
     </div>}
-    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>Here a video of how the test will be done.</strong><span>Video placeholder</span></div><button className="button" onClick={()=>go(3)}>Ready · start with step 1 →</button><StepInfo step={2}/></div>}
+    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>How to do the test.</strong><span>Instruction video · coming soon</span></div><button className="button" onClick={()=>go(3)}>Ready · start with step 1 →</button><StepInfo step={2}/></div>}
     {instruction && <div className={"packaging-layout" + (packageStep === 7 ? " photo-completion-layout" : "")}>
       <div className="packaging-main">
         {packageStep < 7 && <p className="location-label"><span aria-hidden="true">↓</span>ON THE PACKAGING</p>}

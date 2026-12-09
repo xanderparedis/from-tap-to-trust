@@ -25,7 +25,7 @@ export default function FaqPage() {
       </div>
     </section>)}
     <section className="panel section-space">
-      <h2>{"Can't find your question?"}</h2><p>{"Let us know. We are happy to help."}</p>
+      <h2>{"Still have a question?"}</h2><p>{"Find the right contact for your question."}</p>
       <Link href="/contact" className="text-link">{"Get in touch ↗"}</Link>
     </section>
   </>;

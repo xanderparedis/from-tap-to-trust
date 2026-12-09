@@ -15,8 +15,8 @@ const issues = [
 export default function ProblemsPage() {
   return (
     <>
-      <Intro section="Platform" title={"What can go wrong with tap water?"}>
-        <p>{"A change may be related to the water network or the pipes in your building. Choose what you notice and see which step fits."}</p>
+      <Intro section="Platform" title={"Changes in your tap water."}>
+        <p>{"Choose what you notice for the next step."}</p>
       </Intro>
       <div className="accordion">
         {issues.map((issue) => (

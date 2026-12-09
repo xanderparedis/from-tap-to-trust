@@ -224,3 +224,18 @@
   .store-dialog[open] { animation: store-appear .3s ease-out; }
   @keyframes store-appear { from { opacity: 0; translate: 0 1rem; } to { opacity: 1; translate: 0 0; } }
 }
+
+@media(max-width:43rem) {
+  .store-hero { min-height: 0; }
+  .store-hero-copy { padding: 1.5rem 1rem 0; }
+  .store-hero h1 { margin-block: .6rem .8rem; }
+  .store-hero-products { min-height: clamp(14rem,64vw,19rem); margin-top: 0; }
+  .store-campaign { padding: 1.5rem 1rem 0; }
+  .store-campaign h2 { font-size: 2.1rem; line-height: 1.1; }
+  .store-campaign-art { height: 15rem; margin-top: 0; }
+  .store-detail-art { height: clamp(13rem,55vw,20rem); }
+  .store-section-heading h2 { font-size: 1.9rem; }
+  .store-review-cards article, .store-review-invite { padding: 1.1rem; }
+  .store-detail-copy h2 { font-size: 2rem; }
+  .store-related { margin-top: 1.5rem; }
+}

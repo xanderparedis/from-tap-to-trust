@@ -2,7 +2,6 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
-import Link from "next/link";
 
 function subscribe(callback: () => void) {
   window.addEventListener("hashchange", callback);
@@ -30,12 +29,11 @@ export function TestRoutes({ chlorine, lead }: { chlorine: ReactNode; lead: Reac
     <>
       <nav className="test-route-picker" aria-label={"Test options"}>
         <a href="#chloor" aria-current={route === "chloor" ? "page" : undefined}>
-          <span className="test-route-label">{"Chlorine test"}</span><span>{"Measurement & taste"}</span>
+          <span className="test-route-label">{"Chlorine test"}</span><span>{"Kit & photos"}</span>
         </a>
         <a href="#lood" aria-current={route === "lood" ? "page" : undefined}>
           <span className="test-route-label">{"Lead self-check"}</span><span>{"Your home & pipes"}</span>
         </a>
-        <Link href="/grandmothers-tips"><span className="test-route-label">Grandmother’s tips</span><span>A little taste inspiration ↗</span></Link>
       </nav>
       <div hidden={route !== "chloor"}>{chlorine}</div>
       <div hidden={route !== "lood"}>{lead}</div>

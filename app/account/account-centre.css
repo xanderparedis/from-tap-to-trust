@@ -84,3 +84,13 @@
   .centre-row:hover > svg { transform: translateX(4px); }
   @keyframes centre-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 }
+
+@media(max-width:700px) {
+  .centre { padding-top: 1rem; }
+  .centre-feature, .centre-next, .centre-profile-form, .centre-profile-note { padding: 1.15rem; }
+  .centre-empty { padding: 1.5rem 1rem; }
+  .centre-empty-art { width: 4rem; height: 4rem; margin-bottom: .7rem; }
+  .centre-empty h3 { font-size: 1.6rem; margin-block: .7rem; }
+  .centre-feature h3 { font-size: 2rem; }
+  .centre-identity { padding: .7rem; }
+}

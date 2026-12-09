@@ -13,7 +13,7 @@ export default function MapPage() {
   return (
     <>
       <Intro section="Refill map" title="Find your next refill.">
-        <p>{"Find somewhere to refill your bottle. Search Antwerp by neighbourhood, street, district or postcode."}</p>
+        <p>{"Search Antwerp by street, neighbourhood or postcode."}</p>
       </Intro>
       <Suspense fallback={<p className="panel" role="status">{"Loading map…"}</p>}>
         <WaterMap />

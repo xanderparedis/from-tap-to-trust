@@ -42,7 +42,7 @@ const topics = [
 export default function DiscoverPage() {
   return <>
     <Intro section={"Discover"} title={"Get to know your tap water."}>
-      <p>{"From your water's source to the questions you have about it. What would you like to know?"}</p>
+      <p>{"Explore your water’s source, the self-tests and answers to common questions."}</p>
     </Intro>
     <nav className="start-grid section-space" aria-label="Discover your tap water">
       {topics.map(({ href, icon, title, description, action }) => (

@@ -19,9 +19,7 @@ type Entry = {
 function ArticlePhoto({ entry }: { entry: Entry }) {
   return entry.afbeelding ? <Image className="news-photo" src={entry.afbeelding.pad}
     alt={entry.afbeelding.alt} width={880} height={550} /> :
-    <div className="news-photo news-photo-placeholder">
-      <span>Photo to follow</span><span>{entry.beeldPlaceholder ?? "Article photo"}</span>
-    </div>;
+    null;
 }
 
 export function NewsletterCarousel({ entries }: { entries: Entry[] }) {
@@ -73,7 +71,6 @@ export function NewsletterCarousel({ entries }: { entries: Entry[] }) {
     </div>
     <div className="news-rail" id="newsletter-articles" ref={rail} role="region" aria-label="Newsletter articles" tabIndex={0}>
       {entries.map(entry => <article className="news-card" key={entry.titel}>
-        <ArticlePhoto entry={entry} />
           <div className="news-card-copy">
             <p className="news-category">{entry.rubriek}</p>
             <h3>{entry.titel}</h3>

@@ -8,8 +8,8 @@ export const metadata: Metadata = { title: "Contact" };
 export default function ContactPage() {
   return (
     <>
-      <Intro section="Platform" title={"Something wrong? Get in touch."}>
-        <p>{"Choose what your report is about to find the service that can follow up on your question."}</p>
+      <Intro section="Platform" title={"Find the right contact."}>
+        <p>{"For your tap water, a public refill point or the project."}</p>
       </Intro>
       <div className="card-grid section-space">
         <section className="panel" id="water-test">

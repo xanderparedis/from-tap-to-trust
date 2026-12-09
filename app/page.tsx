@@ -9,7 +9,7 @@ import { HeroVideo } from "./_components/hero-video";
 import "./home-story.css";
 import { RefillImpact } from "./_components/refill-impact";
 
-const featureIcons = { "/ontdek": "water", "/kaart": "map", "/testresultaten": "tests" } as const;
+const featureIcons = { "/mijn-water": "water", "/kaart": "map", "/testresultaten": "tests" } as const;
 
 export default function Home() {
   return (
@@ -36,8 +36,8 @@ export default function Home() {
 
       <section id="zelftest" className="home-band home-selftest" aria-labelledby="home-selftest-title">
         <div className="home-selftest-grid" data-enter>
-          <div className="home-selftest-copy"><p className="section-label">START WITH YOUR TAP</p><h2 id="home-selftest-title">A little curiosity.<br/>A closer look.</h2><p>First describe the taste and smell of untreated tap water and how it affects your drinking habits. Then prepare your kit and take two photos.</p><ol className="home-test-steps"><li><span>01</span>Assess untreated water</li><li><span>02</span>Prepare the kit and take two photos</li><li><span>03</span>Review your self-test</li></ol><div className="actions"><Link className="button" href="/testresultaten/start">Start my self-test <AppIcon name="arrow" /></Link><Link className="text-link" href="/testresultaten#lood">Looking into lead pipes? ↗</Link></div><p className="home-small">Sign in to start. Your experience questions come before the reagents; the timer starts when you collect the sample.</p></div>
-          <figure className="home-kit"><span className="home-status">YOUR SELF-TEST</span><Image src="/brand/testkit.webp" alt="Blue test kit packaging concept with original project branding" width={880} height={735} sizes="(max-width: 700px) 100vw, 45vw"/><figcaption><AppIcon name="tests"/><div><strong>Your first look at the self-test.</strong><span>Your kit · Your water · Your next step</span></div></figcaption></figure>
+          <div className="home-selftest-copy"><p className="section-label">START WITH YOUR TAP</p><h2 id="home-selftest-title">A little curiosity.<br/>A closer look.</h2><p>Use your kit to explore chlorine in your tap water.</p><ol className="home-test-steps"><li><span>01</span>Assess untreated water</li><li><span>02</span>Prepare the kit and take two photos</li><li><span>03</span>Review your self-test</li></ol><div className="actions"><Link className="button" href="/testresultaten/start">Start my self-test <AppIcon name="arrow" /></Link><Link className="text-link" href="/testresultaten#lood">Looking into lead pipes? ↗</Link></div><p className="home-small">Take both photos within five minutes of sampling.</p></div>
+          <figure className="home-kit"><span className="home-status">YOUR SELF-TEST</span><Image src="/brand/testkit.webp" alt="Blue test kit packaging concept with original project branding" width={880} height={735} sizes="(max-width: 700px) 100vw, 45vw"/><figcaption><strong>Your self-test kit.</strong></figcaption></figure>
         </div>
       </section>
 
@@ -47,12 +47,11 @@ export default function Home() {
           <div><p className="section-label">CITIZEN SCIENCE</p><h2 id="home-mission-title">{start.missie.intro}</h2></div>
           <div className="home-mission-copy">
             <p>{start.missie.tekst}</p>
-            <p>Your experience of water matters. Looking at taste and smell alongside chlorine readings can help researchers ask better questions.</p>
           </div>
         </div>
         <div className="home-participation" data-enter>
-          <article className="home-participation-now"><span className="home-status">START WITH YOUR WATER</span><h3>Take your self-test.</h3><p>Sign in, describe your untreated tap water and follow the two-photo test. Keep your kit nearby for each step.</p><Link className="text-link" href="/testresultaten/start">Start my self-test <AppIcon name="arrow" /></Link></article>
-          <article><span className="home-status home-status-outline">CITIZEN SCIENCE</span><h3>Understand research participation.</h3><p>Research participation is a separate choice. Read the study information and what happens to your data before deciding whether to share a result.</p><details className="home-research-details"><summary>What does participation involve?</summary><ol><li>Read the study purpose, who runs it and what happens to your data.</li><li>Choose whether to enrol, separately from your account.</li><li>Follow the confirmed test method and submit only the agreed study data.</li></ol><p><Link href="/privacy#research">Read about your data and choices ↗</Link></p></details><a className="text-link" href="#nieuwsbrief">Follow project updates ↓</a></article>
+          <article className="home-participation-now"><span className="home-status">YOUR TEST DATA</span><h3>Your test stays with you.</h3><p>Your photos and answers stay in this open test. They are not submitted to a study.</p><Link className="text-link" href="/privacy#tests">Your data and choices <AppIcon name="arrow" /></Link></article>
+          <article><span className="home-status home-status-outline">CITIZEN SCIENCE</span><h3>Taking part in research.</h3><p>Taking the test does not enrol you in a study. Read the study information before choosing to share any data.</p><details className="home-research-details"><summary>What does participation involve?</summary><ol><li>Read the study purpose, who runs it and what happens to your data.</li><li>Choose whether to enrol, separately from your account.</li><li>Follow the confirmed test method and submit only the agreed study data.</li></ol><p><Link href="/privacy#research">Read about your data and choices ↗</Link></p></details><a className="text-link" href="#nieuwsbrief">Follow project updates ↓</a></article>
         </div>
       </section>
 
@@ -62,7 +61,7 @@ export default function Home() {
             <h2 id="home-why-title">{start.waarom.titel}</h2>
             <p className="home-why-statement">{start.waarom.tekst}</p>
           </div>
-          <p>{"Discover "}<Link href="/ontdek">{"where your tap water comes from"}</Link>{" and browse the "}<Link href="/veelgestelde-vragen">{"frequently asked questions"}</Link>.</p>
+          <p>{"Discover "}<Link href="/mijn-water">{"where your tap water comes from"}</Link>{" and browse the "}<Link href="/veelgestelde-vragen">{"frequently asked questions"}</Link>.</p>
         </div>
         <RefillImpact />
       </section>

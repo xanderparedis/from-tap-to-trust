@@ -48,7 +48,7 @@ export default function SourcesPage() {
   return (
     <>
       <Intro section="Trust your tap" title={"Sources"}>
-        <p>{"Find the background information and map data used on this platform here."}</p>
+        <p>{"See where our water information and map data come from."}</p>
       </Intro>
       <div className="card-grid section-space">
         {references.map(({ title, links }) => (

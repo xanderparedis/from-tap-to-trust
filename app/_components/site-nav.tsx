@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AppIcon } from "./app-icon";
-import { MediaPlaceholder } from "./media-placeholder";
 
 const primary = [
   ["/", "Home", "home"],
@@ -28,19 +27,19 @@ const panels = [
   {
     label: "Discover", href: "/ontdek",
     title: "Get to know your tap water", description: "Discover the source, explore the facts and find answers to your questions.",
-    image: "Water intake at the Albert Canal",
+    icon: "water",
     links: [["/ontdek", "Explore everything"], ["/testresultaten", "Explore the tests"], ["/testresultaten#chloor", "Chlorine test"], ["/testresultaten#lood", "Lead self-check"], ["/grandmothers-tips", "Grandmother’s tips"], ["/mijn-water", "Where does my tap water come from?"], ["/veelgestelde-vragen#keuzes", "Facts & misconceptions"], ["/veelgestelde-vragen", "Frequently asked questions"]],
   },
   {
     label: "Refill map", href: "/kaart",
     title: "Tap water on the go", description: "See where you can refill your bottle in Antwerp.",
-    image: "Public refill point in Antwerp",
+    icon: "map",
     links: [["/kaart", "Open the refill map"]],
   },
   {
     label: "More", href: null,
     title: "Follow the citizen science project", description: "Read project news, get in touch or explore our sources.",
-    image: "Citizen science participants",
+    icon: "network",
     links: secondary,
   },
 ] as const;
@@ -225,13 +224,13 @@ export function SiteNav() {
               {panels.slice(2).map(desktopTrigger)}
             </div>
             <div id="desktop-navigation-panel" ref={desktopPanel} inert={!panel}
-              data-align={panel && panels.indexOf(panel) < 2 ? "start" : undefined}
+              data-align={panel && panels.indexOf(panel) < 2 ? "start" : undefined} data-menu={panel?.label}
               className={panel ? "desktop-drawer is-open" : "desktop-drawer"}>
               {panel && (
                 <div key={panel.label} className="more-links desktop-more-grid">
                   <div className="desktop-more-list">{moreLinks(panel.links)}</div>
                   <div className="menu-feature">
-                    <MediaPlaceholder label={panel.image} />
+                    <span className="menu-feature-icon" aria-hidden="true"><AppIcon name={panel.icon} /></span>
                     <p className="menu-feature-title">{panel.title}</p>
                     <p>{panel.description}</p>
                   </div>
