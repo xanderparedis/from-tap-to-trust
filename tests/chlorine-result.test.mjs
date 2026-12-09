@@ -22,13 +22,13 @@ const render=props=>renderToStaticMarkup(React.createElement(ChlorineResult,prop
 
 test('missing readings stay pending and never become zero or simulated measurements',()=>{
  const html=render({});
- assert.match(html,/Awaiting analysis/);assert.equal((html.match(/No reading available/g)||[]).length,3);
- assert.doesNotMatch(html,/>0\.00<|Fixed example values|safe to drink/);
+ assert.match(html,/Readings not available yet/);assert.equal((html.match(/No reading available/g)||[]).length,3);
+ assert.doesNotMatch(html,/>0\.00<|Fixed example values|Your water is safe/);
 });
 test('zero readings remain visible with text and do not imply absence or safety',()=>{
  const html=render({readings:{free:0,total:0,combined:0}});
  assert.equal((html.match(/>0\.00</g)||[]).length,3);
- assert.match(html,/below the method’s detection limit/);assert.match(html,/not an overall drinking-water safety assessment/);
+ assert.match(html,/below the method’s detection limit/);assert.match(html,/It cannot tell you if your water is safe to drink/);
 });
 test('supplied values are displayed without recomputing or rounding measurements',()=>{
  const readings={free:.1234567,total:.25,combined:.1265};const before=JSON.stringify(readings);
@@ -36,14 +36,9 @@ test('supplied values are displayed without recomputing or rounding measurements
  assert.match(html,/>0\.1234567</);assert.match(html,/>0\.1265</);assert.match(html,/Strong · 4\/5/);assert.match(html,/Noticeable · 3\/5/);
  assert.equal(JSON.stringify(readings),before);assert.match(html,/Self-reported · unverified/);
 });
-test('simulated numbers are clearly labelled and separate from personal experience',()=>{
- const html=render({mode:'simulated',readings:explanation.simulatedChlorineReadings,experience:{taste:4}});
- assert.match(html,/Simulated results/);assert.match(html,/not measurements of your water/);assert.match(html,/shown separately from the simulated readings/);
- assert.match(html,/Combined chlorine · striped/);assert.match(html,/FREE CHLORINE ONLY/);
-});
 test('incomplete or non-finite readings never render as NaN or Infinity',()=>{
  for(const readings of [{free:.05,total:.25},{free:NaN,total:.25,combined:.2},{free:Infinity,total:Infinity,combined:0}]){
-  const html=render({readings});assert.match(html,/Awaiting analysis/);assert.doesNotMatch(html,/NaN|Infinity/);
+  const html=render({readings});assert.match(html,/Readings not available yet/);assert.doesNotMatch(html,/NaN|Infinity/);
  }
 });
 test('older continuous experience scores are preserved without rounding to a category',()=>{
@@ -54,19 +49,17 @@ test('older continuous experience scores are preserved without rounding to a cat
 test('reference zones apply only to free chlorine and include the exact boundary',()=>{
  for(const [free,label] of [[0,'Within'],[.249,'Within'],[.25,'Within'],[.251,'Above']]){
   const html=render({readings:{free,total:free+.5,combined:.5}});
-  assert.match(html,new RegExp(`${label} the reference zone`));
-  assert.match(html,/FREE CHLORINE ONLY/);assert.doesNotMatch(html,/safe to drink|unsafe water/);
+  assert.match(html,new RegExp(`${label} the reference`));
+  assert.match(html,/FREE CHLORINE ONLY/);assert.doesNotMatch(html,/Your water is safe|Your water is unsafe/);
  }
 });
 
-test('random examples have consistent totals and never change real readings',()=>{
- for(let i=0;i<100;i++){
-  const values=explanation.createSimulatedChlorineReadings();
-  assert.ok(values.free>=.01&&values.free<=.35);
-  assert.ok(values.combined>=.01&&values.combined<=.15);
-  assert.equal(values.total,Number((values.free+values.combined).toFixed(2)));
- }
- const html=render({mode:'simulated',readings:explanation.simulatedChlorineReadings});
- assert.doesNotMatch(html,/Choose result view|My test/);
- assert.match(html,/IN EVERYDAY WORDS/);
+test('results show the relationship, simple heading and no generated example values',()=>{
+ const html=render({experience:{taste:4}});
+ assert.match(html,/Total chlorine equals free chlorine and combined chlorine together/);
+ assert.match(html,/Your chlorine test results compared to the norm explained/);
+ assert.match(html,/Photo analysis is not connected yet/);
+ assert.doesNotMatch(html,/Simulated results|chlorine-bubble-cue|A useful next step/);
+ assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
+ assert.equal('createSimulatedChlorineReadings' in explanation,false);
 });

@@ -121,3 +121,23 @@
   .chlorine-bubble-info { animation: chlorine-card-in .3s ease-out both; }
   @keyframes chlorine-float { from { transform: translateY(-4px) rotate(-1deg); } to { transform: translateY(5px) rotate(1deg); } }
 }
+
+/* One total, made of two parts; selection uses the kit's middle blue. */
+.chlorine-metrics { position: relative; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 3.2rem 2.4rem; width: min(100%,32rem); }
+.chlorine-metric.chlorine-total { grid-column: 1 / -1; grid-row: 1; width: calc((100% - 2.4rem) / 2); justify-self: center; margin: 0; translate: none; }
+.chlorine-metric.chlorine-total::after { content: "="; position: absolute; bottom: -2.65rem; left: 50%; translate: -50% 0; font: 700 2.4rem/1 var(--brand-heading); color: var(--brand-paper); }
+.chlorine-metrics::after { content: "and"; position: absolute; left: 50%; bottom: 23%; translate: -50% 50%; font: 700 .8rem var(--brand-heading); }
+.chlorine-metric dd > button, .chlorine-metric.chlorine-total dd > button, .chlorine-metric.chlorine-combined dd > button { background: var(--brand-paper); border: 0; box-shadow: none; }
+.chlorine-metric dd > button[aria-pressed=true] { background: var(--brand-soft-blue); box-shadow: 0 0 0 3px var(--brand-paper); }
+.chlorine-metric:nth-child(2) { translate: none; }
+.chlorine-bubble-info { background: var(--brand-soft-blue); }
+.chlorine-metric { animation: none; }
+.chlorine-plain > h3 { font-size: clamp(1.4rem,3vw,1.9rem); }
+@media (max-width:700px) {
+  .chlorine-metrics { gap: 3rem 1.4rem; }
+  .chlorine-metric.chlorine-total { width: calc((100% - 1.4rem) / 2); }
+  .chlorine-metric.chlorine-total::after { bottom: -2.5rem; font-size: 2.2rem; }
+  .chlorine-metrics::after { font-size: .7rem; }
+  .chlorine-metric button > strong { font-size: .85rem; }
+  .chlorine-metric .chlorine-number { font-size: 2rem; }
+}
