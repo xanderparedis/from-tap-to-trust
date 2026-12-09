@@ -7,6 +7,8 @@ import "./chlorine-result.css";
 // Add display padding without rounding or altering a supplied measurement.
 const number = {format(value:number){const text=String(value);if(text.includes("e"))return text;const [whole,fraction=""]=text.split(".");return `${whole}.${fraction.padEnd(2,"0")}`;}};
 const valid = (readings:ChlorineReadings|undefined):readings is ChlorineReadings => Boolean(readings && [readings.free,readings.total,readings.combined].every(value=>typeof value==="number"&&Number.isFinite(value)&&value>=0) && readings.total>=readings.free);
+// Fixed values for the fictional school-project presentation, separate from saved measurements.
+const presentationReadings:ChlorineReadings = {free:0.31,total:0.41,combined:0.10};
 
 function Strength({label,value}:{label:string;value?:number|null}) {
   const answered=typeof value==="number"&&Number.isFinite(value)&&value>=1&&value<=5;
@@ -14,24 +16,26 @@ function Strength({label,value}:{label:string;value?:number|null}) {
   return <div className="chlorine-experience-item"><div><strong>{label}</strong><span>{answered?`${description} · ${value}/5`:"Not answered"}</span></div><div className="chlorine-intensity" aria-hidden="true">{[1,2,3,4,5].map(level=><span key={level} data-selected={answered&&value===level}>{level}</span>)}</div></div>;
 }
 
-export function ChlorineResult({readings,experience={}}: {
-  readings?:ChlorineReadings;experience?:WaterExperience;
+export function ChlorineResult({readings,experience={},variant="measurement"}: {
+  readings?:ChlorineReadings;experience?:WaterExperience;variant?:"measurement"|"presentation";
 }) {
   const [selected,setSelected]=useState(0);
   const id=useId();
-  const current=readings;
+  const isPresentation=variant==="presentation";
+  const current=isPresentation?presentationReadings:readings;
   const hasReadings=valid(current);
   const term=chlorineTerms[selected];
   const above=hasReadings&&current.free>0.25;
   const zone=above?"Above the reference":"Within the reference";
   const canChart=hasReadings&&current.total>0&&current.combined<=current.total;
   const impact=typeof experience.impact==="number" ? experience.impact : ["none","some","avoid"].indexOf(experience.impact??"");
-  return <div className="chlorine-result">
-    <div className="chlorine-result-status"><span className="chlorine-status-pill">{hasReadings?"Self-reported · unverified":"Readings not available yet"}</span><p>{hasReadings?"These are the readings you saved.":"Photo analysis is not connected yet. Your answers are shown below."}</p></div>
+  const comparison=!hasReadings?"We cannot give you a chlorine reading until your photos have been analysed.":`Your free chlorine is ${number.format(current.free)} mg/L. ${above ? "This is above the Flemish reference of 0.25 mg/L. Ask your water company to confirm the result." : "This is at or below the Flemish reference of 0.25 mg/L."}`;
+  return <div className="chlorine-result" data-presentation={isPresentation||undefined}>
+    {!isPresentation && <div className="chlorine-result-status"><span className="chlorine-status-pill">{hasReadings?"Self-reported · unverified":"Readings not available yet"}</span><p>{hasReadings?"These are the readings you saved.":"Photo analysis is not connected yet. Your answers are shown below."}</p></div>}
     <div className="chlorine-playground"><span className="chlorine-watermark" aria-hidden="true">Chlorine</span><p className="chlorine-tap-hint">Three readings. Tap a bubble to explore.</p>
     <p className="sr-only">Total chlorine equals free chlorine and combined chlorine together.</p><dl className="chlorine-metrics">{chlorineTerms.map((item,index)=><div key={item.key} className={`chlorine-metric chlorine-${item.key}`}><dt className="sr-only">{item.label}</dt><dd><button type="button" aria-pressed={selected===index} aria-controls={`${id}-bubble-info`} onClick={()=>setSelected(index)}><span className="chlorine-step-label">{item.step}</span><strong>{item.label}</strong><span className="chlorine-number" aria-label={hasReadings?undefined:"No reading available"}>{hasReadings?number.format(current[item.key]):"—"}</span><small>mg/L</small></button></dd></div>)}</dl>
     <div id={`${id}-bubble-info`} className="chlorine-bubble-info" aria-live="polite"><strong>{term.label}</strong><p>{term.short} {term.detail}</p></div></div>
-    <section className="chlorine-plain" aria-labelledby={`${id}-plain`}><h3 id={`${id}-plain`}>Your chlorine test results compared to the norm explained</h3><p>{hasReadings ? `Your free chlorine is ${number.format(current.free)} mg/L. ${above ? "This is above the Flemish reference of 0.25 mg/L. Ask your water company to confirm the result." : "This is at or below the Flemish reference of 0.25 mg/L."}` : "We cannot give you a chlorine reading until your photos have been analysed."}</p>
+    <section className="chlorine-plain" aria-labelledby={`${id}-plain`}><h3 id={`${id}-plain`}>Your chlorine test results compared to the norm explained</h3><p>{comparison}</p>
       <div className="chlorine-zone" data-above={above}><strong>{hasReadings?zone:"No reading to compare yet"}</strong><span>FREE CHLORINE ONLY · mg/L</span><div className="chlorine-zone-track" aria-hidden="true"><i/><i/>{hasReadings&&<b style={{left:`${Math.min(98,Math.max(2,current.free/0.5*100))}%`}}>▼</b>}</div><div className="chlorine-zone-labels"><span>0</span><span>0.25 · reference</span><span>0.50+</span></div><div className="chlorine-zone-key"><span>0–0.25 · within reference</span><span>Above 0.25 · follow up</span></div></div>
       <p className="chlorine-scope">This test only checks chlorine. It cannot tell you if your water is safe to drink.</p>
     </section>

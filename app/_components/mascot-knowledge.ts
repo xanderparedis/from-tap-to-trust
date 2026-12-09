@@ -36,7 +36,7 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   chlorine: {
     topic: "chlorine", keywords: "chlorine chloor dpd cuvette cuvet measurement demo free total combined vrij totaal gebonden",
-    text: "Sign in and enter your kit code. First answer the taste, smell and drinking-habit questions using untreated tap water. Then prepare the kit and start the five-minute timer when you collect the sample. Follow DPD1 for PHOTO 1 and DPD3 for PHOTO 2. More info is available at every step. Answers remain when you go back. Chlorine readings are shown once analysis is available.",
+    text: "Sign in and enter your kit code. First answer the taste, smell and drinking-habit questions using untreated tap water. Then prepare the kit and start the five-minute timer when you collect the sample. Follow DPD1 for PHOTO 1 and DPD3 for PHOTO 2. More info is available at every step. Answers remain when you go back. At the end, scroll to your free, total and combined chlorine results and the comparison with the reference.",
     links: [{ href: "/testresultaten/start", label: "Open the chlorine test" }],
     suggestions: ["Why is chlorine added?", "Does a chlorine smell mean there is too much chlorine?"],
   },

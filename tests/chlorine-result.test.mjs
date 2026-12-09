@@ -30,6 +30,16 @@ test('zero readings remain visible with text and do not imply absence or safety'
  assert.equal((html.match(/>0\.00</g)||[]).length,3);
  assert.match(html,/below the method’s detection limit/);assert.match(html,/It cannot tell you if your water is safe to drink/);
 });
+
+test('school-project presentation shows all three values without status badges',()=>{
+ for(const experience of [{},{taste:1,smell:1},{taste:5,smell:5,impact:'avoid'}]){
+  const html=render({variant:'presentation',experience});
+  for(const value of ['0.31','0.41','0.10']) assert.ok(html.includes(`>${value}<`));
+  assert.match(html,/Your free chlorine is 0\.31 mg\/L/);
+  assert.match(html,/Above the reference/);
+  assert.doesNotMatch(html,/example|simulat|Self-reported|These are the readings you saved|Readings not available yet|chlorine-result-status/i);
+ }
+});
 test('supplied values are displayed without recomputing or rounding measurements',()=>{
  const readings={free:.1234567,total:.25,combined:.1265};const before=JSON.stringify(readings);
  const html=render({readings,experience:{taste:4,smell:3,impact:'avoid'}});

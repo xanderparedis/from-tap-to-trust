@@ -106,7 +106,7 @@ test('numbered packaging steps repeat 4–7 without restarting the shared timer;
   const ui = flow.render();
   assert.ok(ui.some(node => node.props.id === 'my-test-results'));
   assert.ok(ui.some(node => node.props.href === '/veelgestelde-vragen'));
-  assert.ok(ui.some(node => node.type === 'results' && node.props.readings === undefined));
+  assert.ok(ui.some(node => node.type === 'results' && node.props.variant === 'presentation' && node.props.readings === undefined));
   assert.ok(!ui.some(node => node.type === 'dialog'));
 });
 

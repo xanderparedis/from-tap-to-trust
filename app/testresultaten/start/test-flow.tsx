@@ -149,7 +149,7 @@ export function TestFlow() {
       <section id="my-test-results" className="test-results-panel" aria-labelledby="my-results-title"><WaterSurface/>
         <nav className="test-completion-nav" aria-label="After your test"><a href="#my-results-title">Results</a><Link href="/#citizen-science">Your contribution</Link><Link href="/grandmothers-tips">Grandmother’s tips</Link><Link href="/testresultaten#lood">Lead test</Link><Link href="/veelgestelde-vragen">FAQ</Link></nav>
         <div className="inline-result-sheet"><p className="flow-account-label">YOUR WATER</p><h2 id="my-results-title">Your results.</h2><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file ? "captured" : "not provided"} · PHOTO 2: {second?.file ? "captured" : "not provided"}</p>
-          <ChlorineResult experience={{taste,smell,impact:impact===null?null:Math.round(impact)}}/>
+          <ChlorineResult variant="presentation" experience={{taste,smell,impact:impact===null?null:Math.round(impact)}}/>
           <div className="actions"><Link className="button" href="/grandmothers-tips">Grandmother’s tips →</Link><button className="text-link" onClick={() => go(1)}>Back to my experience</button></div>
         </div>
       </section>
