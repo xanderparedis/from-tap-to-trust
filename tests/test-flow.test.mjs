@@ -85,18 +85,16 @@ test('numbered packaging steps repeat 4–7 without restarting the shared timer;
   assert.equal(flow.time(), 300);
   flow.click('Cuvette is in the holder →');
   const doPhoto = round => {
-    flow.click(round === 1 ? 'I heard the first click →' : 'I heard the next click →');
+    flow.click('Lid pressed in →');
     flow.click('Shaken for 3 seconds →');
     flow.click('Cuvette is back · continue in the app →');
-    assert.equal(flow.camera(), undefined);
-    flow.click(`Open camera · PHOTO ${round} →`);
-    const camera = flow.camera(); assert.ok(camera);
+    const camera = flow.camera(); assert.ok(camera); assert.equal(camera.props.number, round);
     camera.props.onPhoto({file: new File(['image'], 'photo.jpg'), preview: 'data:image/jpeg;base64,abc', time: flow.now()});
     flow.render(); flow.camera().props.onConfirm(); flow.render();
     assert.equal(flow.camera(), undefined);
   };
   doPhoto(1); flow.advance(120000);
-  flow.click('Photo 1 done · repeat steps 4–7 →');
+  flow.click('Repeat steps 4–7 for PHOTO 2 →');
   assert.equal(flow.heading(), model.packagingSteps[3].title);
   assert.equal(flow.time(), 180);
   doPhoto(2); flow.advance(10000);
@@ -114,7 +112,7 @@ test('numbered packaging steps repeat 4–7 without restarting the shared timer;
 
 test('expired sample closes the camera and requires fresh water starting at step 1', () => {
   const flow = flowHarness(); flow.begin();
-  for (const action of ['Tap has run for 3 seconds →', 'Start the timer →', 'Cuvette is in the holder →', 'I heard the first click →', 'Shaken for 3 seconds →', 'Cuvette is back · continue in the app →', 'Open camera · PHOTO 1 →']) flow.click(action);
+  for (const action of ['Tap has run for 3 seconds →', 'Start the timer →', 'Cuvette is in the holder →', 'Lid pressed in →', 'Shaken for 3 seconds →', 'Cuvette is back · continue in the app →']) flow.click(action);
   assert.ok(flow.camera()); flow.advance(300000);
   assert.equal(flow.camera(), undefined);
   flow.click('Start again with fresh water →');
@@ -132,4 +130,11 @@ test('all three experience questions are visible and required before preparation
  ui = flow.render();
  assert.equal(ui.find(node => node.type === 'button' && flow.text(node) === 'Continue to Get ready →').props.disabled, false);
  flow.click('Continue to Get ready →'); assert.equal(flow.heading(), 'Get ready');
+});
+
+test('clock wedge drains with the same remaining seconds as the timer',()=>{
+ assert.equal(model.timerWedge(0),'');
+ assert.notEqual(model.timerWedge(300),model.timerWedge(150));
+ assert.notEqual(model.timerWedge(150),model.timerWedge(60));
+ assert.match(model.timerWedge(150),/^M16 16L16 3A13 13 0 0 1 16.000 29.000Z$/);
 });

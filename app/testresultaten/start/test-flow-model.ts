@@ -1,10 +1,10 @@
 export const packagingSteps = [
   { title: "Run the tap for 3 seconds.", detail: "Use the tap you want to test. Keep your cuvette and phone ready.", action: "Tap has run for 3 seconds" },
-  { title: "Fill the cuvette until the orange line.", detail: "Fill it with fresh tap water until the orange line. Keep your phone ready.", action: "Start the timer" },
-  { title: "Place it in the orange holder.", detail: "Put the cuvette into the placeholder on the orange side of your packaging. Keep it upright in a well-lit spot, away from direct light and hard shadows.", action: "Cuvette is in the holder" },
-  { title: "Press the lid until you hear a click.", detail: "The first click releases DPD1 into your water sample. It reacts with free chlorine.", action: "I heard the first click" },
-  { title: "Shake for 3 seconds.", detail: "Hold the lid and cuvette together. Lift them out of the holder and shake for 3 seconds so the reagent mixes with all the water.", action: "Shaken for 3 seconds" },
-  { title: "Remove the lid. Put the cuvette back.", detail: "Take the lid off and return the open cuvette to the placeholder on your packaging.", action: "Cuvette is back · continue in the app" },
+  { title: "Fill the cuvette until the orange line.", detail: "Use fresh tap water. Keep your phone ready.", action: "Start the timer" },
+  { title: "Place it in the orange holder.", detail: "Keep it upright, in even light and away from direct sunlight.", action: "Cuvette is in the holder" },
+  { title: "Press it in and hold it there.", detail: "The lid releases DPD1 into the water sample for PHOTO 1.", action: "Lid pressed in" },
+  { title: "Shake for 3 seconds.", detail: "Keep the lid firmly on and lift the cuvette out of the holder to mix the reagent.", action: "Shaken for 3 seconds" },
+  { title: "Remove the lid. Put the cuvette back.", detail: "Leave the cuvette open so the water and QR code are visible from above.", action: "Cuvette is back · continue in the app" },
   { title: "Take a photo in the app.", detail: "Hold your phone directly above the packaging. Fit the open cuvette and the printed QR code inside the camera guides, with both clearly visible.", action: "Open camera · PHOTO 1" },
 ] as const;
 
@@ -16,4 +16,13 @@ export function secondsRemaining(started: number, now: number) {
 
 export function captureInTime(started: number, captured: number) {
   return started > 0 && captured >= started && captured < started + sampleWindowMs;
+}
+
+export function timerWedge(seconds: number) {
+  const fraction = Math.max(0, Math.min(1, seconds / 300));
+  if (fraction === 0) return "";
+  if (fraction === 1) return "M16 3A13 13 0 1 1 16 29A13 13 0 1 1 16 3Z";
+  const angle = fraction * 2 * Math.PI;
+  const x = 16 + 13 * Math.sin(angle), y = 16 - 13 * Math.cos(angle);
+  return `M16 16L16 3A13 13 0 ${fraction > .5 ? 1 : 0} 1 ${x.toFixed(3)} ${y.toFixed(3)}Z`;
 }
