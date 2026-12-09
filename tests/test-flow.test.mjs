@@ -55,10 +55,10 @@ function flowHarness() {
   return {
     render, text,
     click(label) { const button = ui.find(node => node.type === 'button' && text(node) === label); assert.ok(button, label); button.props.onClick(); render(); },
-    begin() {
+    begin(answer = true) {
       ui.find(node => node.type === 'input' && node.props.placeholder === 'TTT-001').props.onChange({target: {value: 'QA-001'}});
       ui.find(node => node.type === 'input' && node.props.type === 'checkbox').props.onChange({target: {checked: true}});
-      render(); this.click('Start with my experience →'); this.click('Skip optional questions'); this.click('Ready · start with step 1 →');
+      render(); this.click('Start with my experience →'); if (!answer) return; for (const node of ui.filter(node => typeof node.type === 'function' && node.type.name === 'ExperienceSlider')) node.props.onChange(2); render(); this.click('Continue to Get ready →'); this.click('Ready · start with step 1 →');
     },
     advance(ms) { clock += ms; tick(); render(); },
     now: () => clock,
@@ -120,4 +120,16 @@ test('expired sample closes the camera and requires fresh water starting at step
   flow.click('Start again with fresh water →');
   assert.equal(flow.heading(), model.packagingSteps[0].title);
   assert.equal(flow.time(), undefined);
+});
+
+test('all three experience questions are visible and required before preparation', () => {
+ const flow = flowHarness(); flow.begin(false);
+ let ui = flow.render();
+ assert.equal(ui.filter(node => node.type?.name === 'ExperienceSlider').length, 3);
+ assert.equal(ui.find(node => node.type === 'button' && flow.text(node) === 'Continue to Get ready →').props.disabled, true);
+ flow.click('Continue to Get ready →'); assert.equal(flow.heading(), 'Your experience');
+ for (const node of ui.filter(node => node.type?.name === 'ExperienceSlider')) node.props.onChange(2);
+ ui = flow.render();
+ assert.equal(ui.find(node => node.type === 'button' && flow.text(node) === 'Continue to Get ready →').props.disabled, false);
+ flow.click('Continue to Get ready →'); assert.equal(flow.heading(), 'Get ready');
 });

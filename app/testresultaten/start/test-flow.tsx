@@ -27,7 +27,7 @@ function ExperienceSlider({ label, value, onChange, impact = false }: { label: s
   const max = impact ? 2 : 5;
   const position = value ?? (impact ? 1 : 3);
   const answer = value === null ? "No answer yet" : options[Math.round(value)-min];
-  return <fieldset className="experience-question"><legend id={id} className="experience-question-title">{label} <span className="optional-label">Optional</span></legend>
+  return <fieldset className="experience-question"><legend id={id} className="experience-question-title">{label}</legend>
     <div className="experience-answer"><span className="feeling-bubble"><SimpleWaterMascot mood={value===null?.5:(value-min)/(max-min)} /></span><output id={`${id}-answer`} htmlFor={`${id}-range`} aria-live="polite"><strong>{answer}</strong><span>{value===null?"Move or tap the slider to answer.":!impact?`${value} / 5`:"Your drinking habits"}</span></output></div>
     <div className="liquid-slider" data-unanswered={value===null} style={{"--range-fill":`${(position-min)/(max-min)*100}%`} as CSSProperties}>
       <span className="liquid-track" aria-hidden="true"><span className="liquid-fill"><svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M0 10 Q37 0 75 10 T150 10 T225 10 T300 10 V30 H0Z"/></svg></span></span>
@@ -67,23 +67,21 @@ export function TestFlow() {
   const [impact, setImpact] = useState<number|null>(null);
   const [round, setRound] = useState(1);
   const [cameraOpen, setCameraOpen] = useState(false);
-  const [question, setQuestion] = useState(-1);
+  const [tasteNotAssessed, setTasteNotAssessed] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const questionLabel = useRef<HTMLParagraphElement>(null);
   const shouldFocus = useRef(false);
   const packageStep = step >= 3 && step <= 9 ? step - 2 : 0;
   const seconds = secondsRemaining(started, second?.time || now);
   const currentPhoto = round === 1 ? first : second;
   const expired = started > 0 && seconds === 0;
   useEffect(() => { if (shouldFocus.current) { heading.current?.focus(); shouldFocus.current = false; window.scrollTo({top: 0, behavior: "instant"}); } }, [step]);
-  useEffect(() => { if (questionLabel.current) { questionLabel.current.focus({preventScroll: true}); window.scrollTo({top: 0, behavior: "instant"}); } }, [question]);
   useEffect(() => { if (!started || second) return; const timer = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(timer); }, [started, second]);
   useEffect(() => {
     if (step !== 10) return;
     document.body.setAttribute("data-test-thanks", "");
     return () => document.body.removeAttribute("data-test-thanks");
   }, [step]);
-  function go(next: number) { if(next>0&&!anonymousUseConsent)return; setCameraOpen(false); shouldFocus.current = true; setStep(next); }
+  function go(next: number) { if(next>0&&!anonymousUseConsent)return; if(next===2 && ((taste===null&&!tasteNotAssessed)||smell===null||impact===null))return; setCameraOpen(false); shouldFocus.current = true; setStep(next); }
   function start() { const time = Date.now(); setStarted(time); setNow(time); setFirst(null); setSecond(null); setRound(1); go(5); }
   function restart() { setStarted(0); setNow(0); setFirst(null); setSecond(null); setRound(1); go(3); }
   function acceptPhoto(photo: Capture | null) {
@@ -99,6 +97,7 @@ export function TestFlow() {
   const instruction = packageStep ? packagingSteps[packageStep - 1] : null;
   const title = step === 0 ? "Your kit" : step === 1 ? "Your experience" : step === 2 ? "Get ready" : step === 10 ? "Thank you" : instruction!.title;
   return <section className={"chlorine-flow flow-stage-" + step}>
+    {step === 1 && <BeforeStartArtwork/>}
     <header className="flow-top"><Link className="text-link" href="/testresultaten">← Tests</Link><span className="flow-account-label">YOUR SELF-TEST</span></header>
     <div className="flow-progress-row"><StepProgress current={step < 3 ? step + 1 : packageStep} setup={step < 3} complete={step === 10}/>{started > 0 && step !== 10 && <CompactTimer seconds={seconds}/>}</div>
     <div className={step === 10 ? "sr-only" : "flow-heading"}>
@@ -108,13 +107,15 @@ export function TestFlow() {
     {step === 0 && <div className="flow-simple"><label className="field">Kit code<input value={kit} onChange={event => setKit(event.target.value)} maxLength={80} placeholder="TTT-001" autoComplete="off" required /></label>
       <div className="test-consent"><label><input type="checkbox" checked={anonymousUseConsent} onChange={event=>setAnonymousUseConsent(event.target.checked)} required aria-describedby="anonymous-use-details anonymous-use-required"/><span>Yes, I agree that my test answers and results may be used anonymously to improve the project and inform next steps.</span></label><p id="anonymous-use-details">Account details and photos are not included in this choice. No data is submitted for research in the current flow. Your choice stays in this open test and is not saved. <Link href="/privacy#research" target="_blank" rel="noreferrer">Read about data and participation ↗</Link></p><p id="anonymous-use-required">Tick yes to continue with the test.</p></div>
       <button className="button" disabled={!anonymousUseConsent||!/^[a-zA-Z0-9_-]{3,80}$/.test(kit)} onClick={() => go(1)}>Start with my experience →</button><StepInfo step={0}/></div>}
-    {step === 1 && <div className={"experience-space" + (question >= 0 ? " experience-survey" : "")} >{question < 0 && <BeforeStartArtwork/>}<div className="experience-content"><p className="location-label">IN THE APP · BEFORE THE KIT</p><h2>{question < 0 ? "How does your water feel?" : "Think about your tap water."}</h2><p>{question < 0 ? "Take a fresh glass of plain tap water. Answer three short questions before preparing the kit or adding DPD." : "Answer about the fresh, untreated water in your glass."}</p><p className="flow-small">Do not taste water that looks or smells unusual. Never taste water mixed with reagents.</p>
-      {question >= 0 && <div className="experience-questions"><p ref={questionLabel} tabIndex={-1} className="question-count">QUESTION {question + 1} OF 3 <span>Optional</span></p>
-        {question === 0 && <ExperienceSlider label="How strong is the chlorine taste?" value={taste} onChange={setTaste} />}
-        {question === 1 && <ExperienceSlider label="How strong is the chlorine smell?" value={smell} onChange={setSmell} />}
-        {question === 2 && <ExperienceSlider label="Does it change what you drink?" value={impact} onChange={setImpact} impact />}
-      </div>}
-      <div className="actions experience-actions"><button className="button" onClick={() => { if(question < 2) setQuestion(question + 1); else go(2); }}>{question < 0 ? "Answer three quick questions →" : question < 2 ? "Next question →" : "Continue to Get ready →"}</button>{question > 0 && <button className="text-link" onClick={() => setQuestion(question - 1)}>← Previous question</button>}<button className="text-link" onClick={()=>go(2)}>Skip optional questions</button></div>
+    {step === 1 && <div className="experience-space"><div className="experience-content">
+      <p className="experience-instruction"><strong>Take a fresh glass of plain tap water.</strong><span>Answer before preparing the kit or adding DPD.</span></p>
+      <p className="flow-small">Do not taste unusual water or water mixed with reagents.</p>
+      <div className="experience-questions">
+        <div><ExperienceSlider label="How strong is the chlorine taste?" value={taste} onChange={value=>{setTaste(value);setTasteNotAssessed(false);}}/><button className="text-link taste-not-assessed" aria-pressed={tasteNotAssessed} onClick={()=>{setTaste(null);setTasteNotAssessed(true);}}>{tasteNotAssessed ? "✓ Not tasted" : "I did not taste it"}</button></div>
+        <ExperienceSlider label="How strong is the chlorine smell?" value={smell} onChange={setSmell}/>
+        <ExperienceSlider label="Does it change what you drink?" value={impact} onChange={setImpact} impact/>
+      </div>
+      <div className="actions experience-actions"><button className="button" disabled={(taste===null&&!tasteNotAssessed)||smell===null||impact===null} onClick={()=>go(2)}>Continue to Get ready →</button></div>
       <StepInfo step={1}/></div>
     </div>}
     {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>Your test, step by step.</strong><span>Preparation video · coming soon</span></div><button className="button" onClick={()=>go(3)}>Ready · start with step 1 →</button><StepInfo step={2}/></div>}

@@ -266,3 +266,46 @@ body[data-test-thanks] .footer-water { display: none; }
 .test-results-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--brand-blue); box-shadow: 0 0 0 100vmax var(--brand-blue); clip-path: inset(0 -100vmax); }
 
 body:has(.chlorine-flow) { overflow-x: clip; }
+
+/* A full-width opening banner, followed by one calm questionnaire. */
+.flow-stage-0 .flow-simple { padding-top: 0; }
+.flow-stage-0 .flow-simple .field { margin-top: 0; margin-bottom: 1.2rem; }
+.flow-stage-0 .flow-heading h1 { margin-bottom: .6rem; }
+.flow-stage-1 { padding-top: 0; }
+.flow-stage-1 > .before-start-art { width: 100vw; margin-left: calc(50% - 50vw); min-height: 0; height: clamp(12rem,23vw,21rem); margin-bottom: 1.2rem; }
+.flow-stage-1 > .before-start-art > svg { position: absolute; top: -1px; left: -3%; width: 106%; height: clamp(3rem,6vw,5rem); }
+.flow-stage-1 > .before-start-art > div { top: auto; bottom: 1.1rem; left: 50%; transform: translateX(-50%); font-family: var(--brand-heading); font-weight: 700; font-size: clamp(1.9rem,6.8vw,5.3rem); line-height: .96; -webkit-text-stroke: .7px currentColor; }
+.flow-stage-1 > .before-start-art b { font-weight: inherit; }
+.flow-stage-1 .flow-heading .section-label { display: none; }
+.flow-stage-1 .flow-heading h1 { margin-bottom: 1rem; }
+.experience-space { display: block; max-width: 42rem; margin-inline: auto; padding: 0; }
+.experience-content > .experience-instruction { margin: 0; font-size: 1rem; }
+.experience-instruction strong { display: block; font: 700 1.25rem/1.3 var(--brand-heading); }
+.experience-instruction > span { display: block; margin-top: .3rem; font-size: .85rem; }
+.experience-content > .flow-small { margin-top: .45rem; font-size: .75rem; }
+.experience-questions { gap: 1.7rem; margin-top: 1.5rem; }
+.experience-question { gap: .65rem; }
+.experience-question-title { font-size: 1.25rem; }
+.feeling-bubble { width: 3rem; height: 3rem; }
+.experience-answer strong { font-size: 1rem; }
+.experience-answer output > span { display: none; }
+.experience-question > .text-link, .taste-not-assessed { font-size: .75rem; min-height: 2rem; }
+.taste-not-assessed { margin-top: .5rem; cursor: pointer; }
+.taste-not-assessed[aria-pressed=true] { font-weight: 700; }
+.experience-actions { margin-top: 1.3rem; }
+.chlorine-flow .button { --button-fill: var(--brand-blue); --button-edge: var(--brand-blue); background: var(--brand-blue); border: 0; border-radius: .75rem; padding: .9rem 1.3rem; font-size: 1rem; min-height: 3rem; clip-path: none; }
+.chlorine-flow .button::before, .chlorine-flow .button::after { display: none; }
+.chlorine-flow .button:disabled { opacity: .45; cursor: not-allowed; }
+@media (min-width:43.01rem) { .flow-stage-1 > .flow-heading { max-width: 42rem; margin-inline: auto; } }
+@media (max-width:43rem) {
+  .flow-stage-1 { padding-top: 0; }
+  .flow-stage-1 > .before-start-art { height: 12rem; margin-bottom: .9rem; }
+  .flow-stage-1 .flow-progress-row { margin-block: 1rem; }
+  .experience-question-title { font-size: 1.15rem; }
+  .experience-instruction strong { font-size: 1.15rem; }
+  .experience-questions { gap: 1.6rem; margin-top: 1.3rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .flow-stage-1 > .before-start-art > svg { transform-origin: 50% 0; animation: banner-water-drift 5s ease-in-out infinite alternate; }
+  @keyframes banner-water-drift { from { transform: translateX(-1%) scaleY(.9); } to { transform: translateX(1%) scaleY(1.1); } }
+}
