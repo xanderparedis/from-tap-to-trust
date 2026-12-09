@@ -12,7 +12,7 @@ import "./test-flow.css";
 const information = [
   {title:"Why chlorine?",text:"Chlorine can be used to disinfect drinking water. This test looks at free and total chlorine alongside what you taste and smell. The kit code keeps the test associated with its packaging."},
   {title:"Start with untreated water",text:"Take a fresh glass straight from the tap, before adding any reagent or changing the water by filtering, chilling or flavouring it. Describe what you notice now. If the water looks or smells unusual, do not taste it; contact your water company. Never drink water from the cuvette after adding reagents."},
-  {title:"Set up before collecting your sample",text:"Place the kit in a well-lit spot near your tap, away from direct sunlight, lamps shining onto the kit and hard shadows. Take out the cuvette and cap. Run the tap for 3 seconds, fill the cuvette to its rim and complete both photos within five minutes of sampling. Start the timer when the sample is collected."},
+  {title:"Set up before collecting your sample",text:"Place the kit in a well-lit spot near your tap, away from direct sunlight, lamps shining onto the kit and hard shadows. Take out the cuvette and cap. Run the tap for 3 seconds, fill the cuvette until the orange line and complete both photos within five minutes of sampling. Start the timer when the sample is collected."},
   {title:"DPD1 · free chlorine",text:"In the kit, the first cap click releases DPD1 into the water. Mix for three seconds so the colour is even. Return the cuvette to its holder and remove the cap. Include the cuvette and printed code in PHOTO 1. DPD1 is used for the free-chlorine reading. Follow the supplied reagent instructions if they specify additional handling."},
   {title:"DPD3 · total chlorine",text:"Use the same sample after PHOTO 1. The next cap click releases DPD3. Mix for three seconds, put the cuvette back in its holder and remove the cap. Follow any reaction-time instruction supplied with the reagents, then take PHOTO 2 with the printed code in view. This stage gives total chlorine; combined chlorine is total minus free chlorine."},
 ];
@@ -47,12 +47,12 @@ function StepProgress({ current, setup = false, complete = false }: { current: n
 }
 function CompactTimer({ seconds }: { seconds: number }) {
   return <div className="flow-timer" role="timer" data-urgent={seconds <= 60} aria-label={Math.floor(seconds / 60) + " minutes " + seconds % 60 + " seconds remaining for both photos"}>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 3v8l3-3"/></svg>
+    <svg className="packaging-clock" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="1.3"/><path d="M16 16V3A13 13 0 0 1 23.6 5.5Z" fill="currentColor"/></svg>
     <span><strong>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</strong><small>both photos</small></span>
   </div>;
 }
 function BeforeStartArtwork() {
-  return <div className="before-start-art" aria-hidden="true"><svg viewBox="0 0 400 85" preserveAspectRatio="none"><path d="M0 0H400C400 70 324 30 249 61S117 83 63 58 0 32 0 0Z"/><circle cx="68" cy="64" r="16"/><circle cx="96" cy="82" r="7"/></svg><div><span>START <b>BEFORE</b> WE START</span><span>BEFORE <b>WE</b> START BEFORE</span><span>BEFORE WE <b>START</b> BEFORE</span></div></div>;
+  return <div className="before-start-art" aria-hidden="true"><svg viewBox="0 0 400 85" preserveAspectRatio="none"><path d="M0 0H400V40Q300 18 200 40T0 40Z"/></svg><div><span>START <b>BEFORE</b> WE START</span><span>BEFORE <b>WE</b> START BEFORE</span><span>BEFORE WE <b>START</b> BEFORE</span></div></div>;
 }
 export function TestFlow() {
   const [step, setStep] = useState(0);
@@ -118,7 +118,7 @@ export function TestFlow() {
       <div className="actions experience-actions"><button className="button" disabled={(taste===null&&!tasteNotAssessed)||smell===null||impact===null} onClick={()=>go(2)}>Continue to Get ready →</button></div>
       <StepInfo step={1}/></div>
     </div>}
-    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>Your test, step by step.</strong><span>Preparation video · coming soon</span></div><button className="button" onClick={()=>go(3)}>Ready · start with step 1 →</button><StepInfo step={2}/></div>}
+    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>Here a video of how the test will be done.</strong><span>Video placeholder</span></div><button className="button" onClick={()=>go(3)}>Ready · start with step 1 →</button><StepInfo step={2}/></div>}
     {instruction && <div className="packaging-layout">
       <div className="packaging-main">
         <p className={"location-label" + (packageStep === 7 ? " location-app" : "")}><span aria-hidden="true">{packageStep === 7 ? "↳" : "↓"}</span>{packageStep === 7 ? "IN THE APP" : "ON THE PACKAGING"}</p>
@@ -129,9 +129,10 @@ export function TestFlow() {
         {packageStep === 6 && <p className="packaging-note">Next, come back to this app to open the camera.</p>}
         {round === 2 && packageStep === 4 && <p className="repeat-notice">PHOTO 1 done. Repeat steps <b>4 → 7</b> for PHOTO 2.</p>}
         {expired ? <div className="expired-notice" role="alert"><h2>Time for a fresh sample.</h2><p>The five-minute window has ended. Collect fresh water and repeat the steps.</p><button className="button" onClick={restart}>Start again with fresh water →</button></div> : <>
-          {packageStep < 7 && <button className="button packaging-next" onClick={() => packageStep === 2 ? start() : go(step + 1)}>{packageStep === 4 && round === 2 ? "I heard the next click" : instruction.action} →</button>}
+          {packageStep === 2 && <p className="timer-start-note"><strong>This will start the test.</strong> You have 5 minutes to take both photos.</p>}
+          {packageStep < 7 && <button className={"button packaging-next" + (packageStep === 2 ? " start-timer-button" : "")} onClick={() => packageStep === 2 ? start() : go(step + 1)}>{packageStep === 4 && round === 2 ? "I heard the next click" : instruction.action} →</button>}
           {packageStep === 7 && <>
-            <div className="photo-ready"><span className="photo-ready-icon" aria-hidden="true">◎</span><div><strong>PHOTO {round} · {round === 1 ? "DPD1" : "DPD3"}</strong><p>{currentPhoto?.preview ? "Photo captured. You can retake it or continue." : currentPhoto ? "No photo added. This photo was skipped." : "The camera opens full screen. Align both objects, then tap the shutter."}</p></div></div>
+            <div className="photo-ready"><svg className="photo-ready-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 10h6l2-4h8l2 4h6v17H4Z"/><circle cx="16" cy="18" r="6"/></svg><div><strong>PHOTO {round} · {round === 1 ? "DPD1" : "DPD3"}</strong><p>{currentPhoto?.preview ? "Photo captured. You can retake it or continue." : currentPhoto ? "No photo added. This photo was skipped." : "The camera opens full screen. Align both objects, then tap the shutter."}</p></div></div>
             <button className="button packaging-next" onClick={() => { acceptPhoto(null); setCameraOpen(true); }}>{currentPhoto?.preview ? "Retake PHOTO " + round : "Open camera · PHOTO " + round} →</button>
             {currentPhoto && <button className="button photo-next" onClick={finishPhoto}>{round === 1 ? "Photo 1 done · repeat steps 4–7 →" : "Complete my self-test →"}</button>}
           </>}

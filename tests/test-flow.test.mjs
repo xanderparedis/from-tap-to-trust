@@ -81,7 +81,7 @@ test('numbered packaging steps repeat 4–7 without restarting the shared timer;
   assert.equal(flow.heading(), model.packagingSteps[0].title);
   flow.click('Tap has run for 3 seconds →');
   assert.equal(flow.time(), undefined);
-  flow.click('Cuvette filled · start 5-minute timer →');
+  flow.click('Start the timer →');
   assert.equal(flow.time(), 300);
   flow.click('Cuvette is in the holder →');
   const doPhoto = round => {
@@ -114,7 +114,7 @@ test('numbered packaging steps repeat 4–7 without restarting the shared timer;
 
 test('expired sample closes the camera and requires fresh water starting at step 1', () => {
   const flow = flowHarness(); flow.begin();
-  for (const action of ['Tap has run for 3 seconds →', 'Cuvette filled · start 5-minute timer →', 'Cuvette is in the holder →', 'I heard the first click →', 'Shaken for 3 seconds →', 'Cuvette is back · continue in the app →', 'Open camera · PHOTO 1 →']) flow.click(action);
+  for (const action of ['Tap has run for 3 seconds →', 'Start the timer →', 'Cuvette is in the holder →', 'I heard the first click →', 'Shaken for 3 seconds →', 'Cuvette is back · continue in the app →', 'Open camera · PHOTO 1 →']) flow.click(action);
   assert.ok(flow.camera()); flow.advance(300000);
   assert.equal(flow.camera(), undefined);
   flow.click('Start again with fresh water →');

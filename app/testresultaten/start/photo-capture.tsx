@@ -82,7 +82,7 @@ export function PhotoCapture({ active, number, photo, onPhoto, header, onClose, 
         </div><p>Keep both inside the guides and in focus.</p>
       </div>}
       {status !== "live" && !reviewing && <div className="camera-message" role="status">
-        <span className="camera-message-icon" aria-hidden="true">◎</span><strong>{status === "opening" ? "Opening your camera…" : "Camera access needed"}</strong>
+        <svg className="camera-message-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 10h6l2-4h8l2 4h6v17H4Z"/><circle cx="16" cy="18" r="6"/></svg><strong>{status === "opening" ? "Opening your camera…" : "Camera access needed"}</strong>
         <p>{status === "opening" ? "Keep your cuvette and QR code ready." : "Allow camera access in your browser settings, then try again."}</p>
         {status === "error" && <button className="button" onClick={() => { setStatus("opening"); setRetry(value => value + 1); }}>Try camera again</button>}
       </div>}
