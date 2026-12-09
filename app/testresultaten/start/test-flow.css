@@ -350,3 +350,12 @@ body:has(.chlorine-flow) { overflow-x: clip; }
 .photo-complete-card .photo-next { min-height: 4.5rem; max-width: none; font-size: 1.15rem; }
 .retake-link { display: block; margin: 1rem auto 0; padding: .5rem; cursor: pointer; }
 .flow-stage-9 .flow-heading { display: none; }
+
+/* Keep the experience background continuous through the footer transition. */
+body:has(.flow-stage-1) { background: var(--brand-soft-blue); }
+body:has(.chlorine-flow) .site-topbar { background: var(--brand-blue); color: var(--brand-paper); box-shadow: none; --topbar-highlight: var(--brand-soft-blue); }
+body:has(.chlorine-flow) .site-brand { color: var(--brand-paper); }
+body:has(.chlorine-flow) .site-logo { filter: brightness(0) invert(1); }
+body:has(.chlorine-flow) .site-nav .nav-personal { background: transparent; border: 1px solid var(--brand-paper); }
+body:has(.chlorine-flow) .site-nav-group a:is(:hover,[aria-current=page]), body:has(.chlorine-flow) .desktop-more:is(:hover,[data-active=true]) { color: var(--brand-blue); }
+body:has(.chlorine-flow) .desktop-drawer { color: var(--brand-blue); }
