@@ -87,6 +87,7 @@ export function TestFlow() {
   function start() { const time = Date.now(); setStarted(time); setNow(time); setFirst(null); setSecond(null); setRound(1); go(5); }
   function restart() { setStarted(0); setNow(0); setFirst(null); setSecond(null); setRound(1); go(3); }
   function acceptPhoto(photo: Capture | null) {
+    if (!photo) setNow(Date.now());
     if (photo && !captureInTime(started, photo.time)) { setNow(Date.now()); return; }
     if (round === 1) { setFirst(photo); setSecond(null); } else setSecond(photo);
   }
