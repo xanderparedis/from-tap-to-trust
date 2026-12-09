@@ -272,9 +272,9 @@ body:has(.chlorine-flow) { overflow-x: clip; }
 .flow-stage-0 .flow-simple .field { margin-top: 0; margin-bottom: 1.2rem; }
 .flow-stage-0 .flow-heading h1 { margin-bottom: .6rem; }
 .flow-stage-1 { padding-top: 0; }
-.flow-stage-1 > .before-start-art { width: 100vw; margin-left: calc(50% - 50vw); min-height: 0; height: clamp(12rem,23vw,21rem); margin-bottom: 1.2rem; }
+.flow-stage-1 > .before-start-art { width: 100vw; margin-left: calc(50% - 50vw); min-height: 0; height: clamp(12rem,calc(23vw + 4rem),24rem); margin-bottom: 1.2rem; }
 .flow-stage-1 > .before-start-art > svg { position: absolute; top: -1px; left: -3%; width: 106%; height: clamp(3rem,6vw,5rem); }
-.flow-stage-1 > .before-start-art > div { top: auto; bottom: 1.1rem; left: 50%; transform: translateX(-50%); font-family: var(--brand-heading); font-weight: 700; font-size: clamp(1.9rem,6.8vw,5.3rem); line-height: .96; -webkit-text-stroke: .7px currentColor; }
+.flow-stage-1 > .before-start-art > div { top: auto; bottom: 1.1rem; left: 50%; transform: translateX(-50%); font-family: var(--brand-heading); font-weight: 700; font-size: clamp(1.9rem,8vw,6.6rem); line-height: .96; -webkit-text-stroke: .7px currentColor; }
 .flow-stage-1 > .before-start-art b { font-weight: inherit; }
 .flow-stage-1 .flow-heading .section-label { display: none; }
 .flow-stage-1 .flow-heading h1 { margin-bottom: 1rem; }

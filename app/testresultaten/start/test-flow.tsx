@@ -52,7 +52,7 @@ function CompactTimer({ seconds }: { seconds: number }) {
   </div>;
 }
 function BeforeStartArtwork() {
-  return <div className="before-start-art" aria-hidden="true"><svg viewBox="0 0 400 85" preserveAspectRatio="none"><path d="M0 0H400V40Q300 18 200 40T0 40Z"/></svg><div><span>START <b>BEFORE</b> WE START</span><span>BEFORE <b>WE</b> START BEFORE</span><span>BEFORE WE <b>START</b> BEFORE</span></div></div>;
+  return <div className="before-start-art" aria-hidden="true"><svg viewBox="0 0 400 85" preserveAspectRatio="none"><path d="M0 0H400V40Q300 18 200 40T0 40Z"/></svg><div><span>WE START <b>BEFORE</b> WE START BEFORE</span><span>START BEFORE <b>WE</b> START BEFORE WE</span><span>BEFORE WE <b>START</b> BEFORE WE START</span></div></div>;
 }
 export function TestFlow() {
   const [step, setStep] = useState(0);
