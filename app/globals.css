@@ -1405,3 +1405,57 @@ input::placeholder { color: var(--brand-blue); opacity: .76; }
 .desktop-more-list { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .3rem; padding: .6rem; }
 .desktop-drawer[data-menu="Refill map"] { width: min(28rem,80vw); }
 .desktop-drawer[data-menu="Refill map"] .desktop-more-list { grid-template-columns: 1fr; }
+/* National water lookup */
+.national-lookup { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: start; }
+.lookup-search-column { min-width: 0; }
+.national-lookup .lookup-heading h2 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); max-width: 13ch; }
+.national-lookup .lookup-intro { margin-block: 1rem 1.4rem; font-size: .95rem; }
+.national-lookup .lookup-form { display: grid; grid-template-columns: 1fr; }
+.lookup-input-wrap { position: relative; min-width: 0; }
+.lookup-input-wrap input { width: 100%; min-height: 3rem; padding: .65rem .8rem; margin-top: .35rem; border: 1px solid var(--brand-blue); border-radius: .65rem; background: var(--brand-paper); color: var(--brand-blue); font: inherit; }
+.national-lookup .lookup-form .button { justify-self: start; margin-top: .2rem; }
+.national-lookup .lookup-help { font-size: .75rem; line-height: 1.5; margin-top: .6rem; }
+.water-suggestions { position: absolute; z-index: 20; top: 100%; left: 0; right: 0; max-height: 19rem; overflow-y: auto; margin: .35rem 0 0; padding: .35rem; list-style: none; background: var(--surface); border: 1px solid var(--brand-soft-blue); border-radius: .8rem; box-shadow: var(--app-shadow); }
+.water-suggestions li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem .65rem; border-radius: .4rem; cursor: pointer; font-size: .9rem; }
+.national-lookup .water-suggestions li + li { margin-top: 0; }
+.water-suggestions li:hover, .water-suggestions [aria-selected="true"] { background: var(--brand-paper); }
+.water-suggestions small { display: block; font-size: .72rem; }
+.lookup-examples { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: 1rem; font-size: .76rem; }
+.lookup-examples button { padding: .3rem .6rem; border: 1px solid var(--brand-soft-blue); border-radius: 2rem; cursor: pointer; }
+.lookup-examples button:hover { background: var(--brand-paper); }
+.national-lookup .lookup-result:empty { margin: 0; }
+.national-lookup .lookup-answer { padding: 1rem; margin-block: 1.3rem; border: 1px solid var(--brand-soft-blue); border-radius: 1rem; background: var(--brand-paper); }
+.national-lookup .lookup-location { margin-top: 0; font-size: .83rem; }
+.lookup-location span { white-space: nowrap; }
+.national-lookup .lookup-answer h3 { margin-top: .5rem; font-size: clamp(1.4rem, 2.3vw, 1.8rem); }
+.lookup-provider-list { display: grid; gap: .4rem; margin-top: .9rem; }
+.lookup-provider { display: flex; align-items: center; gap: .65rem; padding: .7rem; border: 1px solid var(--surface-border); border-radius: .65rem; background: var(--surface); text-decoration: none; }
+.lookup-provider > span:nth-child(2) { flex: 1; font-weight: 700; }
+.lookup-provider small { display: block; font-weight: 400; font-size: .72rem; }
+.lookup-provider i, .coverage-legend i { width: .65rem; height: .65rem; flex-shrink: 0; border-radius: 50%; }
+.national-lookup .lookup-result .actions { margin-top: .6rem; font-size: .8rem; }
+.lookup-choices { padding: 0; list-style: none; max-height: 20rem; overflow-y: auto; margin-top: .75rem; }
+.lookup-choices button { width: 100%; text-align: left; padding: .65rem; border: 1px solid var(--surface-border); border-radius: .5rem; background: white; cursor: pointer; }
+.lookup-choices span { display: block; font-size: .75rem; font-weight: 400; }
+.national-lookup .lookup-coverage { padding-top: 1rem; border-top: 1px solid var(--surface-border); font-size: .8rem; }
+.water-coverage-map { padding: 1.1rem; border-radius: 1rem; background: var(--brand-paper); min-width: 0; }
+.national-lookup .water-coverage-map .accent-label { font-size: .75rem; margin-top: 0; }
+.national-lookup .water-coverage-map h3 { font-size: 1.35rem; margin: .2rem 0 1rem; }
+.coverage-regions { display: flex; flex-wrap: wrap; gap: .25rem; }
+.coverage-regions button { font-size: .73rem; padding: .4rem .6rem; min-height: 2.2rem; border: 1px solid var(--brand-soft-blue); border-radius: 2rem; cursor: pointer; }
+.coverage-regions [aria-pressed="true"] { background: var(--brand-blue); border-color: var(--brand-blue); color: white; }
+.water-coverage-map svg { display: block; width: 100%; height: auto; margin-block: .6rem; }
+.coverage-municipality { cursor: pointer; transition: opacity .2s ease; }
+.coverage-municipality:hover, .coverage-municipality:focus-visible { stroke: #102e77; stroke-width: 2; outline: none; }
+.national-lookup .coverage-map-caption { margin-top: 0; font-size: .76rem; }
+.coverage-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem .6rem; margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--brand-soft-blue); font-size: .68rem; line-height: 1.4; }
+.coverage-legend span { display: flex; align-items: center; gap: .4rem; }
+.coverage-legend .legend-multiple { border-radius: 1px; background: repeating-linear-gradient(45deg, #71839f 0 2px, #d5deef 2px 4px); }
+.national-lookup .coverage-map-note { margin-top: .85rem; font-size: .67rem; line-height: 1.4; }
+@media (max-width: 760px) {
+  .national-lookup { grid-template-columns: minmax(0, 1fr); }
+  .national-lookup .lookup-heading h2 { max-width: 18ch; }
+  .national-lookup .lookup-form .button { width: 100%; }
+  .water-coverage-map { padding: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .coverage-municipality { transition: none; } }

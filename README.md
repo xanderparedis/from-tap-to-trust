@@ -83,3 +83,30 @@ De homepage bevat bij “Why drink tap water?” een interactieve jaarcalculator
 De herkomstzoeker toont de gecontroleerde drinkwaterbedrijven voor Antwerpen en zijn districten, Mortsel, Edegem, Schoten en Brasschaat. De koppelingen staan in app/mijn-water/water-companies.ts. De interactieve waterreis staat in app/mijn-water/water-journey.tsx. Bronnen voor de waterwinning en leverancierscontrole staan op de pagina **Bronnen**, bereikbaar via de linkbalk onderaan.
 
 De jaarcalculator is visueel geïntegreerd in de blauwe homepagebalk met een reservoir waarvan het peil reageert op het weekverbruik. De gedeelde watersurface respecteert verminderde beweging en animeert alleen wanneer hij zichtbaar is.
+
+## Belgische watermaatschappijen
+
+`/mijn-water` zoekt lokaal in `app/_data/belgium-water.json`: 2.903 plaatsnamen,
+1.151 postcodes en 55 waterbedrijven. De gegevens zijn een snapshot
+van 10 december 2026, afkomstig uit de drinkwatertabellen van AquaFlanders,
+de postcodezoeker in de officiële Aquawal-kaart en VIVAQUA voor Brussel.
+De bpost-gegevens via ODWB en rubenv/belgium-zipcodes vullen deelgemeenten en
+alternatieve schrijfwijzen aan. Postcodes van vijf gefuseerde gemeenten worden
+expliciet gekoppeld aan hun geverifieerde gemeentelijke leverancier; er worden
+geen leveranciers uit numerieke postcodebereiken afgeleid.
+
+De kaart gebruikt de gemeentegrenzen van 2025 uit Statbel via
+bmesuere/belgium-topojson (CC0), vereenvoudigd tot SVG-paden in
+`app/_data/belgium-water-map.json`. Kleuren geven een gemeentelijk overzicht;
+strepen betekenen meerdere leveranciers. Dit zijn geen grenzen van afzonderlijke
+leveringszones. Bij gedeelde postcodes of gelijknamige plaatsen kiest de bezoeker
+zijn plaats. Bij meerdere leveranciers verwijst het resultaat naar de officiële
+bron om de straat te controleren. Het algemene watertraject vermeldt geen
+specifieke winning zonder onderbouwing.
+
+Ververs de openbare brongegevens expliciet met `npm run data:water` (netwerk nodig).
+De broncache staat in de genegeerde map `tmp/water-sources`; opnieuw genereren
+zonder downloaden kan met `node scripts/build-water-directory.mjs --cached`.
+Bekijk de wijzigingen en voer `npm run test:water`, `npm run test:guide`, lint en
+build uit voordat de nieuwe snapshot wordt gepubliceerd. De importer stopt bij
+ontbrekende leveranciers of gemeenten; de zoekfunctie doet geen externe verzoeken.

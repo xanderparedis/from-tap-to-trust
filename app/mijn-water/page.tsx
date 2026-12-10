@@ -9,7 +9,7 @@ export default function WaterPage() {
   return (
     <>
       <Intro section={"Water sources"} title={"From source to your tap."}>
-        <p>{"Find your water company and follow the journey of Antwerp's drinking water."}</p>
+        <p>{"Find your water company anywhere in Belgium and discover how drinking water reaches your home."}</p>
       </Intro>
       <WaterLookup />
       <NextSteps from="source" />

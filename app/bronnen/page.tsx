@@ -10,6 +10,11 @@ const references = [
     links: [
       ["AquaFlanders – My drinking water quality", sources.waterQuality],
       ["AquaFlanders – Find your water company", sources.waterCompany],
+      ["Aquawal – Drinking water suppliers throughout Wallonia", "https://www.aquawal.be/fr/contacter-mon-distributeur-d-eau.html?IDC=503"],
+      ["VIVAQUA – Local water quality in Brussels", "https://www.vivaqua.be/fr/qualite-de-leau/"],
+      ["ODWB / bpost – Belgian postcodes and localities", "https://www.odwb.be/explore/dataset/postal-codes-belgium/"],
+      ["Belgium TopoJSON / Statbel – Municipality boundaries (CC0)", "https://github.com/bmesuere/belgium-topojson"],
+      ["Belgian locality names – rubenv/belgium-zipcodes", "https://github.com/rubenv/belgium-zipcodes"],
       ["AquaFlanders – Water company for Antwerp", sources.antwerpWaterCompany],
       ["AquaFlanders – Water company for Borsbeek", sources.borsbeek],
       ["AquaFlanders – Water company for Mortsel", sources.mortsel],

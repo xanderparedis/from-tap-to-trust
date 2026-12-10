@@ -1,5 +1,5 @@
 import { waterFaq } from "../_data/water-faq";
-import { findWaterCompany } from "../mijn-water/water-companies";
+import { findWaterCompany, waterProviders } from "../mijn-water/water-companies";
 import { conversationAnswer } from "./mascot-conversation";
 
 export type GuideAnswer = {
@@ -141,7 +141,7 @@ export function answerWebsiteQuestion(question: string, pathname = "/", previous
       const company = findWaterCompany(text) ?? text.split(/[^a-z0-9-]+/).map(token => findWaterCompany(token)).find(Boolean);
       if (company) return {
         ...reply("origin"),
-        text: `${company.name} (${company.postcode}) is supplied by ${company.company}. ${company.company === "Pidpa" ? "The website explains that Pidpa mainly produces drinking water from groundwater." : "The regional water journey explains how the Meuse feeds the Albert Canal and Nete Canal, with intake at Oelegem and Walem."} The exact supply to your address should be confirmed with your water company.`,
+        text: `${company.name} (${company.postcode}): ${company.providers.map(id => waterProviders[id].name).join(" / ")}. ${company.providers.length > 1 ? "Several suppliers serve this area; check your street with the companies listed on the water source page." : company.providers[0] === "pidpa" ? "Pidpa mainly produces drinking water from groundwater." : company.providers[0] === "water-link" ? "The regional water journey explains how the Meuse feeds the Albert Canal and Nete Canal, with intake at Oelegem and Walem." : "Your water can come from groundwater, springs or surface water, depending on the local network."} The exact supply to your address should be confirmed with your water company.`,
       };
     }
     return best.guide;

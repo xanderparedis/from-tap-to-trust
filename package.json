@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:water": "node --test tests/water-companies.test.mjs",
+    "data:water": "node scripts/build-water-directory.mjs",
     "test:mascot": "node --test tests/water-mascot.test.mjs",
     "test:auth": "node --test tests/account-auth.test.mjs",
     "test:camera": "node --test tests/photo-capture.test.mjs",

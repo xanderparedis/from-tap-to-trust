@@ -9,13 +9,14 @@ const cache = new Map();
 function load(file) {
   const resolved = path.resolve(import.meta.dirname, "..", file);
   if (cache.has(resolved)) return cache.get(resolved);
+  if (resolved.endsWith('.json')) return JSON.parse(fs.readFileSync(resolved, 'utf8'));
   const exports = {};
   cache.set(resolved, exports);
   const source = fs.readFileSync(resolved, "utf8");
-  vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, {
+  vm.runInNewContext(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText, {
     exports, require(name) {
       assert.ok(name.startsWith("."));
-      return load(path.relative(path.resolve(import.meta.dirname, ".."), path.resolve(path.dirname(resolved), name + ".ts")));
+      return load(path.relative(path.resolve(import.meta.dirname, ".."), path.resolve(path.dirname(resolved), name.endsWith('.json') ? name : name + ".ts")));
     },
   });
   return exports;
