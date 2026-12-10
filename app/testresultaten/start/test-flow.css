@@ -333,7 +333,8 @@ body:has(.chlorine-flow) .desktop-drawer { color: var(--brand-blue); }
 .flow-caution > strong { flex: none; font: 700 1.4rem/1.2 var(--brand-heading); color: var(--brand-accent); }
 .flow-caution > p { flex: 1 1 15rem; font-size: .85rem; line-height: 1.55; }
 .chlorine-flow { --flow-copy-orange: var(--brand-accent); }
-.flow-caution, .experience-instruction, .experience-question-help, .packaging-detail, .packaging-note { color: var(--flow-copy-orange); }
+.flow-caution, .packaging-detail, .packaging-note { color: var(--flow-copy-orange); }
+.experience-instruction, .experience-questions { color: var(--brand-blue); }
 /* Scale positions follow the slider thumb's travel, with equal intervals. */
 .range-labels { display: flex; justify-content: space-between; align-items: start; padding-inline: 1.4rem; font-size: .75rem; line-height: 1.5; }
 .range-labels > span { flex: 0 0 0; min-width: 0; }
@@ -408,6 +409,7 @@ body:has(.flow-preparation) { background: var(--brand-paper); }
 .flow-capture-dashboard { max-width: 38rem; }
 .flow-capture-dashboard .flow-heading h1 { color: var(--brand-accent); font-size: clamp(2rem, 4vw, 3rem); margin: 0 0 1.2rem; }
 .selftest-intro { color: var(--flow-copy-orange); font-size: .95rem; line-height: 1.65; }
+.selftest-return { color: var(--brand-blue); }
 .selftest-actions { display: grid; gap: 1.5rem; margin-block: 2rem; }
 .selftest-action { display: flex; justify-content: center; align-items: center; gap: 1rem; width: 100%; min-height: 6.5rem; padding: 1rem; border: 2px solid var(--brand-accent); border-radius: 2rem; background: var(--brand-accent); color: var(--surface); font: 700 clamp(1.8rem, 5vw, 2.4rem)/1.15 var(--brand-heading); text-align: center; }
 button.selftest-action { cursor: pointer; }

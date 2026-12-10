@@ -131,9 +131,10 @@ export function TestFlow() {
       <div className="actions experience-actions"><button className="button" disabled={smell===null||impact===null} onClick={()=>go(2)}>Continue to Get ready →</button></div>
       <StepInfo step={1}/></div>
     </div>}
-    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>How to do the test.</strong><span>Instruction video · coming soon</span></div><Caution text="Work in a bright space, away from direct light and hard shadows. Complete both photos within five minutes of collecting your water sample."/><button className="button" onClick={()=>go(3)}>Ready · go to my test →</button><StepInfo step={2}/></div>}
+    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>How to do the test.</strong><span>Instruction video · coming soon</span></div><Caution text="Work in a bright space, away from direct light and hard shadows. Complete both photos within five minutes of collecting your water sample."/><button className="button" onClick={()=>go(3)}>Ready · go to my test →</button></div>}
     {step === 3 && <div className="selftest-dashboard">
-      <p className="selftest-intro">Follow the instructions on your packaging. Start the timer when you collect your water sample, then return here for both photos.</p>
+      <p className="selftest-intro">Follow the instructions on your packaging. Start the timer when you collect your water sample, <span className="selftest-return">then return here for both photos.</span></p>
+      <Caution text="Complete both photos within five minutes. Work in even light and never drink water mixed with reagents."/>
       <div className="selftest-actions">
         {!started ? <button className="selftest-action" type="button" onClick={start} aria-label="Start 5-minute timer"><span>Timer</span><span className="selftest-start-clock"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="1.4"/><path d="M16 3V16L25 6Z" fill="currentColor"/></svg><span><b>5</b> min</span></span></button> : <div className="selftest-action is-complete selftest-running-timer"><CompactTimer seconds={seconds}/></div>}
         {expired ? <div className="expired-notice" role="alert"><h2>Time for a fresh sample.</h2><p>The five-minute window has ended. Collect fresh water and start again.</p><button className="button" onClick={restart}>Start again with fresh water →</button></div> : <>
@@ -148,7 +149,6 @@ export function TestFlow() {
           {first && second && <button className="button selftest-complete" onClick={() => go(10)}>Complete my self-test →</button>}
         </>}
       </div>
-      <Caution text="Complete both photos within five minutes. Work in even light and never drink water mixed with reagents."/>
       <StepInfo step={2}/>
     </div>}
     {cameraVisible && <PhotoCapture active number={round} photo={draft} onPhoto={acceptPhoto} onClose={() => { setCameraOpen(false); setDraft(null); shouldFocus.current = true; }} onConfirm={finishPhoto} header={<><p className="camera-photo-label">PHOTO {round} / 2</p><CompactTimer seconds={seconds}/></>}/>}
