@@ -18,11 +18,8 @@ export default function Home() {
         <section className="start-scene" data-film-scene aria-labelledby="start-title">
           <div className="start-hero frame">
             <div className="start-hero-copy">
-              <p className="section-label">{start.label}</p>
               <h1 id="start-title">{start.titel}</h1>
-              <p>{start.intro}</p>
               <div className="home-hero-actions"><Link className="button start-button" href="/testresultaten/start">Start my self-test <AppIcon name="arrow" /></Link><a className="home-hero-link" href="#citizen-science">How participation works ↓</a></div>
-              <p className="home-hero-note">Sign in · Assess untreated water · Follow your kit</p>
             </div>
             <div className="start-hero-art" data-film-target>
               <div className="start-film">
