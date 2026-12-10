@@ -356,18 +356,20 @@ body:has(.chlorine-flow) .desktop-drawer { color: var(--brand-blue); }
 @media (max-width: 43rem) { .range-labels { font-size: .7rem; } }
 .flow-preparation {
   display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: 1.5rem;
   margin-block: 0 2rem;
 }
 body:has(.flow-preparation) { background: var(--brand-paper); }
 .flow-preparation > .flow-content {
   min-width: 0;
+  width: min(100%, 46rem);
+  justify-self: center;
   padding: clamp(1.2rem, 3vw, 2rem);
   background: var(--surface);
   border-radius: 1.6rem;
-  margin-top: 2rem;
+  margin-top: 0;
 }
 .flow-preparation .flow-progress-row { margin: 0 0 1.5rem; }
 .flow-preparation .flow-stepper-setup { flex: none; justify-content: start; gap: .7rem; }
@@ -382,13 +384,14 @@ body:has(.flow-preparation) { background: var(--brand-paper); }
 .flow-preparation .test-consent { background: var(--brand-paper); }
 .flow-preparation .experience-space { max-width: none; }
 .before-start-art {
-  position: sticky;
-  top: var(--site-header-height);
+  position: relative;
   overflow: hidden;
-  min-height: 25rem;
+  min-height: clamp(9rem, 20vw, 15rem);
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
   background: transparent;
 }
-.before-start-art > div { position: absolute; top: 42%; left: 50%; width: max-content; transform: translate(-50%, -10%); color: var(--surface); font: 700 clamp(2.2rem, 3.7vw, 3.8rem)/1.1 var(--brand-heading); letter-spacing: -.035em; }
+.before-start-art > div { position: absolute; top: 50%; left: 50%; width: max-content; transform: translate(-50%, -50%); color: var(--surface); font: 700 clamp(1.6rem, 4.7vw, 3.8rem)/1.1 var(--brand-heading); letter-spacing: -.035em; }
 .before-start-art span { display: block; }
 .before-start-art span:nth-child(1) { transform: translateX(-1.5rem); }
 .before-start-art span:nth-child(2) { transform: translateX(1rem); }
@@ -397,6 +400,6 @@ body:has(.flow-preparation) { background: var(--brand-paper); }
 @media (max-width: 62rem) {
   .flow-preparation { grid-template-columns: 1fr; gap: 1.2rem; }
   .flow-preparation > .flow-content { margin-top: 0; }
-  .before-start-art { position: relative; top: auto; min-height: 9rem; width: 100vw; margin-left: calc(50% - 50vw); }
-  .before-start-art > div { top: 35%; transform: translate(-50%, 0); font-size: clamp(1.6rem, 4.7vw, 2.3rem); }
+  .before-start-art { min-height: 9rem; }
+  .before-start-art > div { font-size: clamp(1.6rem, 4.7vw, 2.3rem); }
 }

@@ -9,9 +9,14 @@ import { MascotChat } from "./mascot-chat";
 import type { GuideMessage } from "./mascot-chat";
 import { answerWebsiteQuestion } from "./mascot-knowledge";
 
-const subscribeToDock = () => () => {};
+const dockQuery = "(max-width: 62rem)";
+function subscribeToDock(change: () => void) {
+  const media = window.matchMedia(dockQuery);
+  media.addEventListener("change", change);
+  return () => media.removeEventListener("change", change);
+}
 function dockSlot() {
-  return document.getElementById("dock-assistant-slot");
+  return window.matchMedia(dockQuery).matches ? document.getElementById("dock-assistant-slot") : null;
 }
 const noDockOnServer = () => null;
 
