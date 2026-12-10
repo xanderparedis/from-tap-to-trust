@@ -4,7 +4,7 @@ import Image from "next/image";
 export type Capture = { file: File | null; time: number; preview: string | null };
 export function PhotoCapture({ active, number, photo, onPhoto, header, onClose, onConfirm }: {
   active: boolean; number: number; photo: Capture | null; onPhoto: (photo: Capture | null) => void;
-  header?: ReactNode; onClose: () => void; onConfirm: () => void;
+  header?: ReactNode; onClose: () => void; onConfirm: (photo: Capture) => void;
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -76,10 +76,14 @@ export function PhotoCapture({ active, number, photo, onPhoto, header, onClose, 
       {reviewing && photo?.preview && <div className="capture-still"><Image src={photo.preview} alt={"Captured PHOTO " + number} fill unoptimized /></div>}
       {status === "live" && !reviewing && <div className="capture-guide">
         <p>Hold your phone directly above the packaging.</p>
-        <div className="capture-targets" aria-label="Align the cuvette on the left and the QR code on the right">
-          <div className="cuvette-target"><span className="cuvette-outline" aria-hidden="true"><i/></span><strong>Cuvette</strong></div>
-          <div className="qr-target"><span className="qr-outline" aria-hidden="true"><i/><i/><i/></span><strong>QR code</strong></div>
-        </div><p>Keep both inside the guides and in focus.</p>
+        <svg className="capture-template" viewBox="0 0 240 460" role="img" aria-label="Align the square cuvette opening above the QR code">
+          <rect className="template-outline" x="36" y="8" width="168" height="168" rx="20"/>
+          <path className="template-corners" d="M36 58V28Q36 8 56 8H86 M154 8H184Q204 8 204 28V58 M36 126V156Q36 176 56 176H86 M154 176H184Q204 176 204 156V126"/>
+          <text x="120" y="205">Cuvette opening</text>
+          <rect className="template-outline" x="24" y="230" width="192" height="192" rx="12"/>
+          <path className="template-corners" d="M24 280V242Q24 230 36 230H74 M166 230H204Q216 230 216 242V280 M24 372V410Q24 422 36 422H74 M166 422H204Q216 422 216 410V372"/>
+          <text x="120" y="452">QR code</text>
+        </svg><p>Keep both inside the guides and in focus.</p>
       </div>}
       {status !== "live" && !reviewing && <div className="camera-message" role="status">
         <svg className="camera-message-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 10h6l2-4h8l2 4h6v17H4Z"/><circle cx="16" cy="18" r="6"/></svg><strong>{status === "opening" ? "Opening your camera…" : "Camera access needed"}</strong>
@@ -89,8 +93,8 @@ export function PhotoCapture({ active, number, photo, onPhoto, header, onClose, 
     </div>
     <footer className="camera-controls">
       <p className="capture-hint" role="status">{captureError || (reviewing ? "Check that the cuvette and QR code are both sharp." : "PHOTO " + number + " / 2 · " + (number === 1 ? "DPD1" : "DPD3"))}</p>
-      <div className="capture-actions">{reviewing ? <><button className="text-link" onClick={() => { setReview(null); onPhoto(null); }}>Retake PHOTO {number}</button><button className="button" onClick={onConfirm}>Use PHOTO {number} →</button></> : <><button className="text-link camera-back" onClick={onClose}>← Back</button><button className="shutter-button" disabled={status !== "live" || processing} onClick={capture} aria-label={"Take PHOTO " + number}><span /></button><span className="camera-action-label">{processing ? "Capturing…" : "Take photo"}</span></>}</div>
-      {status === "error" && <button className="text-link camera-demo" onClick={() => { onPhoto({ file: null, preview: null, time: Date.now() }); onConfirm(); }}>Continue without a photo</button>}
+      <div className="capture-actions">{reviewing ? <><button className="text-link" onClick={() => { setReview(null); onPhoto(null); }}>Retake PHOTO {number}</button><button className="button" onClick={() => photo && onConfirm(photo)}>Use PHOTO {number} →</button></> : <><button className="text-link camera-back" onClick={onClose}>← Back</button><button className="shutter-button" disabled={status !== "live" || processing} onClick={capture} aria-label={"Take PHOTO " + number}><span /></button><span className="camera-action-label">{processing ? "Capturing…" : "Take photo"}</span></>}</div>
+      {status === "error" && <button className="text-link camera-demo" onClick={() => { const skipped = { file: null, preview: null, time: Date.now() }; onPhoto(skipped); onConfirm(skipped); }}>Continue without a photo</button>}
       {reviewing && <button className="text-link camera-back" onClick={onClose}>← Back to instructions</button>}
     </footer>
   </dialog>;

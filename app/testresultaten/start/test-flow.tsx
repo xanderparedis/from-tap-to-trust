@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { PhotoCapture, type Capture } from "./photo-capture";
-import { packagingSteps, secondsRemaining, captureInTime, timerWedge } from "./test-flow-model";
+import { secondsRemaining, captureInTime, timerWedge } from "./test-flow-model";
 import { WaterSurface } from "../../_components/water-surface";
 import { ChlorineResult } from "../../_components/chlorine-result";
 import { SimpleWaterMascot } from "../../_components/simple-water-mascot";
@@ -40,10 +40,10 @@ function ExperienceSlider({ label, description, value, onChange, impact = false 
     <div className={`range-labels${impact?" range-labels-impact":""}`} aria-hidden="true">{options.map((text,index)=><span key={text} data-selected={value!==null&&Math.round(value)===index+min}>{!impact&&<b>{index+min}</b>}<span className="range-description">{text}</span></span>)}</div>
   </fieldset>;
 }
-function StepProgress({ current, setup = false, complete = false }: { current: number; setup?: boolean; complete?: boolean }) {
-  const labels = setup ? ["Your kit", "Your experience", "Get ready"] : packagingSteps.map(item => item.title);
-  return <ol className={"flow-stepper" + (setup ? " flow-stepper-setup" : "")} aria-label={setup ? "Before we start progress" : "Steps on your packaging"}>
-    {labels.map((label, index) => <li key={label} aria-current={current === index + 1 && !complete ? "step" : undefined} data-done={complete || index + 1 < current}>
+function StepProgress({ current }: { current: number }) {
+  const labels = ["Your kit", "Your experience", "Get ready"];
+  return <ol className="flow-stepper flow-stepper-setup" aria-label="Before we start progress">
+    {labels.map((label, index) => <li key={label} aria-current={current === index + 1 ? "step" : undefined} data-done={index + 1 < current}>
       <span className="step-dot" aria-hidden="true">{index + 1}</span><span className="sr-only">{label}</span>
     </li>)}
   </ol>;
@@ -65,46 +65,56 @@ export function TestFlow() {
   const [now, setNow] = useState(0);
   const [first, setFirst] = useState<Capture | null>(null);
   const [second, setSecond] = useState<Capture | null>(null);
+  const [draft, setDraft] = useState<Capture | null>(null);
   const [taste, setTaste] = useState<number|null>(null);
   const [smell, setSmell] = useState<number|null>(null);
   const [impact, setImpact] = useState<number|null>(null);
-  const [round, setRound] = useState(1);
+  const [round, setRound] = useState<1 | 2>(1);
   const [cameraOpen, setCameraOpen] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const shouldFocus = useRef(false);
-  const packageStep = step >= 3 && step <= 9 ? step - 2 : 0;
-  const seconds = secondsRemaining(started, second?.time || now);
-  const currentPhoto = round === 1 ? first : second;
-  const expired = started > 0 && seconds === 0;
-  useEffect(() => { if (shouldFocus.current) { heading.current?.focus(); shouldFocus.current = false; window.scrollTo({top: 0, behavior: "instant"}); } }, [step]);
-  useEffect(() => { if (!started || second) return; const timer = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(timer); }, [started, second]);
+  const remaining = secondsRemaining(started, now);
+  const validSecondDraft = cameraOpen && round === 2 && draft !== null && captureInTime(started, draft.time);
+  const cameraVisible = cameraOpen && (remaining > 0 || validSecondDraft);
+  const seconds = secondsRemaining(started, cameraVisible ? (validSecondDraft ? draft!.time : now) : second?.time || now);
+  const expired = started > 0 && remaining === 0 && !second && !validSecondDraft;
+  useEffect(() => { if (shouldFocus.current) { heading.current?.focus(); shouldFocus.current = false; window.scrollTo({top: 0, behavior: "instant"}); } }, [step, cameraOpen]);
+  useEffect(() => { if (!started || step === 10) return; const timer = setInterval(() => setNow(Date.now()), 250); return () => clearInterval(timer); }, [started, step]);
   useEffect(() => {
     if (step !== 10) return;
     document.body.setAttribute("data-test-thanks", "");
     return () => document.body.removeAttribute("data-test-thanks");
   }, [step]);
-  function go(next: number) { if(next>0&&!anonymousUseConsent)return; if(next===2 && (smell===null||impact===null))return; setCameraOpen(next === 9); shouldFocus.current = true; setStep(next); }
-  function start() { const time = Date.now(); setStarted(time); setNow(time); setFirst(null); setSecond(null); setRound(1); go(5); }
+  function go(next: number) {
+    if(next>0&&!anonymousUseConsent)return;
+    if(next===2 && (smell===null||impact===null))return;
+    if(next===10 && (!first || !second || !captureInTime(started, first.time) || !captureInTime(started, second.time)))return;
+    setCameraOpen(false); setDraft(null); setNow(Date.now()); shouldFocus.current = true; setStep(next);
+  }
+  function start() { if(started)return; const time = Date.now(); setStarted(time); setNow(time); }
   function restart() { setStarted(0); setNow(0); setFirst(null); setSecond(null); setRound(1); go(3); }
+  function openPhoto(number: 1 | 2) {
+    const time = Date.now();
+    if(!started || secondsRemaining(started,time)===0 || (number===2 && !first))return;
+    setNow(time); setRound(number); setDraft(null); setCameraOpen(true);
+  }
   function acceptPhoto(photo: Capture | null) {
-    if (!photo) setNow(Date.now());
+    setNow(Date.now());
     if (photo && !captureInTime(started, photo.time)) { setNow(Date.now()); return; }
-    if (round === 1) { setFirst(photo); setSecond(null); } else setSecond(photo);
+    setDraft(photo);
   }
-  function finishPhoto() {
-    if (!currentPhoto || !captureInTime(started, currentPhoto.time)) return;
-    if (round === 1) { setRound(2); go(6); }
-    else go(10);
+  function finishPhoto(confirmed: Capture | null = draft) {
+    if (!confirmed || !captureInTime(started, confirmed.time) || (round === 2 && !first)) return;
+    if (round === 1) { setFirst(confirmed); setSecond(null); } else setSecond(confirmed);
+    setDraft(null); setCameraOpen(false); shouldFocus.current = true;
   }
-  const instruction = packageStep ? packagingSteps[packageStep - 1] : null;
-  const title = step === 0 ? "Your kit" : step === 1 ? "Your experience" : step === 2 ? "Get ready" : step === 10 ? "Thank you" : instruction!.title;
+  const title = step === 0 ? "Your kit" : step === 1 ? "Your experience" : step === 2 ? "Get ready" : step === 10 ? "Thank you" : "Follow your kit.";
   return <section className={"chlorine-flow flow-stage-" + step}>
-    <div className={step < 3 ? "flow-preparation" : step < 10 ? "flow-test flow-instructions" : "flow-test"}>
+    <div className={step < 3 ? "flow-preparation" : step === 3 ? "flow-test flow-instructions flow-capture-dashboard" : "flow-test"}>
     {step < 3 && <BeforeStartArtwork/>}
     <div className="flow-content">
-    <div className="flow-progress-row"><StepProgress current={step < 3 ? step + 1 : packageStep} setup={step < 3} complete={step === 10}/>{started > 0 && step !== 10 && <CompactTimer seconds={seconds}/>}</div>
+    {step < 3 && <div className="flow-progress-row"><StepProgress current={step + 1}/></div>}
     <div className={step === 10 ? "sr-only" : "flow-heading"}>
-      {step >= 3 && <p className="section-label">{step === 10 ? "SELF-TEST COMPLETE" : "ON YOUR PACKAGING · STEP " + packageStep + " OF 7"}{packageStep >= 4 ? " · PHOTO " + round + " OF 2" : ""}</p>}
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
     </div>
     {step === 0 && <div className="flow-simple"><label className="field">Kit code<input value={kit} onChange={event => setKit(event.target.value)} maxLength={80} placeholder="TTT-001" autoComplete="off" required /></label>
@@ -121,34 +131,27 @@ export function TestFlow() {
       <div className="actions experience-actions"><button className="button" disabled={smell===null||impact===null} onClick={()=>go(2)}>Continue to Get ready →</button></div>
       <StepInfo step={1}/></div>
     </div>}
-    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>How to do the test.</strong><span>Instruction video · coming soon</span></div><Caution text="Work in a bright space, away from direct light and hard shadows. Complete both photos within five minutes of collecting your water sample."/><button className="button" onClick={()=>go(3)}>Ready · start with step 1 →</button><StepInfo step={2}/></div>}
-    {instruction && <div className={"packaging-layout" + (packageStep === 7 ? " photo-completion-layout" : "")}>
-      <div className="packaging-main">
-        {packageStep < 7 && <p className="location-label"><span aria-hidden="true">↓</span>ON THE PACKAGING</p>}
-        {packageStep < 7 && <p className="packaging-detail">{packageStep === 4 && round === 2 ? "Use the same sample. The lid releases DPD3 for PHOTO 2." : instruction.detail}</p>}
-        {packageStep === 1 && <p className="packaging-note">Follow the orange numbers on your packaging. After each action, confirm here in the app.</p>}
-        {packageStep === 1 && <Caution text="Work in a bright space, away from direct light and hard shadows."/>}
-        {packageStep === 3 && <Caution text="The timer is running. Complete both photos within the same five minutes."/>}
-        {packageStep === 4 && <Caution text="Never drink water from the cuvette after adding reagents."/>}
-        {packageStep === 5 && round === 2 && <Caution text="Follow any additional reaction time supplied with your reagents."/>}
-        {packageStep === 6 && <p className="packaging-note">Next: the camera opens automatically.</p>}
-        {round === 2 && packageStep === 4 && <p className="repeat-notice">PHOTO 2 · DPD3. The same timer keeps running.</p>}
-        {expired ? <div className="expired-notice" role="alert"><h2>Time for a fresh sample.</h2><p>The five-minute window has ended. Collect fresh water and repeat the steps.</p><button className="button" onClick={restart}>Start again with fresh water →</button></div> : <>
-          {packageStep === 2 && <Caution text="This starts the five-minute timer. Complete both photos within five minutes of collecting your sample."/>}
-          {packageStep < 7 && <button className={"button packaging-next" + (packageStep === 2 ? " start-timer-button" : "")} onClick={() => packageStep === 2 ? start() : go(step + 1)}>{packageStep === 4 && round === 2 ? "Lid pressed in" : instruction.action} →</button>}
-          {packageStep === 7 && currentPhoto && <div className="photo-complete-card">
-            <p className="section-label">PHOTO {round} · {round === 1 ? "DPD1" : "DPD3"}</p>
-            <h2>{currentPhoto.preview ? "PHOTO " + round + " done." : "PHOTO " + round + " skipped."}</h2>
-            {round === 1 ? <><h3>Repeat steps 4–7.</h3><p>Use the same water sample for PHOTO 2.</p><ol className="repeat-step-list">{packagingSteps.slice(3).map((item,index)=><li key={item.title}><span>{index+4}</span>{item.title}</li>)}</ol></> : <p>Both photo steps are complete. Continue to your overview.</p>}
-            <button className="button photo-next" onClick={finishPhoto}>{round === 1 ? "Repeat steps 4–7 for PHOTO 2 →" : "Complete my self-test →"}</button>
-            <button className="text-link retake-link" onClick={()=>{acceptPhoto(null);setCameraOpen(true);}}>Retake PHOTO {round} →</button>
-          </div>}
+    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>How to do the test.</strong><span>Instruction video · coming soon</span></div><Caution text="Work in a bright space, away from direct light and hard shadows. Complete both photos within five minutes of collecting your water sample."/><button className="button" onClick={()=>go(3)}>Ready · go to my test →</button><StepInfo step={2}/></div>}
+    {step === 3 && <div className="selftest-dashboard">
+      <p className="selftest-intro">Follow the instructions on your packaging. Start the timer when you collect your water sample, then return here for both photos.</p>
+      <div className="selftest-actions">
+        {!started ? <button className="selftest-action" type="button" onClick={start} aria-label="Start 5-minute timer"><span>Timer</span><span className="selftest-start-clock"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="1.4"/><path d="M16 3V16L25 6Z" fill="currentColor"/></svg><span><b>5</b> min</span></span></button> : <div className="selftest-action is-complete selftest-running-timer"><CompactTimer seconds={seconds}/></div>}
+        {expired ? <div className="expired-notice" role="alert"><h2>Time for a fresh sample.</h2><p>The five-minute window has ended. Collect fresh water and start again.</p><button className="button" onClick={restart}>Start again with fresh water →</button></div> : <>
+          {[first, second].map((photo, index) => {
+            const number = index === 0 ? 1 : 2;
+            if (number === 2 && !first) return null;
+            return <div className="selftest-photo" key={number}>
+              {photo ? <div className="selftest-action is-complete" role="status"><span>PHOTO {number}</span><strong>{photo.preview ? "Done!" : "Skipped"}</strong></div> : <button className="selftest-action" type="button" disabled={!started || remaining === 0} onClick={() => openPhoto(number)}>PHOTO {number}</button>}
+              {photo && <button className="text-link selftest-retake" type="button" disabled={remaining === 0} onClick={() => openPhoto(number)}>Retake PHOTO {number} →</button>}
+            </div>;
+          })}
+          {first && second && <button className="button selftest-complete" onClick={() => go(10)}>Complete my self-test →</button>}
         </>}
-        {packageStep < 7 && <details className="flow-more"><summary>More info</summary><h3>{packageStep < 4 ? information[2].title : round === 1 ? information[3].title : information[4].title}</h3><p>{packageStep < 4 ? information[2].text : round === 1 ? information[3].text : information[4].text}</p></details>}
       </div>
-      {packageStep < 7 && <aside className="packaging-overview" aria-label="Your packaging steps"><p className="section-label">SAME NUMBERS. SAME STEPS.</p><ol>{packagingSteps.map((item, index) => <li key={item.title} aria-current={packageStep === index + 1 ? "step" : undefined} data-done={packageStep > index + 1}><span>{index + 1}</span><p>{item.title}</p></li>)}</ol><p className="packaging-repeat">After PHOTO 1, repeat <b>4 → 7</b> for PHOTO 2.</p></aside>}
+      <Caution text="Complete both photos within five minutes. Work in even light and never drink water mixed with reagents."/>
+      <StepInfo step={2}/>
     </div>}
-    {cameraOpen && packageStep === 7 && !expired && <PhotoCapture active number={round} photo={currentPhoto} onPhoto={acceptPhoto} onClose={() => { if(currentPhoto) setCameraOpen(false); else go(8); }} onConfirm={() => setCameraOpen(false)} header={<><StepProgress current={7}/><CompactTimer seconds={seconds}/></>}/>}
+    {cameraVisible && <PhotoCapture active number={round} photo={draft} onPhoto={acceptPhoto} onClose={() => { setCameraOpen(false); setDraft(null); shouldFocus.current = true; }} onConfirm={finishPhoto} header={<><p className="camera-photo-label">PHOTO {round} / 2 · {round === 1 ? "DPD1" : "DPD3"}</p><CompactTimer seconds={seconds}/></>}/>}
     {step === 10 && <>
       <div className="flow-thanks"><h2>Thank you for your participation.</h2><p><strong>Your self-test is complete!</strong><br/>Your photos and answers are ready to review.</p><p className="thanks-extra">View all extra information below.</p><p className="results-scroll-cue">Scroll to view my results <span aria-hidden="true">↓</span></p></div>
       <section id="my-test-results" className="test-results-panel" aria-labelledby="my-results-title"><WaterSurface/>
@@ -159,11 +162,7 @@ export function TestFlow() {
         </div>
       </section>
     </>}
-    {step > 0 && step < 10 && <button className="text-link flow-back" onClick={() => {
-      if (step === 6 && round === 2) { setRound(1); setSecond(null); go(9); }
-      else if (step <= 5 && started) restart();
-      else go(step - 1);
-    }}>{step <= 5 && started ? "← Collect a fresh sample" : "← Previous step"}</button>}
+    {step > 0 && step < 3 && <button className="text-link flow-back" onClick={() => go(step - 1)}>← Previous step</button>}
     </div>
     </div>
   </section>;

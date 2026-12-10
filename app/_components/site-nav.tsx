@@ -53,6 +53,7 @@ export function SiteNav() {
   const desktopToggles = useRef<Partial<Record<Menu, HTMLButtonElement | null>>>({});
   const desktopPanel = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
+  const dock = useRef<HTMLDivElement>(null);
   const open = openFor?.pathname === pathname ? openFor : null;
   const panel = panels.find(({ label }) => label === open?.menu);
   const moreActive = secondary.some(([href]) => href === pathname);
@@ -65,6 +66,30 @@ export function SiteNav() {
   function toggleMenu(menu: Menu) {
     setOpenFor(open?.menu === menu && open.pinned ? null : { pathname, menu, pinned: true });
   }
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    let frame = 0;
+    function syncDock() {
+      frame = 0;
+      const bottom = Math.max(0, window.innerHeight - viewport!.height - viewport!.offsetTop);
+      dock.current?.style.setProperty("--dock-viewport-bottom", `${bottom}px`);
+    }
+    function queueSync() { if (!frame) frame = window.requestAnimationFrame(syncDock); }
+    syncDock();
+    viewport.addEventListener("resize", queueSync);
+    viewport.addEventListener("scroll", queueSync);
+    window.addEventListener("resize", queueSync);
+    window.addEventListener("scroll", queueSync, { passive: true });
+    return () => {
+      viewport.removeEventListener("resize", queueSync);
+      viewport.removeEventListener("scroll", queueSync);
+      window.removeEventListener("resize", queueSync);
+      window.removeEventListener("scroll", queueSync);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -182,6 +207,7 @@ export function SiteNav() {
   }
 
   return (
+    <>
     <header ref={header} className="site-header" data-home={pathname === "/" || undefined} data-self-test={selfTest || undefined} data-menu-pinned={Boolean(panel && open?.pinned) || undefined}>
       <div className="site-topbar">
         <div className="frame header-inner">
@@ -248,7 +274,8 @@ export function SiteNav() {
             toggle?.focus();
           }} />
       )}
-      <div className="app-dock">
+    </header>
+      <div ref={dock} className="app-dock">
         <nav className="dock-tabs" aria-label={"App navigation"}>
           {primary.map(([href, label, icon]) => (
             <Link className="dock-item" key={href} href={href}
@@ -261,6 +288,6 @@ export function SiteNav() {
           <div id="dock-assistant-slot" className="dock-assistant-slot" />
         </nav>
       </div>
-    </header>
+    </>
   );
 }

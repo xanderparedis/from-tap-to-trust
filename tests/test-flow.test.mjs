@@ -48,17 +48,17 @@ function flowHarness() {
     window: {scrollTo() {}}, document: {body: {setAttribute() {}, removeAttribute() {}}},
   });
   const nodes = tree => !tree || typeof tree !== 'object' ? [] : [tree, ...[tree.props?.children].flat(Infinity).flatMap(nodes)];
-  const text = node => typeof node === 'string' || typeof node === 'number' ? String(node) : [node?.props?.children].flat(Infinity).map(text).join('');
+  const text = node => node == null || typeof node === 'boolean' ? '' : typeof node === 'string' || typeof node === 'number' ? String(node) : [node?.props?.children].flat(Infinity).map(text).join('');
   let ui;
   const render = () => { cursor = 0; ui = nodes(TestFlow()); effects.splice(0).forEach(effect => effect()); return ui; };
   render();
   return {
     render, text,
-    click(label) { const button = ui.find(node => node.type === 'button' && text(node) === label); assert.ok(button, label); button.props.onClick(); render(); },
+    click(label) { const button = ui.find(node => node.type === 'button' && (text(node) === label || node.props['aria-label'] === label)); assert.ok(button, label); button.props.onClick(); render(); },
     begin(answer = true) {
       ui.find(node => node.type === 'input' && node.props.placeholder === 'TTT-001').props.onChange({target: {value: 'QA-001'}});
       ui.find(node => node.type === 'input' && node.props.type === 'checkbox').props.onChange({target: {checked: true}});
-      render(); this.click('Start with my experience →'); if (!answer) return; for (const node of ui.filter(node => typeof node.type === 'function' && node.type.name === 'ExperienceSlider')) node.props.onChange(2); render(); this.click('Continue to Get ready →'); this.click('Ready · start with step 1 →');
+      render(); this.click('Start with my experience →'); if (!answer) return; for (const node of ui.filter(node => typeof node.type === 'function' && node.type.name === 'ExperienceSlider')) node.props.onChange(2); render(); this.click('Continue to Get ready →'); this.click('Ready · go to my test →');
     },
     advance(ms) { clock += ms; tick(); render(); },
     now: () => clock,
@@ -76,50 +76,72 @@ test('sample window rejects early, late and unstarted captures', () => {
   for (const [start, photo] of [[0, 10], [1000, 999], [1000, 301000]]) assert.equal(model.captureInTime(start, photo), false);
 });
 
-test('numbered packaging steps repeat 4–7 without restarting the shared timer; results are inline', () => {
-  const flow = flowHarness(); flow.begin();
-  assert.equal(flow.heading(), model.packagingSteps[0].title);
-  flow.click('Tap has run for 3 seconds →');
-  assert.equal(flow.time(), undefined);
-  flow.click('Start the timer →');
-  assert.equal(flow.time(), 300);
-  flow.click('Cuvette is in the holder →');
-  const doPhoto = round => {
-    flow.click('Lid pressed in →');
-    flow.click('Shaken for 3 seconds →');
-    flow.click('Cuvette is back · continue in the app →');
-    const camera = flow.camera(); assert.ok(camera); assert.equal(camera.props.number, round);
-    camera.props.onPhoto({file: new File(['image'], 'photo.jpg'), preview: 'data:image/jpeg;base64,abc', time: flow.now()});
-    flow.render(); flow.camera().props.onConfirm(); flow.render();
-    assert.equal(flow.camera(), undefined);
-  };
-  doPhoto(1); flow.advance(120000);
-  flow.click('Repeat steps 4–7 for PHOTO 2 →');
-  assert.equal(flow.heading(), model.packagingSteps[3].title);
-  assert.equal(flow.time(), 180);
-  doPhoto(2); flow.advance(10000);
-  flow.click('Retake PHOTO 2 →');
-  assert.ok(flow.camera()); assert.equal(flow.time(), 170);
-  flow.camera().props.onPhoto({file: new File(['image'], 'retake.jpg'), preview: 'data:image/jpeg;base64,abc', time: flow.now()});
-  flow.render(); flow.camera().props.onConfirm(); flow.render();
-  flow.click('Complete my self-test →');
-  const ui = flow.render();
-  assert.ok(ui.some(node => node.props.id === 'my-test-results'));
-  assert.ok(ui.some(node => node.props.href === '/veelgestelde-vragen'));
-  assert.ok(ui.some(node => node.type === 'results' && node.props.variant === 'presentation' && node.props.readings === undefined));
-  assert.ok(!ui.some(node => node.type === 'dialog'));
+function confirmPhoto(flow, number, preview = 'data:image/jpeg;base64,abc') {
+ flow.click('PHOTO ' + number);
+ const camera = flow.camera(); assert.ok(camera); assert.equal(camera.props.number, number);
+ camera.props.onPhoto({file: preview ? new File(['image'], 'photo.jpg') : null, preview, time: flow.now()});
+ flow.render(); flow.camera().props.onConfirm(); flow.render(); assert.equal(flow.camera(), undefined);
+}
+
+test('timer unlocks photo 1, confirmation unlocks photo 2, both share one window', () => {
+ const flow=flowHarness();flow.begin();
+ assert.equal(flow.heading(),'Follow your kit.');assert.equal(flow.time(),undefined);
+ let ui=flow.render();assert.equal(ui.find(n=>n.type==='button'&&flow.text(n)==='PHOTO 1').props.disabled,true);
+ assert.ok(!ui.some(n=>n.type==='button'&&flow.text(n)==='PHOTO 2'));
+ flow.click('PHOTO 1');assert.equal(flow.camera(),undefined);
+ flow.click('Start 5-minute timer');assert.equal(flow.time(),300);
+ flow.advance(120000);confirmPhoto(flow,1);assert.equal(flow.time(),180);
+ flow.advance(60000);confirmPhoto(flow,2);assert.equal(flow.time(),120);
+ flow.advance(10000);assert.equal(flow.time(),120);
+ flow.click('Retake PHOTO 2 →');assert.equal(flow.time(),110);
+ flow.camera().props.onPhoto({file:new File(['image'],'retake.jpg'),preview:'data:image/jpeg;base64,new',time:flow.now()});
+ flow.render();flow.camera().props.onConfirm();flow.render();
+ flow.click('Complete my self-test →');ui=flow.render();
+ assert.ok(ui.some(n=>n.props.id==='my-test-results'));
+ assert.ok(ui.some(n=>n.type==='results'&&n.props.variant==='presentation'&&n.props.experience.smell===2));
+ assert.ok(ui.some(n=>n.props.href==='/veelgestelde-vragen'));
 });
 
-test('expired sample closes the camera and requires fresh water starting at step 1', () => {
-  const flow = flowHarness(); flow.begin();
-  for (const action of ['Tap has run for 3 seconds →', 'Start the timer →', 'Cuvette is in the holder →', 'Lid pressed in →', 'Shaken for 3 seconds →', 'Cuvette is back · continue in the app →']) flow.click(action);
-  assert.ok(flow.camera()); flow.advance(300000);
-  assert.equal(flow.camera(), undefined);
-  flow.click('Start again with fresh water →');
-  assert.equal(flow.heading(), model.packagingSteps[0].title);
-  assert.equal(flow.time(), undefined);
+test('an unconfirmed frame does not unlock photo 2; cancelling a retake preserves completed photos',()=>{
+ const flow=flowHarness();flow.begin();flow.click('Start 5-minute timer');flow.click('PHOTO 1');
+ flow.camera().props.onPhoto({file:new File(['image'],'draft.jpg'),preview:'draft',time:flow.now()});
+ let ui=flow.render();assert.ok(!ui.some(n=>n.type==='button'&&flow.text(n)==='PHOTO 2'));
+ flow.camera().props.onClose();flow.render();assert.ok(!flow.render().some(n=>n.props.role==='status'));
+ confirmPhoto(flow,1);confirmPhoto(flow,2);flow.click('Retake PHOTO 1 →');flow.camera().props.onClose();
+ flow.render();flow.click('Complete my self-test →');assert.equal(flow.heading(),'Thank you');
 });
 
+test('confirming a replacement first photo invalidates the second without resetting the timer',()=>{
+ const flow=flowHarness();flow.begin();flow.click('Start 5-minute timer');confirmPhoto(flow,1);confirmPhoto(flow,2);flow.advance(30000);
+ flow.click('Retake PHOTO 1 →');flow.camera().props.onPhoto({file:new File(['new'],'new.jpg'),preview:'new',time:flow.now()});
+ flow.render();flow.camera().props.onConfirm();const ui=flow.render();
+ assert.equal(flow.time(),270);assert.ok(ui.some(n=>n.type==='button'&&flow.text(n)==='PHOTO 2'));
+ assert.ok(!ui.some(n=>n.type==='button'&&flow.text(n)==='Complete my self-test →'));
+});
+
+test('expiry closes an incomplete camera and restart requires a new timer action',()=>{
+ const flow=flowHarness();flow.begin();flow.click('Start 5-minute timer');flow.click('PHOTO 1');flow.advance(300000);
+ assert.equal(flow.camera(),undefined);assert.ok(flow.render().some(n=>n.props.role==='alert'));
+ flow.click('Start again with fresh water →');assert.equal(flow.time(),undefined);assert.equal(flow.heading(),'Follow your kit.');
+ flow.click('PHOTO 1');assert.equal(flow.camera(),undefined);flow.click('Start 5-minute timer');assert.equal(flow.time(),300);
+});
+
+test('a second frame captured in time may be reviewed after expiry; late frames are rejected',()=>{
+ const flow=flowHarness();flow.begin();flow.click('Start 5-minute timer');confirmPhoto(flow,1);flow.advance(299000);flow.click('PHOTO 2');
+ flow.camera().props.onPhoto({file:new File(['image'],'second.jpg'),preview:'valid',time:flow.now()});flow.render();flow.advance(3000);
+ assert.ok(flow.camera());flow.camera().props.onConfirm();flow.render();assert.equal(flow.time(),1);
+ flow.click('Complete my self-test →');assert.equal(flow.heading(),'Thank you');
+ const late=flowHarness();late.begin();late.click('Start 5-minute timer');confirmPhoto(late,1);late.click('PHOTO 2');
+ const camera=late.camera();late.advance(300000);camera.props.onPhoto({file:new File(['image'],'late.jpg'),preview:'late',time:late.now()});late.render();
+ assert.equal(late.camera(),undefined);assert.ok(!late.render().some(n=>n.type==='button'&&late.text(n)==='Complete my self-test →'));
+});
+
+test('a camera skip is explicit and never presented as a completed photograph',()=>{
+ const flow=flowHarness();flow.begin();flow.click('Start 5-minute timer');flow.click('PHOTO 1');
+ const camera=flow.camera(),skipped={file:null,preview:null,time:flow.now()};camera.props.onPhoto(skipped);camera.props.onConfirm(skipped);
+ const ui=flow.render();assert.ok(ui.some(n=>n.props.role==='status'&&flow.text(n)==='PHOTO 1Skipped'));
+ assert.ok(ui.some(n=>n.type==='button'&&flow.text(n)==='PHOTO 2'));
+});
 test('experience requires smell and habits while untasted water can stay unanswered', () => {
  const flow = flowHarness(); flow.begin(false);
  let ui = flow.render();

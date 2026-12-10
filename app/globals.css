@@ -300,7 +300,7 @@ p { max-width: 67ch; }
 .more-links a:is(:hover, [aria-current="page"]) { background: var(--brand-paper); }
 .more-links svg { flex: none; width: 1.05rem; height: 1.05rem; }
 
-.site-header[data-home] + main.frame { width: 100%; }
+.site-header[data-home] ~ main.frame { width: 100%; }
 .start-film-track, .start-scene { background: var(--brand-blue); }
 
 .start-hero {

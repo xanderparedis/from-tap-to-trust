@@ -10,9 +10,10 @@
   display: block;
   position: fixed;
   z-index: 1100;
-  left: calc(50% + (env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)) / 2);
-  translate: -50% 0;
-  bottom: var(--dock-inset);
+  left: calc(.75rem + env(safe-area-inset-left, 0px));
+  right: calc(.75rem + env(safe-area-inset-right, 0px));
+  margin-inline: auto;
+  bottom: calc(var(--dock-inset) + var(--dock-viewport-bottom, 0px));
   width: var(--dock-cluster-width);
 }
 .dock-tabs {
