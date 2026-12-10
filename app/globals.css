@@ -712,26 +712,6 @@ input::placeholder { color: var(--brand-blue); opacity: .76; }
   pointer-events: none;
 }
 .map-key span { width: .7rem; height: .8rem; background: var(--brand-blue); mask: url("/brand/water-symbol.svg") center / contain no-repeat; }
-.map-canvas.leaflet-container { font-family: var(--brand-body); background: var(--brand-paper); color: var(--brand-blue); border-radius: 0; }
-.map-canvas .leaflet-tile-pane { filter: saturate(.3) contrast(.88) brightness(1.07); }
-.fountain-pin { background: none; border: none; }
-.fountain-pin-body {
-  display: block; width: 30px; height: 36px;
-  border-radius: 52% 48% 49% 51% / 43% 44% 56% 57%;
-  background: var(--brand-blue); border: 3px solid var(--surface);
-  box-shadow: 0 2px 8px #144bba40;
-}
-.fountain-pin-body::after {
-  content: ""; display: block; width: 12px; height: 14px; margin: 7px auto 0;
-  background: var(--surface); mask: url("/brand/water-symbol.svg") center / contain no-repeat;
-}
-.fountain-pin:is(:hover, :focus-visible) .fountain-pin-body { background: var(--brand-accent); }
-.map-canvas .leaflet-popup-content-wrapper { border-radius: 1rem; color: var(--brand-blue); box-shadow: var(--app-shadow); }
-.map-canvas .leaflet-popup-tip { box-shadow: var(--app-shadow); }
-.map-canvas .fountain-popup p { margin: .3rem 0 .5rem; }
-.map-canvas .fountain-popup a { color: var(--brand-blue); font-weight: 700; text-decoration: underline; }
-.map-canvas .leaflet-bar { border: 1px solid var(--surface-border); border-radius: .7rem; overflow: hidden; }
-.map-canvas .leaflet-bar a { background: var(--surface); color: var(--brand-blue); }
 .selected-fountain { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; margin-top: .75rem; }
 .selected-fountain h3 { font-size: 1.3rem; }
 .selected-fountain p { margin-top: .25rem; }

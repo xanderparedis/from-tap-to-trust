@@ -4,7 +4,8 @@ import { Intro } from "../_components/content";
 import { WaterMap } from "./water-map";
 import { RefillRequest } from "./refill-request";
 import { NextSteps } from "../_components/next-steps";
-import "leaflet/dist/leaflet.css";
+import "maplibre-gl/dist/maplibre-gl.css";
+import "./water-map.css";
 import "./refill-request.css";
 
 export const metadata: Metadata = { title: "Refill map" };
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: "Refill map" };
 export default function MapPage() {
   return (
     <>
-      <Intro section="Refill map" title="Find your next refill.">
+      <Intro title="Find your next refill.">
         <p>{"Search Antwerp by street, neighbourhood or postcode."}</p>
       </Intro>
       <Suspense fallback={<p className="panel" role="status">{"Loading map…"}</p>}>

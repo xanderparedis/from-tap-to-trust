@@ -1,0 +1,13 @@
+.map-frame { border: 1px solid var(--surface-border); border-radius: 1.4rem; }
+.map-canvas.maplibregl-map { font-family: var(--brand-heading); color: var(--brand-blue); background: var(--brand-paper); border-radius: 0; }
+.map-status { position: absolute; z-index: 1; inset: 45% 1.2rem auto; padding: 1rem; text-align: center; background: var(--surface); border-radius: 1rem; font-size: .9rem; }
+.map-canvas .maplibregl-ctrl-group { border-radius: 1rem; overflow: hidden; box-shadow: var(--app-shadow); border: 1px solid var(--surface-border); }
+.map-canvas .maplibregl-ctrl-group button { width: 44px; height: 44px; background: var(--surface); }
+.map-canvas .maplibregl-ctrl-icon { filter: invert(24%) sepia(77%) saturate(2653%) hue-rotate(215deg); }
+.map-canvas .maplibregl-ctrl-attrib { color: var(--brand-blue); background: var(--surface); border-radius: .6rem 0 0 0; font-size: 10px; }
+.map-canvas .maplibregl-popup-content { padding: 1rem 1.2rem; border-radius: 1.2rem; box-shadow: var(--app-shadow); color: var(--brand-blue); font: 400 .8rem/1.5 var(--brand-heading); }
+.map-canvas .maplibregl-popup-close-button { width: 32px; height: 32px; border-radius: 50%; font-size: 1.3rem; }
+.fountain-popup strong { display: block; padding-right: 1rem; font-size: 1rem; }
+.fountain-popup p { margin-block: .4rem; }
+.fountain-popup a { text-decoration: underline; text-underline-offset: .15em; font-weight: 700; }
+.map-canvas :is(button,a):focus-visible { outline: 3px solid var(--brand-accent); outline-offset: -3px; }
