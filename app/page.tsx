@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { AppIcon } from "./_components/app-icon";
 import { NewsletterCarousel } from "./_components/newsletter-carousel";
 import { MascotSlot } from "./_components/mascot-slot";
@@ -30,13 +29,6 @@ export default function Home() {
           </div>
         </section>
       </div>
-
-      <section id="zelftest" className="home-band home-selftest" aria-labelledby="home-selftest-title">
-        <div className="home-selftest-grid" data-enter>
-          <div className="home-selftest-copy"><p className="section-label">START WITH YOUR TAP</p><h2 id="home-selftest-title">A little curiosity.<br/>A closer look.</h2><p>Use your kit to explore chlorine in your tap water.</p><ol className="home-test-steps"><li><span>01</span>Assess untreated water</li><li><span>02</span>Prepare the kit and take two photos</li><li><span>03</span>Review your self-test</li></ol><div className="actions"><Link className="button" href="/testresultaten/start">Start my self-test <AppIcon name="arrow" /></Link><Link className="text-link" href="/testresultaten#lood">Looking into lead pipes? ↗</Link></div><p className="home-small">Take both photos within five minutes of sampling.</p></div>
-          <figure className="home-kit"><span className="home-status">YOUR SELF-TEST</span><Image src="/brand/testkit.webp" alt="Blue test kit packaging concept with original project branding" width={880} height={735} sizes="(max-width: 700px) 100vw, 45vw"/><figcaption><strong>Your self-test kit.</strong></figcaption></figure>
-        </div>
-      </section>
 
       <section id="citizen-science" className="home-band home-story home-science" aria-labelledby="home-mission-title">
         <span id="ontdek" className="home-anchor" />

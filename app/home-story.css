@@ -73,7 +73,7 @@
 .home-news.newsletter { max-width: none; margin: 0 auto; }
 .home-news .newsletter-header { padding: 0 0 2rem; }
 .home-hero-actions { display: flex; flex-direction: column; align-items: start; gap: .9rem; margin-top: 1.6rem; }
-.home-hero-actions svg, .home-selftest .button svg { width: 1.15rem; height: 1.15rem; flex: none; }
+.home-hero-actions svg { width: 1.15rem; height: 1.15rem; flex: none; }
 .home-hero-actions .button.start-button {
   --button-fill: var(--brand-accent);
   --button-edge: var(--brand-accent);
@@ -86,23 +86,6 @@
 }
 .home-hero-actions .button.start-button:hover { --button-fill: #c94705; --button-edge: #c94705; }
 .home-hero-link { color: inherit; text-decoration: underline; text-underline-offset: .25em; font: 700 .8rem/1.5 var(--brand-heading); }
-.home-selftest { --home-band-colour: #fff; min-height: 0; }
-.home-selftest-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
-.home-selftest h2 { font-size: clamp(2.2rem, 4.5vw, 4rem); margin-block: .8rem 1.4rem; letter-spacing: -.045em; }
-.home-selftest-copy > p { line-height: 1.65; }
-.home-test-steps { display: grid; gap: .7rem; margin-block: 1.6rem 2rem; }
-.home-test-steps li { display: flex; gap: .8rem; align-items: center; font-size: .9rem; }
-.home-test-steps li > span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--brand-paper); font: 700 .7rem/1 var(--brand-heading); flex: none; }
-.home-selftest .actions { align-items: center; }
-.home-selftest .home-small { margin-top: 1.3rem; font-size: .8rem; max-width: 48ch; }
-.home-kit { position: relative; margin: 0; border-radius: 2rem; overflow: hidden; background: var(--brand-paper); border: 1px solid var(--surface-border); }
-.home-kit > .home-status { position: absolute; z-index: 1; top: 1.2rem; left: 1.2rem; }
-.home-kit > img { display: block; width: 100%; height: auto; padding: 2.5rem 1rem .5rem; mix-blend-mode: multiply; }
-.home-kit figcaption { display: flex; align-items: center; gap: 1rem; margin: 1rem; padding: 1rem; border-radius: 1rem; background: var(--surface); }
-.home-kit figcaption > svg { width: 1.8rem; height: 1.8rem; flex: none; }
-.home-kit figcaption div { display: grid; gap: .3rem; }
-.home-kit figcaption strong { font: 700 1rem/1.25 var(--brand-heading); }
-.home-kit figcaption span { font-size: .75rem; }
 .home-status { display: inline-flex; align-items: center; width: fit-content; border: 1px solid var(--brand-blue); background: var(--brand-blue); color: var(--brand-paper); border-radius: 2rem; padding: .5rem .75rem; font: 700 .65rem/1.4 var(--brand-heading); letter-spacing: .06em; }
 .home-status-outline { background: transparent; color: var(--brand-blue); }
 .home-science { --home-band-colour: var(--brand-soft-blue); min-height: 0; gap: 2.5rem; }
@@ -128,8 +111,6 @@
     .site-header[data-home][data-hero-top] .site-topbar { background: linear-gradient(#08276199, transparent); }
     .site-header[data-home][data-hero-top] .site-nav-group > a, .site-header[data-home][data-hero-top] .site-nav-group > button { color: var(--brand-paper); }
   }
-  .home-kit { transition: box-shadow .25s ease; }
-  .home-kit:hover { box-shadow: 0 1.5rem 3rem #144bba18; }
   .home-participation .text-link svg { transition: transform .2s ease; }
   .home-participation .text-link:hover svg { transform: translateX(4px); }
 }
@@ -138,10 +119,8 @@
   .home-mission, .home-why-inner { grid-template-columns: 1fr; }
   .home-actions .start-tile { min-height: 0; }
   .home-why-inner > p { max-width: 36ch; }
-  .home-selftest-grid, .home-participation, .home-science .home-mission { grid-template-columns: 1fr; }
-  .home-selftest { padding-block: 2.5rem; }
+  .home-participation, .home-science .home-mission { grid-template-columns: 1fr; }
   .home-science { gap: 1.7rem; }
-  .home-kit { border-radius: 1.4rem; }
 }
 
 @media (max-width:43rem) {
@@ -151,9 +130,6 @@
   .home-actions .start-tile h3 { font-size: 1.25rem; line-height: 1.15; }
   .home-actions .start-tile p { font-size: .85rem; line-height: 1.5; }
   .home-actions .start-tile > .tile-action { grid-column: 2; grid-row: 2; font-size: .8rem; }
-  .home-selftest h2 { margin-bottom: 1rem; }
-  .home-test-steps { margin-block: 1.2rem 1.4rem; }
-  .home-selftest-grid { gap: 1.5rem; }
   .home-participation h3 { margin-top: .9rem; }
   .home-participation article { padding: 1.2rem; }
 }
