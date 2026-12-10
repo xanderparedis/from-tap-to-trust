@@ -75,25 +75,24 @@ export function PhotoCapture({ active, number, photo, onPhoto, header, onClose, 
       <video ref={video} playsInline muted aria-label={"Live preview for PHOTO " + number} />
       {reviewing && photo?.preview && <div className="capture-still"><Image src={photo.preview} alt={"Captured PHOTO " + number} fill unoptimized /></div>}
       {status === "live" && !reviewing && <div className="capture-guide">
-        <p>Hold your phone directly above the packaging.</p>
         <svg className="capture-template" viewBox="0 0 240 460" role="img" aria-label="Align the square cuvette opening above the QR code">
           <rect className="template-outline" x="36" y="8" width="168" height="168" rx="20"/>
-          <path className="template-corners" d="M36 58V28Q36 8 56 8H86 M154 8H184Q204 8 204 28V58 M36 126V156Q36 176 56 176H86 M154 176H184Q204 176 204 156V126"/>
-          <text x="120" y="205">Cuvette opening</text>
           <rect className="template-outline" x="24" y="230" width="192" height="192" rx="12"/>
-          <path className="template-corners" d="M24 280V242Q24 230 36 230H74 M166 230H204Q216 230 216 242V280 M24 372V410Q24 422 36 422H74 M166 422H204Q216 422 216 410V372"/>
-          <text x="120" y="452">QR code</text>
-        </svg><p>Keep both inside the guides and in focus.</p>
+          <g className="template-qr-sketch" aria-hidden="true">
+            <path className="template-qr-finders" d="M45 251h42v42H45z M153 251h42v42h-42z M45 359h42v42H45z"/>
+            <path d="M57 263h18v18H57z M165 263h18v18h-18z M57 371h18v18H57z M105 251h12v24h-12z M123 269h12v24h-12z M99 305h24v12H99z M45 311h12v24H45z M63 323h24v12H63z M99 335h12v30H99z M123 329h18v12h-18z M153 305h12v24h-12z M177 311h18v12h-18z M165 341h30v12h-30z M123 359h12v18h-12z M147 365h18v12h-18z M177 371h18v30h-18z M105 389h30v12h-30z M147 389h12v12h-12z"/>
+          </g>
+        </svg>
       </div>}
       {status !== "live" && !reviewing && <div className="camera-message" role="status">
         <svg className="camera-message-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 10h6l2-4h8l2 4h6v17H4Z"/><circle cx="16" cy="18" r="6"/></svg><strong>{status === "opening" ? "Opening your camera…" : "Camera access needed"}</strong>
-        <p>{status === "opening" ? "Keep your cuvette and QR code ready." : "Allow camera access in your browser settings, then try again."}</p>
+        {status === "error" && <p>Allow camera access in your browser settings, then try again.</p>}
         {status === "error" && <button className="button" onClick={() => { setStatus("opening"); setRetry(value => value + 1); }}>Try camera again</button>}
       </div>}
     </div>
     <footer className="camera-controls">
-      <p className="capture-hint" role="status">{captureError || (reviewing ? "Check that the cuvette and QR code are both sharp." : "PHOTO " + number + " / 2 · " + (number === 1 ? "DPD1" : "DPD3"))}</p>
-      <div className="capture-actions">{reviewing ? <><button className="text-link" onClick={() => { setReview(null); onPhoto(null); }}>Retake PHOTO {number}</button><button className="button" onClick={() => photo && onConfirm(photo)}>Use PHOTO {number} →</button></> : <><button className="text-link camera-back" onClick={onClose}>← Back</button><button className="shutter-button" disabled={status !== "live" || processing} onClick={capture} aria-label={"Take PHOTO " + number}><span /></button><span className="camera-action-label">{processing ? "Capturing…" : "Take photo"}</span></>}</div>
+      {captureError && <p className="capture-hint" role="alert">{captureError}</p>}
+      <div className="capture-actions">{reviewing ? <><button className="text-link" onClick={() => { setReview(null); onPhoto(null); }}>Retake PHOTO {number}</button><button className="button" onClick={() => photo && onConfirm(photo)}>Use PHOTO {number} →</button></> : <><button className="text-link camera-back" onClick={onClose}>← Back</button><button className="shutter-button" disabled={status !== "live" || processing} onClick={capture} aria-label={processing ? "Capturing…" : "Take PHOTO " + number}><span /></button><span className="camera-action-label" aria-hidden="true" /></>}</div>
       {status === "error" && <button className="text-link camera-demo" onClick={() => { const skipped = { file: null, preview: null, time: Date.now() }; onPhoto(skipped); onConfirm(skipped); }}>Continue without a photo</button>}
       {reviewing && <button className="text-link camera-back" onClick={onClose}>← Back to instructions</button>}
     </footer>

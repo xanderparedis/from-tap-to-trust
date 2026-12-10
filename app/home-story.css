@@ -84,7 +84,7 @@
   font-size: 1.125rem;
   color: var(--surface);
 }
-.home-hero-actions .button.start-button:hover { --button-fill: #c94705; --button-edge: #c94705; }
+.home-hero-actions .button.start-button:hover { --button-fill: var(--brand-accent); --button-edge: var(--brand-accent); }
 .home-hero-link { color: inherit; text-decoration: underline; text-underline-offset: .25em; font: 700 .8rem/1.5 var(--brand-heading); }
 .home-status { display: inline-flex; align-items: center; width: fit-content; border: 1px solid var(--brand-blue); background: var(--brand-blue); color: var(--brand-paper); border-radius: 2rem; padding: .5rem .75rem; font: 700 .65rem/1.4 var(--brand-heading); letter-spacing: .06em; }
 .home-status-outline { background: transparent; color: var(--brand-blue); }

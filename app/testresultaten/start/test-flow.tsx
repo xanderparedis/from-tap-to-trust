@@ -51,7 +51,7 @@ function StepProgress({ current }: { current: number }) {
 function CompactTimer({ seconds }: { seconds: number }) {
   return <div className="flow-timer" role="timer" data-urgent={seconds <= 60} aria-label={Math.floor(seconds / 60) + " minutes " + seconds % 60 + " seconds remaining for both photos"}>
     <svg className="packaging-clock" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="1.3"/><path d={timerWedge(seconds)} fill="currentColor"/></svg>
-    <span><strong>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</strong><small>both photos</small></span>
+    <span><strong>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}</strong></span>
   </div>;
 }
 function BeforeStartArtwork() {
@@ -151,7 +151,7 @@ export function TestFlow() {
       <Caution text="Complete both photos within five minutes. Work in even light and never drink water mixed with reagents."/>
       <StepInfo step={2}/>
     </div>}
-    {cameraVisible && <PhotoCapture active number={round} photo={draft} onPhoto={acceptPhoto} onClose={() => { setCameraOpen(false); setDraft(null); shouldFocus.current = true; }} onConfirm={finishPhoto} header={<><p className="camera-photo-label">PHOTO {round} / 2 · {round === 1 ? "DPD1" : "DPD3"}</p><CompactTimer seconds={seconds}/></>}/>}
+    {cameraVisible && <PhotoCapture active number={round} photo={draft} onPhoto={acceptPhoto} onClose={() => { setCameraOpen(false); setDraft(null); shouldFocus.current = true; }} onConfirm={finishPhoto} header={<><p className="camera-photo-label">PHOTO {round} / 2</p><CompactTimer seconds={seconds}/></>}/>}
     {step === 10 && <>
       <div className="flow-thanks"><h2>Thank you for your participation.</h2><p><strong>Your self-test is complete!</strong><br/>Your photos and answers are ready to review.</p><p className="thanks-extra">View all extra information below.</p><p className="results-scroll-cue">Scroll to view my results <span aria-hidden="true">↓</span></p></div>
       <section id="my-test-results" className="test-results-panel" aria-labelledby="my-results-title"><WaterSurface/>
