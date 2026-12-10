@@ -361,7 +361,7 @@ body:has(.chlorine-flow) .desktop-drawer { color: var(--brand-blue); }
   gap: clamp(2rem, 5vw, 4rem);
   margin-block: 0 2rem;
 }
-body:has(.flow-preparation) { background: var(--brand-soft-blue); }
+body:has(.flow-preparation) { background: var(--brand-paper); }
 .flow-preparation > .flow-content {
   min-width: 0;
   padding: clamp(1.2rem, 3vw, 2rem);
