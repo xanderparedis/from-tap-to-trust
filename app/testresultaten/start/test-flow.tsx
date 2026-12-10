@@ -97,7 +97,6 @@ export function TestFlow() {
   const instruction = packageStep ? packagingSteps[packageStep - 1] : null;
   const title = step === 0 ? "Your kit" : step === 1 ? "Your experience" : step === 2 ? "Get ready" : step === 10 ? "Thank you" : instruction!.title;
   return <section className={"chlorine-flow flow-stage-" + step}>
-    <header className="flow-top"><span className="flow-account-label">Your self-test</span></header>
     <div className={step < 3 ? "flow-preparation" : "flow-test"}>
     {step < 3 && <BeforeStartArtwork/>}
     <div className="flow-content">

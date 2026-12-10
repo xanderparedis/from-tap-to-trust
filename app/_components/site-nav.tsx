@@ -48,6 +48,7 @@ type Menu = (typeof panels)[number]["label"];
 
 export function SiteNav() {
   const pathname = usePathname();
+  const selfTest = pathname === "/testresultaten/start";
   const [openFor, setOpenFor] = useState<{ pathname: string; menu: Menu; pinned: boolean } | null>(null);
   const desktopToggles = useRef<Partial<Record<Menu, HTMLButtonElement | null>>>({});
   const desktopPanel = useRef<HTMLDivElement>(null);
@@ -181,15 +182,18 @@ export function SiteNav() {
   }
 
   return (
-    <header ref={header} className="site-header" data-home={pathname === "/" || undefined} data-menu-pinned={Boolean(panel && open?.pinned) || undefined}>
+    <header ref={header} className="site-header" data-home={pathname === "/" || undefined} data-self-test={selfTest || undefined} data-menu-pinned={Boolean(panel && open?.pinned) || undefined}>
       <div className="site-topbar">
         <div className="frame header-inner">
+          <div className="header-identity">
           <Link href="/" className="site-brand" onClick={() => setOpenFor(null)}>
             <Image src="/brand/logo.svg" alt="" width={758} height={512} className="site-logo" unoptimized />
             <span className="brand-wordmark">
               <strong>Trust</strong> your <strong>tap</strong><span className="brand-period" aria-hidden="true" />
             </span>
           </Link>
+          {selfTest && <span className="header-self-test"><Image src="/brand/water-symbol.svg" alt="" width={28} height={28} unoptimized /><span>Your self-test</span></span>}
+          </div>
           <nav className="site-nav" aria-label={"Main navigation"}
             onPointerLeave={(event) => {
               if (event.pointerType === "mouse" && !open?.pinned &&
