@@ -60,11 +60,6 @@ export function SiteNav() {
     (href === "/ontdek" && ["/mijn-water", "/veelgestelde-vragen", "/testresultaten", "/grandmothers-tips"].some(
       (route) => pathname === route || pathname.startsWith(route + "/"),
     ));
-  const activeDock = primary.findIndex(([href]) => isActive(href));
-  const notchX = activeDock < 0 ? 250 : activeDock * 100 + 50;
-  const notchY = activeDock < 0 ? 22 : 62;
-  const leftCorner = activeDock === 0 ? 4 : 18;
-  const dockShape = `M${leftCorner} 22 H${notchX - 45} C${notchX - 33} 22 ${notchX - 34} ${notchY} ${notchX} ${notchY} C${notchX + 34} ${notchY} ${notchX + 33} 22 ${notchX + 45} 22 H582 Q600 22 600 40 V82 Q600 100 582 100 H18 Q0 100 0 82 V${22 + leftCorner} Q0 22 ${leftCorner} 22Z`;
 
   function toggleMenu(menu: Menu) {
     setOpenFor(open?.menu === menu && open.pinned ? null : { pathname, menu, pinned: true });
@@ -251,10 +246,9 @@ export function SiteNav() {
       )}
       <div className="app-dock">
         <nav className="dock-tabs" aria-label={"App navigation"}>
-          <svg className="dock-surface" viewBox="0 0 600 100" preserveAspectRatio="none" aria-hidden="true"><path d={dockShape}/></svg>
           {primary.map(([href, label, icon]) => (
             <Link className="dock-item" key={href} href={href}
-              aria-current={pathname === href ? "page" : undefined} aria-label={label} data-active={isActive(href) || undefined}
+              aria-current={pathname === href ? "page" : undefined} aria-label={label} title={label} data-active={isActive(href) || undefined}
               onClick={() => setOpenFor(null)}>
               <span className="dock-icon"><AppIcon name={icon} /></span>
               <span className="dock-label">{href === "/account" ? "Account" : label}</span>

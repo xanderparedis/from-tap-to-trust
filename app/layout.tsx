@@ -6,6 +6,7 @@ import { FooterWave } from "./_components/footer-wave";
 import { MascotHelper } from "./_components/mascot-helper";
 import "./globals.css";
 import "./_components/mascot-helper.css";
+import "./_components/app-dock.css";
 import { start } from "../inhoud.json";
 
 export const metadata: Metadata = {
