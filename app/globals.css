@@ -158,7 +158,8 @@ p { max-width: 67ch; }
 .header-identity { grid-area: 1 / 1; justify-self: center; display: flex; align-items: center; gap: .7rem; position: relative; z-index: 1101; }
 .header-self-test { display: flex; align-items: center; gap: .7rem; white-space: nowrap; font: 700 clamp(.65rem, 1.1vw, .85rem)/1.2 var(--brand-heading); }
 .header-self-test img { width: 1.4rem; height: 1.4rem; filter: brightness(0) invert(1); }
-.site-header[data-self-test] .site-brand { font-size: clamp(.85rem, 1.65vw, 1.3rem); }
+.site-header[data-self-test] .header-identity { font-size: clamp(.95rem, 1.6vw, 1.2rem); }
+.site-header[data-self-test] :is(.site-brand, .header-self-test, .brand-wordmark strong) { font-size: inherit; font-weight: 700; }
 .site-header[data-self-test] .site-logo { display: none; }
 .site-header[data-self-test] .site-topbar { background: var(--brand-blue); color: var(--brand-paper); box-shadow: none; }
 .brand-wordmark { white-space: nowrap; }

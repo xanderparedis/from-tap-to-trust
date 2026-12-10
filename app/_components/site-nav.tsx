@@ -189,7 +189,7 @@ export function SiteNav() {
           <Link href="/" className="site-brand" onClick={() => setOpenFor(null)}>
             <Image src="/brand/logo.svg" alt="" width={758} height={512} className="site-logo" unoptimized />
             <span className="brand-wordmark">
-              <strong>Trust</strong> your <strong>tap</strong><span className="brand-period" aria-hidden="true" />
+              <strong>Trust</strong> your <strong>tap</strong>{!selfTest && <span className="brand-period" aria-hidden="true" />}
             </span>
           </Link>
           {selfTest && <span className="header-self-test"><Image src="/brand/water-symbol.svg" alt="" width={28} height={28} unoptimized /><span>Your self-test</span></span>}

@@ -120,14 +120,19 @@ test('expired sample closes the camera and requires fresh water starting at step
   assert.equal(flow.time(), undefined);
 });
 
-test('all three experience questions are visible and required before preparation', () => {
+test('experience requires smell and habits while untasted water can stay unanswered', () => {
  const flow = flowHarness(); flow.begin(false);
  let ui = flow.render();
  assert.equal(ui.filter(node => node.type?.name === 'ExperienceSlider').length, 3);
  assert.equal(ui.find(node => node.type === 'button' && flow.text(node) === 'Continue to Get ready →').props.disabled, true);
  flow.click('Continue to Get ready →'); assert.equal(flow.heading(), 'Your experience');
- for (const node of ui.filter(node => node.type?.name === 'ExperienceSlider')) node.props.onChange(2);
+ const questions = ui.filter(node => node.type?.name === 'ExperienceSlider');
+ questions[1].props.onChange(2);
  ui = flow.render();
+ assert.equal(ui.find(node => node.type === 'button' && flow.text(node) === 'Continue to Get ready →').props.disabled, true);
+ questions[2].props.onChange(2);
+ ui = flow.render();
+ assert.equal(ui.find(node => node.type?.name === 'ExperienceSlider').props.value, null);
  assert.equal(ui.find(node => node.type === 'button' && flow.text(node) === 'Continue to Get ready →').props.disabled, false);
  flow.click('Continue to Get ready →'); assert.equal(flow.heading(), 'Get ready');
 });
