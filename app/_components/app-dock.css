@@ -47,8 +47,8 @@
 .dock-label { display: none; white-space: nowrap; }
 .dock-item[data-active] {
   flex-grow: 1.9;
-  background: var(--brand-accent);
-  color: #071b40;
+  background: var(--brand-paper);
+  color: var(--brand-blue);
 }
 .dock-item[data-active] .dock-label { display: inline; }
 .dock-item:focus-visible, .dock-assistant-slot .mascot-helper-launcher:focus-visible {
@@ -71,7 +71,8 @@
   box-shadow: none;
   color: var(--brand-paper);
 }
-.dock-assistant-slot .mascot-helper-launcher[aria-expanded="true"] { background: #edf2fd30; }
+.dock-assistant-slot .mascot-helper-launcher[aria-expanded="true"] { background: var(--brand-paper); }
+.dock-assistant-slot .mascot-helper-launcher[aria-expanded="true"] .mascot-helper-symbol { filter: none; }
 .dock-assistant-slot .mascot-helper-symbol { width: 1.65rem; height: 1.65rem; }
 .dock-assistant-label { display: none; }
 .mascot-helper {

@@ -41,7 +41,7 @@ function StepProgress({ current, setup = false, complete = false }: { current: n
   const labels = setup ? ["Your kit", "Your experience", "Get ready"] : packagingSteps.map(item => item.title);
   return <ol className={"flow-stepper" + (setup ? " flow-stepper-setup" : "")} aria-label={setup ? "Before we start progress" : "Steps on your packaging"}>
     {labels.map((label, index) => <li key={label} aria-current={current === index + 1 && !complete ? "step" : undefined} data-done={complete || index + 1 < current}>
-      <span className="step-dot" aria-hidden="true">{index + 1}</span><span className={setup ? "step-name" : "sr-only"}>{label}</span>
+      <span className="step-dot" aria-hidden="true">{index + 1}</span><span className="sr-only">{label}</span>
     </li>)}
   </ol>;
 }
@@ -52,7 +52,7 @@ function CompactTimer({ seconds }: { seconds: number }) {
   </div>;
 }
 function BeforeStartArtwork() {
-  return <div className="before-start-art" aria-hidden="true"><svg viewBox="0 0 400 85" preserveAspectRatio="none"><path d="M0 0H400V40Q300 18 200 40T0 40Z"/></svg><div><span>WE START <b>BEFORE</b> WE START BEFORE</span><span>START BEFORE <b>WE</b> START BEFORE WE</span><span>BEFORE WE <b>START</b> BEFORE WE START</span></div></div>;
+  return <div className="before-start-art" aria-hidden="true"><svg viewBox="0 0 400 85" preserveAspectRatio="none"><path d="M0 0H400V24Q360 70 284 40T150 49T0 26Z"/></svg><div><span>WE START <b>BEFORE</b> WE START BEFORE</span><span>START BEFORE <b>WE</b> START BEFORE WE</span><span>BEFORE WE <b>START</b> BEFORE WE START</span></div></div>;
 }
 export function TestFlow() {
   const [step, setStep] = useState(0);
@@ -97,11 +97,13 @@ export function TestFlow() {
   const instruction = packageStep ? packagingSteps[packageStep - 1] : null;
   const title = step === 0 ? "Your kit" : step === 1 ? "Your experience" : step === 2 ? "Get ready" : step === 10 ? "Thank you" : instruction!.title;
   return <section className={"chlorine-flow flow-stage-" + step}>
-    {step === 1 && <BeforeStartArtwork/>}
-    <header className="flow-top"><Link className="text-link" href="/testresultaten">← Tests</Link><span className="flow-account-label">YOUR SELF-TEST</span></header>
+    <header className="flow-top"><span className="flow-account-label">Your self-test</span></header>
+    <div className={step < 3 ? "flow-preparation" : "flow-test"}>
+    {step < 3 && <BeforeStartArtwork/>}
+    <div className="flow-content">
     <div className="flow-progress-row"><StepProgress current={step < 3 ? step + 1 : packageStep} setup={step < 3} complete={step === 10}/>{started > 0 && step !== 10 && <CompactTimer seconds={seconds}/>}</div>
     <div className={step === 10 ? "sr-only" : "flow-heading"}>
-      <p className="section-label">{step === 10 ? "SELF-TEST COMPLETE" : step < 3 ? "BEFORE WE START" : "ON YOUR PACKAGING · STEP " + packageStep + " OF 7"}{packageStep >= 4 ? " · PHOTO " + round + " OF 2" : ""}</p>
+      {step >= 3 && <p className="section-label">{step === 10 ? "SELF-TEST COMPLETE" : "ON YOUR PACKAGING · STEP " + packageStep + " OF 7"}{packageStep >= 4 ? " · PHOTO " + round + " OF 2" : ""}</p>}
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
     </div>
     {step === 0 && <div className="flow-simple"><label className="field">Kit code<input value={kit} onChange={event => setKit(event.target.value)} maxLength={80} placeholder="TTT-001" autoComplete="off" required /></label>
@@ -159,5 +161,7 @@ export function TestFlow() {
       else if (step <= 5 && started) restart();
       else go(step - 1);
     }}>{step <= 5 && started ? "← Collect a fresh sample" : "← Previous step"}</button>}
+    </div>
+    </div>
   </section>;
 }
