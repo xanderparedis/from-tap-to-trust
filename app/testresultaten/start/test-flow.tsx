@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { PhotoCapture, type Capture } from "./photo-capture";
 import { secondsRemaining, captureInTime, timerWedge } from "./test-flow-model";
 import { WaterSurface } from "../../_components/water-surface";
+import { ResultsNextSteps } from "../../_components/results-next-steps";
 import { ChlorineResult } from "../../_components/chlorine-result";
 import { SimpleWaterMascot } from "../../_components/simple-water-mascot";
 import { strengthLabels, impactLabels } from "../../_data/chlorine-explanation";
@@ -121,8 +122,8 @@ export function TestFlow() {
       <div className="test-consent"><label><input type="checkbox" checked={anonymousUseConsent} onChange={event=>setAnonymousUseConsent(event.target.checked)} required aria-describedby="anonymous-use-details anonymous-use-required"/><span>Yes, I agree that my test answers and results may be used anonymously to improve the project and inform next steps.</span></label><p id="anonymous-use-details">Account details and photos are not included in this choice. No data is submitted for research in the current flow. Your choice stays in this open test and is not saved. <Link href="/privacy#research" target="_blank" rel="noreferrer">Read about data and participation ↗</Link></p><p id="anonymous-use-required">Tick yes to continue with the test.</p></div>
       <button className="button" disabled={!anonymousUseConsent||!/^[a-zA-Z0-9_-]{3,80}$/.test(kit)} onClick={() => go(1)}>Start with my experience →</button><StepInfo step={0}/></div>}
     {step === 1 && <div className="experience-space"><div className="experience-content">
-      <p className="experience-instruction"><strong>Take a fresh glass of plain tap water.</strong><span>Answer before preparing the kit or adding DPD.</span></p>
-      <Caution text="Do not taste unusual water or water mixed with reagents."/>
+      <p className="experience-instruction"><strong>Take a fresh glass of plain tap water.</strong></p>
+      <Caution text="Answer before preparing the kit or adding DPD. Do not taste unusual water or water mixed with reagents."/>
       <div className="experience-questions">
         <ExperienceSlider label="How strong is the chlorine taste?" description="Rate the chlorine taste in your untreated tap water. Leave this unanswered if you did not taste it." value={taste} onChange={setTaste}/>
         <ExperienceSlider label="How strong is the chlorine smell?" description="Rate the chlorine smell in your untreated tap water." value={smell} onChange={setSmell}/>
@@ -153,12 +154,12 @@ export function TestFlow() {
     </div>}
     {cameraVisible && <PhotoCapture active number={round} photo={draft} onPhoto={acceptPhoto} onClose={() => { setCameraOpen(false); setDraft(null); shouldFocus.current = true; }} onConfirm={finishPhoto} header={<><p className="camera-photo-label">PHOTO {round} / 2</p><CompactTimer seconds={seconds}/></>}/>}
     {step === 10 && <>
-      <div className="flow-thanks"><h2>Thank you for your participation.</h2><p><strong>Your self-test is complete!</strong><br/>Your photos and answers are ready to review.</p><p className="thanks-extra">View all extra information below.</p><p className="results-scroll-cue">Scroll to view my results <span aria-hidden="true">↓</span></p></div>
+      <div className="flow-thanks"><h2>Thank you for your participation.</h2><p><strong>Your self-test is complete!</strong></p><p className="results-scroll-cue">Scroll to view my results <span aria-hidden="true">↓</span></p></div>
       <section id="my-test-results" className="test-results-panel" aria-labelledby="my-results-title"><WaterSurface/>
-        <nav className="test-completion-nav" aria-label="After your test"><a href="#my-results-title">Results</a><Link href="/#citizen-science">Your contribution</Link><Link href="/grandmothers-tips">Grandmother’s tips</Link><Link href="/testresultaten#lood">Lead test</Link><Link href="/veelgestelde-vragen">FAQ</Link></nav>
-        <div className="inline-result-sheet"><p className="flow-account-label">YOUR WATER</p><h2 id="my-results-title">Your results.</h2><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file ? "captured" : "not provided"} · PHOTO 2: {second?.file ? "captured" : "not provided"}</p>
+        <div className="inline-result-sheet"><h2 id="my-results-title">Your results.</h2><p className="result-kit">Kit {kit} · PHOTO 1: {first?.file ? "captured" : "not provided"} · PHOTO 2: {second?.file ? "captured" : "not provided"}</p>
           <ChlorineResult variant="presentation" experience={{taste,smell,impact:impact===null?null:Math.round(impact)}}/>
-          <div className="actions"><Link className="button" href="/grandmothers-tips">Grandmother’s tips →</Link><button className="text-link" onClick={() => go(1)}>Back to my experience</button></div>
+          <ResultsNextSteps/>
+          <div className="actions"><button className="text-link" onClick={() => go(1)}>Back to my experience</button></div>
         </div>
       </section>
     </>}

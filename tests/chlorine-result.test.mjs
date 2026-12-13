@@ -43,7 +43,7 @@ test('school-project presentation shows all three values without status badges',
 test('supplied values are displayed without recomputing or rounding measurements',()=>{
  const readings={free:.1234567,total:.25,combined:.1265};const before=JSON.stringify(readings);
  const html=render({readings,experience:{taste:4,smell:3,impact:'avoid'}});
- assert.match(html,/>0\.1234567</);assert.match(html,/>0\.1265</);assert.match(html,/Strong · 4\/5/);assert.match(html,/Noticeable · 3\/5/);
+ assert.match(html,/>0\.1234567</);assert.match(html,/>0\.1265</);assert.match(html,/>Strong</);assert.match(html,/>Noticeable</);
  assert.equal(JSON.stringify(readings),before);assert.match(html,/Self-reported · unverified/);
 });
 test('incomplete or non-finite readings never render as NaN or Infinity',()=>{
@@ -67,7 +67,8 @@ test('reference zones apply only to free chlorine and include the exact boundary
 test('results show the relationship, simple heading and no generated example values',()=>{
  const html=render({experience:{taste:4}});
  assert.match(html,/Total chlorine equals free chlorine and combined chlorine together/);
- assert.match(html,/Your chlorine test results compared to the norm explained/);
+ assert.match(html,/Your tap water results/);
+ assert.match(html,/Your test results vs Flemish standards/);
  assert.match(html,/Photo analysis is not connected yet/);
  assert.doesNotMatch(html,/Simulated results|chlorine-bubble-cue|A useful next step/);
  assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);

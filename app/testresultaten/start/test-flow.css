@@ -218,24 +218,30 @@ body[data-test-thanks] .footer-water { display: none; }
 .flow-thanks { min-height: 45svh; justify-content: center; margin: 0; padding-block: 2rem 1rem; }
 .flow-thanks h2 { font-size: clamp(1.8rem,4vw,2.8rem); max-width: 24ch; margin: 1rem auto; line-height: 1.15; }
 .flow-thanks > p { font-size: .9rem; max-width: 38ch; }
-.flow-thanks > .thanks-extra { margin-top: 2.5rem; font-size: .8rem; }
 .flow-thanks > .results-scroll-cue { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin-top: 1.5rem; font: 700 1rem var(--brand-heading); color: var(--flow-orange-ink); }
 .results-scroll-cue > span { font-size: 1.5rem; }
 .test-results-panel { position: relative; isolation: isolate; background: var(--brand-blue); color: var(--brand-paper); width: 100%; margin-top: 3rem; padding: 1.5rem 0 3rem; box-shadow: 0 0 0 100vmax var(--brand-blue); clip-path: inset(-8rem -100vmax 0); }
 .test-results-panel > .water-surface { --wave-height: 5rem; width: 100vw; left: 50%; transform: translateX(-50%); }
-.test-completion-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem 1.5rem; padding-bottom: 3rem; }
+.test-completion-nav { display: flex; justify-content: center; flex-wrap: nowrap; gap: .6rem 1.5rem; padding-bottom: 3rem; }
 .test-completion-nav a { font: 700 .8rem var(--brand-heading); min-height: 2.75rem; display: grid; place-items: center; }
 .test-completion-nav a:first-child { color: var(--brand-accent); }
 .inline-result-sheet { text-align: center; }
 .inline-result-sheet > h2 { font: 700 clamp(2.5rem,5vw,4rem)/1.1 var(--brand-heading); margin: .7rem auto; }
 .inline-result-sheet > .actions { justify-content: center; }
+.results-next-steps { width: min(100%,64rem); margin: 2.5rem auto; text-align: left; }
+.results-next-steps h3 { font: 700 clamp(1.4rem,3vw,1.9rem)/1.25 var(--brand-heading); margin-bottom: 1rem; }
+.results-next-steps > div { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .8rem; }
+.results-next-steps a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; padding: 1rem 1.2rem; background: var(--brand-paper); color: var(--brand-blue); border-radius: 1.5rem; font: 700 .95rem/1.4 var(--brand-heading); }
+.results-next-steps a:hover { background: var(--brand-soft-blue); }
+.results-next-steps a svg { width: 1.25rem; height: 1.25rem; flex: none; color: var(--brand-accent); }
+.results-next-steps a:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 4px; }
 .inline-result-sheet :is(a,button):focus-visible { outline-color: var(--brand-paper); }
 .test-results-panel .result-kit { font-size: .75rem; }
 @media (max-width:43rem) {
   .flow-thanks { min-height: 43svh; padding-top: 1rem; }
   .flow-thanks h2 { font-size: 1.8rem; }
-  .test-completion-nav { gap: .5rem 1rem; padding-bottom: 2rem; }
-  .test-completion-nav a { font-size: .7rem; }
+  .test-completion-nav { gap: .5rem; padding-bottom: 2rem; }
+  .test-completion-nav a { font-size: clamp(.55rem,2.4vw,.7rem); text-align: center; }
   .inline-result-sheet > .actions { flex-direction: column; align-items: stretch; }
 }
 

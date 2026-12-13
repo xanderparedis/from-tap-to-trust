@@ -37,6 +37,7 @@ function flowHarness() {
     './test-flow-model': model,
     '../../_components/water-surface': {WaterSurface: 'water'},
     '../../_components/chlorine-result': {ChlorineResult: 'results'},
+    '../../_components/results-next-steps': {ResultsNextSteps: 'next-steps'},
     '../../_components/simple-water-mascot': {SimpleWaterMascot: 'mascot'},
     '../../_data/chlorine-explanation': load('../app/_data/chlorine-explanation.ts'),
     './test-flow.css': {},
@@ -99,7 +100,7 @@ test('timer unlocks photo 1, confirmation unlocks photo 2, both share one window
  flow.click('Complete my self-test →');ui=flow.render();
  assert.ok(ui.some(n=>n.props.id==='my-test-results'));
  assert.ok(ui.some(n=>n.type==='results'&&n.props.variant==='presentation'&&n.props.experience.smell===2));
- assert.ok(ui.some(n=>n.props.href==='/veelgestelde-vragen'));
+ assert.ok(ui.some(n=>n.type==='next-steps'));
 });
 
 test('an unconfirmed frame does not unlock photo 2; cancelling a retake preserves completed photos',()=>{

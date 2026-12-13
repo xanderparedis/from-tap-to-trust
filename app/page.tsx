@@ -18,7 +18,7 @@ export default function Home() {
           <div className="start-hero frame">
             <div className="start-hero-copy">
               <h1 id="start-title">{start.titel}</h1>
-              <div className="home-hero-actions"><Link className="button start-button" href="/testresultaten/start">Start my self-test <AppIcon name="arrow" /></Link><a className="home-hero-link" href="#citizen-science">How participation works ↓</a></div>
+              <div className="home-hero-actions"><Link className="button start-button" href="/testresultaten/start">Start my self-test <AppIcon name="arrow" /></Link></div>
             </div>
             <div className="start-hero-art" data-film-target>
               <div className="start-film">
