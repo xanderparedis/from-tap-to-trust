@@ -144,7 +144,7 @@
         "afbeelding": {
           "pad": "/images/shop/bottle-studio.webp",
           "alt": "Dopper x Tap Bottle with blue body, white cup and orange cap",
-          "detailPad": "/images/shop/bottle.webp"
+          "detailPad": "/images/shop/bottle-exploded.webp"
         }
       },
       {
@@ -195,9 +195,8 @@
           "Bottle and self-test sold separately or in the combo package"
         ],
         "afbeelding": {
-          "pad": "/images/shop/water-drops.webp",
-          "alt": "Water Drops bottles on a stone display",
-          "detailPad": "/images/shop/water-drops-detail.webp"
+          "pad": "/images/shop/water-drops-render.webp",
+          "alt": "Studio render of the Water Drops bottle with its original label"
         }
       },
       {
@@ -223,8 +222,8 @@
           "This is not a full drinking-water safety test"
         ],
         "afbeelding": {
-          "pad": "/images/shop/self-test.webp",
-          "alt": "Trust your tap self-test kit in its blue packaging"
+          "pad": "/images/shop/self-test-render.webp",
+          "alt": "Studio render of the Trust your tap test-kit packaging"
         }
       },
       {
@@ -266,7 +265,10 @@
           "One Tap Self-Test",
           "Fixed package price: €50"
         ],
-        "afbeelding": null
+        "afbeelding": {
+          "pad": "/images/shop/combo-render.webp",
+          "alt": "Studio render of the bottle, cap, Water Drops and test-kit packaging"
+        }
       }
     ]
   },
