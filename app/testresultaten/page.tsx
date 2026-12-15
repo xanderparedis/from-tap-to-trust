@@ -30,7 +30,7 @@ export default function TestsPage() {
             <div className="feature-grid test-grid">
               <div><section className="panel"><h3>Get to know your tap water</h3><p>Describe your water’s taste and smell before preparing the kit. Both photos must be taken within five minutes of sampling.</p><Link className="button" href="/testresultaten/start">Start my chlorine test</Link></section></div>
               <div className="panel test-guide">
-                <Image className="test-kit-preview" src="/brand/testkit.webp" alt="Trust your tap chlorine test kit" width={880} height={735} sizes="(max-width:700px) 100vw, 45vw" />
+                <Image className="test-kit-preview" src="/brand/testkit-render.webp" alt="Studio render of the Trust your tap test-kit packaging" width={620} height={1200} sizes="(max-width:700px) 90vw, 45vw" />
                 <details className="test-details">
                   <summary>{"How does the chlorine test work?"}</summary>
                   <ol className="test-steps">
