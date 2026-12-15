@@ -33,10 +33,10 @@ export function HeroVideo() {
   }, []);
 
   return <div className="hero-video">
-    <video ref={video} autoPlay muted loop playsInline preload="metadata" poster="/media/main-video-poster.jpg"
-      aria-label="A cat drinking running water from a tap">
-      <source src="/media/main-video.mp4" type="video/mp4" />
-      Your browser does not support this video. <a href="/media/main-video.mp4">Download the video</a>.
+    <video ref={video} autoPlay muted loop controls playsInline preload="metadata" poster="/media/tyt-pitch-v5-poster.jpg"
+      aria-label="Trust your tap — project pitch">
+      <source src="/media/tyt-pitch-v5.mp4" type="video/mp4" />
+      Your browser does not support this video. <a href="/media/tyt-pitch-v5.mp4">Download the video</a>.
     </video>
   </div>;
 }
