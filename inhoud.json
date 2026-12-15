@@ -118,7 +118,7 @@
     ]
   },
   "webshop": {
-    "intro": "Your bottle. Your water. Your little ritual. Explore the Dopper x Tap Bottle, our self-test and the infuser — separately or together.",
+    "intro": "Your bottle. Your water. Your little ritual. Explore the Dopper x Tap Bottle, Water Drops and our self-test — separately or together.",
     "producten": [
       {
         "id": "dopper-tap-bottle",
@@ -128,18 +128,35 @@
         "categorie": "Bottles",
         "inhoud": "1 bottle",
         "label": "Your everyday refill",
-        "prijs": null,
+        "prijs": 30,
         "kleuren": [
           {
             "id": "blue",
-            "naam": "Trust blue",
-            "hex": "#144bba"
-          },
-          {
-            "id": "cream",
-            "naam": "Cloud white",
-            "hex": "#edf2fd"
-          },
+            "naam": "Blue, white & orange",
+            "hex": "#7e9cdb"
+          }
+        ],
+        "details": [
+          "One Dopper x Tap Bottle, including its cap",
+          "Self-test and Water Drops sold separately or in the combo package",
+          "A companion for everyday refills"
+        ],
+        "afbeelding": {
+          "pad": "/images/shop/bottle-studio.webp",
+          "alt": "Dopper x Tap Bottle with blue body, white cup and orange cap",
+          "detailPad": "/images/shop/bottle.webp"
+        }
+      },
+      {
+        "id": "bottle-cap",
+        "titel": "Dopper Bottle Cap",
+        "tekst": "The orange cap for your Dopper x Tap Bottle, available separately.",
+        "soort": "cap",
+        "categorie": "Accessories",
+        "inhoud": "1 cap",
+        "label": "Just the cap",
+        "prijs": 8.5,
+        "kleuren": [
           {
             "id": "orange",
             "naam": "Little orange",
@@ -147,11 +164,41 @@
           }
         ],
         "details": [
-          "One Dopper x Tap Bottle",
-          "Self-test and infuser sold separately or in a bundle",
-          "A companion for everyday refills"
+          "One orange Dopper Bottle Cap",
+          "Bottle, Water Drops and self-test not included"
         ],
-        "afbeelding": null
+        "afbeelding": {
+          "pad": "/images/shop/cap-studio.webp",
+          "alt": "Orange Dopper Bottle Cap viewed from above",
+          "detailPad": "/images/shop/cap.webp"
+        }
+      },
+      {
+        "id": "water-drops",
+        "titel": "Water Drops",
+        "tekst": "Add Water Drops to your tap-water routine. Follow the instructions on the packaging for use and dosage.",
+        "soort": "drops",
+        "categorie": "Water Drops",
+        "inhoud": "Water Drops",
+        "label": "For your tap-water routine",
+        "prijs": 9.5,
+        "kleuren": [
+          {
+            "id": "original",
+            "naam": "Original",
+            "hex": "#825b32"
+          }
+        ],
+        "details": [
+          "Water Drops in a dropper bottle",
+          "Follow the packaging instructions for use and dosage",
+          "Bottle and self-test sold separately or in the combo package"
+        ],
+        "afbeelding": {
+          "pad": "/images/shop/water-drops.webp",
+          "alt": "Water Drops bottles on a stone display",
+          "detailPad": "/images/shop/water-drops-detail.webp"
+        }
       },
       {
         "id": "self-test",
@@ -161,7 +208,7 @@
         "categorie": "Self-tests",
         "inhoud": "1 self-test",
         "label": "Get to know your water",
-        "prijs": null,
+        "prijs": 10,
         "kleuren": [
           {
             "id": "blue",
@@ -175,107 +222,25 @@
           "Assess untreated water first, then follow the two-photo test",
           "This is not a full drinking-water safety test"
         ],
-        "afbeelding": null
-      },
-      {
-        "id": "infuser",
-        "titel": "Tap Infuser",
-        "tekst": "A little room for your favourite flavours. Add fruit or herbs to your refill routine with this infuser for the Dopper x Tap Bottle.",
-        "soort": "infuser",
-        "categorie": "Infusers",
-        "inhoud": "1 infuser",
-        "label": "A little extra flavour",
-        "prijs": null,
-        "kleuren": [
-          {
-            "id": "orange",
-            "naam": "Little orange",
-            "hex": "#EB5809"
-          },
-          {
-            "id": "blue",
-            "naam": "Trust blue",
-            "hex": "#144bba"
-          }
-        ],
-        "details": [
-          "One fruit-and-herb infuser",
-          "For fruit and herbs in your refill routine",
-          "Bottle and self-test not included",
-          "Adds flavour; does not filter or purify water"
-        ],
-        "afbeelding": null
-      },
-      {
-        "id": "bottle-test-bundle",
-        "titel": "Bottle + Self-Test",
-        "tekst": "Your refill companion and a closer look at your water. Pair the Dopper x Tap Bottle with a self-test and get 50% off the self-test.",
-        "soort": "bottle-test",
-        "categorie": "Bundles",
-        "inhoud": "1 bottle + 1 self-test",
-        "label": "50% off the self-test",
-        "prijs": null,
-        "kleuren": [
-          {
-            "id": "blue",
-            "naam": "Trust blue",
-            "hex": "#144bba"
-          },
-          {
-            "id": "cream",
-            "naam": "Cloud white",
-            "hex": "#edf2fd"
-          },
-          {
-            "id": "orange",
-            "naam": "Little orange",
-            "hex": "#EB5809"
-          }
-        ],
-        "bundel": [
-          {
-            "productId": "dopper-tap-bottle",
-            "aantal": 1,
-            "kortingPercentage": 0
-          },
-          {
-            "productId": "self-test",
-            "aantal": 1,
-            "kortingPercentage": 50
-          }
-        ],
-        "details": [
-          "One Dopper x Tap Bottle",
-          "One Tap Self-Test at 50% off its standalone price",
-          "The bottle is charged at its standalone price",
-          "The discount applies to the self-test in this bundle only"
-        ],
-        "afbeelding": null
+        "afbeelding": {
+          "pad": "/images/shop/self-test.webp",
+          "alt": "Trust your tap self-test kit in its blue packaging"
+        }
       },
       {
         "id": "complete-kit",
-        "titel": "The Complete Tap Kit",
-        "tekst": "Meet your whole refill routine in one kit: the Dopper x Tap Bottle, a self-test and the infuser. Get curious, add your own flavour and take it along.",
+        "titel": "The Combo Package",
+        "tekst": "Your tap-water routine together: the Dopper x Tap Bottle with its cap, Water Drops and a self-test.",
         "soort": "complete",
         "categorie": "Bundles",
-        "inhoud": "Bottle + self-test + infuser",
-        "label": "The complete experience",
-        "prijs": null,
+        "inhoud": "Bottle + Water Drops + self-test",
+        "label": "Together in one package",
+        "prijs": 50,
         "kleuren": [
           {
             "id": "blue",
-            "naam": "Trust blue",
-            "hex": "#144bba"
-          },
-          {
-            "id": "cream",
-            "naam": "Cloud white",
-            "hex": "#edf2fd"
-          },
-          {
-            "id": "orange",
-            "naam": "Little orange",
-            "hex": "#EB5809"
+            "naam": "Blue, white & orange",
+            "hex": "#7e9cdb"
           }
         ],
         "bundel": [
@@ -285,21 +250,21 @@
             "kortingPercentage": 0
           },
           {
-            "productId": "self-test",
+            "productId": "water-drops",
             "aantal": 1,
             "kortingPercentage": 0
           },
           {
-            "productId": "infuser",
+            "productId": "self-test",
             "aantal": 1,
             "kortingPercentage": 0
           }
         ],
         "details": [
-          "One Dopper x Tap Bottle",
+          "One Dopper x Tap Bottle, including its cap",
+          "Water Drops",
           "One Tap Self-Test",
-          "One Tap Infuser",
-          "All three products in one complete kit"
+          "Fixed package price: €50"
         ],
         "afbeelding": null
       }

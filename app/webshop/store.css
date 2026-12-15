@@ -239,3 +239,15 @@
   .store-detail-copy h2 { font-size: 2rem; }
   .store-related { margin-top: 1.5rem; }
 }
+
+/* Supplied product photography and renders. */
+.store-product-photo { display: block; width: 100%; height: 100%; object-fit: contain; }
+.store-card-image > .store-product-photo, .store-detail-art > .store-product-photo { object-fit: contain; }
+.store-product-photo.photo-detail { transform: scale(1.5); transform-origin: 50% 50%; }
+.store-bundle-photo { position: relative; overflow: hidden; }
+.store-bundle-photo img { position: absolute; object-fit: contain; }
+.store-bundle-photo .bundle-bottle { width: 64%; height: 96%; left: -7%; bottom: 0; z-index: 1; }
+.store-bundle-photo .bundle-test { width: 43%; height: 58%; right: 2%; top: 8%; border-radius: .6rem; object-fit: cover; }
+.store-bundle-photo .bundle-drops { width: 44%; height: 46%; right: 9%; bottom: 2%; border-radius: .6rem; object-fit: cover; z-index: 2; }
+.store-related .store-product-photo { height: 10rem; border-radius: .8rem; background: var(--brand-soft-blue); }
+.store-detail-art > span { background: var(--brand-paper); width: fit-content; margin-inline: auto; padding: .2rem .6rem; border-radius: 1rem; }

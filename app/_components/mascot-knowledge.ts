@@ -48,7 +48,7 @@ const guides: Record<string, GuideAnswer & { keywords: string }> = {
   },
   shop: {
     topic: "shop", keywords: "shop webshop buy order bottle price cost bestellen kopen drinkfles prijs kost delivery shipping verzenden levering",
-    text: "The shop has the Dopper x Tap Bottle, Tap Self-Test, Tap Infuser, a bottle-and-test bundle with 50% off the self-test, and The Complete Tap Kit with all three. Prices are coming soon. You can build a shopping bag and preview checkout; sales are not open yet. Your bag and reviews stay in this browser.",
+    text: "The shop has the Dopper x Tap Bottle (€30), a separate cap (€8.50), Water Drops (€9.50), Tap Self-Test (€10), and The Combo Package (€50) with the bottle including its cap, Water Drops and a self-test. You can build a shopping bag and preview checkout; sales are not open yet. Your bag and reviews stay in this browser.",
     links: [{ href: "/webshop", label: "Explore the collection" }], suggestions: ["Where can I refill my bottle?"],
   },
   tips: {

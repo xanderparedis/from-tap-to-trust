@@ -1,9 +1,9 @@
 export type StoreColour = { id: string; naam: string; hex: string };
 export type StoreProduct = {
-  id: string; titel: string; tekst: string; soort: "bottle" | "test" | "infuser" | "bottle-test" | "complete";
+  id: string; titel: string; tekst: string; soort: "bottle" | "test" | "drops" | "cap" | "bottle-test" | "complete";
   categorie: string; inhoud: string; label: string; prijs: number | null;
   bundel?: { productId: string; aantal: number; kortingPercentage: number }[];
-  kleuren: StoreColour[]; details: string[]; afbeelding: { pad: string; alt: string } | null;
+  kleuren: StoreColour[]; details: string[]; afbeelding: { pad: string; alt: string; detailPad?: string } | null;
 };
 export type BagItem = { productId: string; colourId: string; quantity: number };
 export type StoreReview = { id: string; productId: string; name: string; rating: number; text: string; date: string };
@@ -17,7 +17,8 @@ export function bundleParts(product: StoreProduct, products: StoreProduct[]) {
   });
 }
 export function price(product: StoreProduct, products: StoreProduct[]): number | null {
-  if (!product.bundel) return product.prijs === null ? null : Math.round(product.prijs * 100);
+  if (product.prijs !== null) return Math.round(product.prijs * 100);
+  if (!product.bundel) return null;
   const parts = bundleParts(product, products);
   return parts.some(part => part.discounted === null) ? null : parts.reduce((sum, part) => sum + part.discounted!, 0);
 }
