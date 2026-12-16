@@ -21,8 +21,23 @@
 .film-player-top h2 { font-size: 1.15rem; letter-spacing: 0; }
 .film-close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid #ffffff50; border-radius: 50%; color: white; background: #ffffff10; cursor: pointer; flex: 0 0 auto; }
 .film-close:focus-visible { outline: 3px solid var(--brand-soft-blue); outline-offset: 3px; }
+.film-close svg { width: 1.2rem; height: 1.2rem; }
+.film-video-plane { width: 100%; }
+.film-swipe-area { display: none; }
 .film-dialog video { display: block; width: 100%; max-height: calc(94dvh - 5rem); aspect-ratio: 16/9; object-fit: contain; background: black; }
 .film-error { padding: 1rem; font-size: .95rem; }
 .film-error a { text-decoration: underline; }
-@media (max-width: 700px) { .film-grid { grid-template-columns: minmax(0, 1fr); } .film-dialog { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; } .film-player-shell { height: 100%; display: flex; flex-direction: column; } .film-dialog video { flex: 1; min-height: 0; aspect-ratio: auto; max-height: calc(100dvh - 5rem); } .film-play { width: 3.8rem; height: 3.8rem; } }
+.film-dialog[data-mobile="true"], .film-player-shell:fullscreen { width: 100dvw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; overflow: hidden; background: black; touch-action: pan-x; }
+.film-dialog[data-mobile="true"] .film-player-shell { position: relative; width: 100%; height: 100%; display: block; }
+.film-dialog[data-mobile="true"] .film-player-top { position: absolute; z-index: 3; inset: 0 0 auto; padding: max(.6rem, env(safe-area-inset-top)) max(.8rem, env(safe-area-inset-right)) .8rem max(1rem, env(safe-area-inset-left)); background: linear-gradient(#000b, transparent); }
+.film-dialog[data-mobile="true"] .film-player-top h2 { font-size: .95rem; }
+.film-dialog[data-mobile="true"] .film-close { width: 3rem; height: 3rem; background: #0008; touch-action: manipulation; }
+.film-dialog[data-mobile="true"] .film-swipe-area { display: block; position: absolute; z-index: 2; inset: 0 0 auto; height: 35%; touch-action: none; }
+.film-dialog[data-mobile="true"] .film-video-plane { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film-dialog[data-mobile="true"] video { width: 100%; height: 100%; max-height: none; aspect-ratio: auto; object-fit: contain; }
+.film-dialog[data-mobile="true"] .film-error { position: absolute; z-index: 4; bottom: 1rem; background: #071121; }
+@media (orientation: portrait) {
+  .film-dialog[data-mobile="true"] .film-video-plane { inset: auto; top: 50%; left: 50%; width: 100dvh; height: 100dvw; transform: translate(-50%, -50%) rotate(90deg); }
+}
+@media (max-width: 700px) { .film-grid { grid-template-columns: minmax(0, 1fr); } .film-dialog { width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; } .film-player-shell { height: 100%; display: flex; flex-direction: column; } .film-dialog:not([data-mobile="true"]) video { flex: 1; min-height: 0; aspect-ratio: auto; max-height: calc(100dvh - 5rem); } .film-play { width: 3.8rem; height: 3.8rem; } }
 @media (prefers-reduced-motion: reduce) { .film-card, .film-poster img { transition: none; } .film-card:hover, .film-card:hover img { transform: none; } }

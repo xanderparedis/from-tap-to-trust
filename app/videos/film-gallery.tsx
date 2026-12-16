@@ -2,23 +2,28 @@
 
 import Image from "next/image";
 import Hls from "hls.js";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const films = [
-  { title: "The project pitch", description: "A quick introduction to Trust your tap.", duration: "1:05", src: "/media/project-pitch.mp4?v=20261216-1830", poster: "/media/project-pitch-poster-20261216.jpg", label: "THE SHORT VERSION" },
-  { title: "The full story", description: "From a first sip to testing, refilling and everything in between.", duration: "5:24", src: "/media/project-film-stream/index.m3u8", poster: "/media/project-film-poster-20261216.jpg", label: "TAKE A CLOSER LOOK" },
+  { title: "The project pitch", description: "A quick introduction to Trust your tap.", duration: "1:05", src: "/media/project-pitch-4k/index.m3u8", poster: "/media/project-pitch-poster-4k-20261216.jpg", label: "THE SHORT VERSION" },
+  { title: "The full story", description: "From a first sip to testing, refilling and everything in between.", duration: "5:24", src: "/media/project-film-4k/index.m3u8", poster: "/media/project-film-poster-20261216.jpg", label: "TAKE A CLOSER LOOK" },
 ] as const;
 type Film = (typeof films)[number];
 
 export function FilmGallery() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const playerShell = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const stream = useRef<Hls | null>(null);
+  const enteredFullscreen = useRef(false);
+  const orientationLocked = useRef(false);
+  const swipe = useRef<{ x: number; y: number } | null>(null);
   const [open, setOpen] = useState(false);
+  const [mobileView, setMobileView] = useState(false);
   const [selected, setSelected] = useState<Film>(films[0]);
   const [failed, setFailed] = useState(false);
 
-  function releasePlayer() {
+  const releasePlayer = useCallback(() => {
     stream.current?.destroy();
     stream.current = null;
     const element = video.current;
@@ -28,7 +33,31 @@ export function FilmGallery() {
       element.load();
     }
     setOpen(false);
-  }
+    swipe.current = null;
+    if (orientationLocked.current) {
+      screen.orientation?.unlock();
+      orientationLocked.current = false;
+    }
+  }, []);
+
+  const closePlayer = useCallback(() => {
+    const modal = dialog.current;
+    modal?.close();
+    releasePlayer();
+    if (document.fullscreenElement === playerShell.current) void document.exitFullscreen().catch(() => {});
+  }, [releasePlayer]);
+
+  useEffect(() => {
+    function fullscreenChanged() {
+      if (document.fullscreenElement === playerShell.current) enteredFullscreen.current = true;
+      else if (enteredFullscreen.current) {
+        enteredFullscreen.current = false;
+        closePlayer();
+      }
+    }
+    document.addEventListener("fullscreenchange", fullscreenChanged);
+    return () => { document.removeEventListener("fullscreenchange", fullscreenChanged); };
+  }, [closePlayer]);
 
   useEffect(() => () => { stream.current?.destroy(); }, []);
 
@@ -45,9 +74,11 @@ export function FilmGallery() {
     setSelected(film);
     setFailed(false);
     setOpen(true);
+    const mobile = window.matchMedia("(max-width: 700px), (pointer: coarse)").matches;
+    setMobileView(mobile);
     element.muted = false;
     if (film.src.endsWith(".m3u8") && !element.canPlayType("application/vnd.apple.mpegurl") && Hls.isSupported()) {
-      const hls = new Hls({ maxBufferLength: 30 });
+      const hls = new Hls({ maxBufferLength: 12, backBufferLength: 8, maxBufferSize: 40000000 });
       stream.current = hls;
       hls.on(Hls.Events.ERROR, (_event, data) => { if (data.fatal) setFailed(true); });
       hls.loadSource(film.src);
@@ -57,6 +88,20 @@ export function FilmGallery() {
       element.load();
     }
     dialog.current.showModal();
+    if (mobile && playerShell.current?.requestFullscreen) {
+      void playerShell.current.requestFullscreen({ navigationUI: "hide" }).then(async () => {
+        if (!dialog.current?.open) { await document.exitFullscreen(); return; }
+        const orientation = screen.orientation as ScreenOrientation & { lock?: (mode: string) => Promise<void> };
+        try {
+          await orientation.lock?.("landscape");
+          orientationLocked.current = Boolean(orientation.lock);
+          if (!dialog.current?.open && orientationLocked.current) {
+            orientation.unlock();
+            orientationLocked.current = false;
+          }
+        } catch { /* The portrait layout also presents the video in landscape. */ }
+      }).catch(() => {});
+    }
     // Keep playback in the click handler for mobile browsers.
     void element.play().catch(() => {});
   }
@@ -75,13 +120,30 @@ export function FilmGallery() {
         </span>
       </button>)}
     </div>
-    <dialog ref={dialog} className="film-dialog" aria-labelledby="film-player-title"
-      onClose={releasePlayer} onClick={event => { if (event.target === dialog.current) dialog.current.close(); }}>
-      <div className="film-player-shell">
+    <dialog ref={dialog} className="film-dialog" data-mobile={mobileView} aria-labelledby="film-player-title"
+      onClose={() => { if (!dialog.current?.open) closePlayer(); }}
+      onCancel={event => { event.preventDefault(); closePlayer(); }}
+      onClick={event => { if (!mobileView && event.target === dialog.current) closePlayer(); }}
+      onPointerDownCapture={event => {
+        if (mobileView && event.isPrimary && event.clientY < window.innerHeight * .35 && !(event.target as Element).closest("button")) {
+          swipe.current = { x: event.clientX, y: event.clientY };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }
+      }}
+      onPointerCancel={() => { swipe.current = null; }}
+      onPointerUpCapture={event => {
+        const start = swipe.current;
+        swipe.current = null;
+        if (!start) return;
+        const down = event.clientY - start.y;
+        if (down > 80 && down > Math.abs(event.clientX - start.x) * 1.5) closePlayer();
+      }}>
+      <div ref={playerShell} className="film-player-shell">
+        <div className="film-swipe-area" aria-hidden="true" />
         <div className="film-player-top"><h2 id="film-player-title">{selected.title}</h2>
-          <button type="button" className="film-close" onClick={() => dialog.current?.close()} aria-label="Close video">✕</button>
+          <button type="button" className="film-close" onClick={closePlayer} aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
         </div>
-        <video ref={video} controls playsInline preload="none" onError={() => setFailed(true)} aria-label={selected.title} />
+        <div className="film-video-plane"><video ref={video} controls controlsList={mobileView ? "nofullscreen" : undefined} playsInline preload="none" onError={() => setFailed(true)} aria-label={selected.title} /></div>
         {failed && <p className="film-error" role="alert">The video could not be loaded. <a href={selected.src}>Open the video directly</a>.</p>}
       </div>
     </dialog>
