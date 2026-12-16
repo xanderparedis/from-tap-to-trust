@@ -93,13 +93,13 @@ export function FilmGallery() {
         if (!dialog.current?.open) { await document.exitFullscreen(); return; }
         const orientation = screen.orientation as ScreenOrientation & { lock?: (mode: string) => Promise<void> };
         try {
-          await orientation.lock?.("landscape");
+          await orientation.lock?.("landscape-primary");
           orientationLocked.current = Boolean(orientation.lock);
           if (!dialog.current?.open && orientationLocked.current) {
             orientation.unlock();
             orientationLocked.current = false;
           }
-        } catch { /* The portrait layout also presents the video in landscape. */ }
+        } catch { /* Keep the whole player in the same landscape layout when locking is unavailable. */ }
       }).catch(() => {});
     }
     // Keep playback in the click handler for mobile browsers.
@@ -139,12 +139,14 @@ export function FilmGallery() {
         if (down > 80 && down > Math.abs(event.clientX - start.x) * 1.5) closePlayer();
       }}>
       <div ref={playerShell} className="film-player-shell">
+        <div className="film-player-layout">
         <div className="film-swipe-area" aria-hidden="true" />
         <div className="film-player-top"><h2 id="film-player-title">{selected.title}</h2>
           <button type="button" className="film-close" onClick={closePlayer} aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg></button>
         </div>
         <div className="film-video-plane"><video ref={video} controls controlsList={mobileView ? "nofullscreen" : undefined} playsInline preload="none" onError={() => setFailed(true)} aria-label={selected.title} /></div>
         {failed && <p className="film-error" role="alert">The video could not be loaded. <a href={selected.src}>Open the video directly</a>.</p>}
+        </div>
       </div>
     </dialog>
   </>;
