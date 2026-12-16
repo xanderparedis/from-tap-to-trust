@@ -35,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/#citizen-science">Citizen science & participation</Link>
               <Link href="/veelgestelde-vragen">{"Frequently asked questions"}</Link>
               <Link href="/bronnen">{"Sources"}</Link>
+              <Link href="/videos">Our films</Link>
               <Link href="/contact">{"Something wrong? Get in touch "}<span aria-hidden="true">↗</span></Link>
             </nav>
           </div>
