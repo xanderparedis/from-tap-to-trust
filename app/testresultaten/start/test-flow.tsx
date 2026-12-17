@@ -132,7 +132,7 @@ export function TestFlow() {
       <div className="actions experience-actions"><button className="button" disabled={smell===null||impact===null} onClick={()=>go(2)}>Continue to Get ready →</button></div>
       <StepInfo step={1}/></div>
     </div>}
-    {step === 2 && <div className="flow-simple get-ready"><div className="preparation-video" role="img" aria-label="Placeholder for the test preparation video"><span className="video-play" aria-hidden="true">▶</span><strong>How to do the test.</strong><span>Instruction video · coming soon</span></div><Caution text="Work in a bright space, away from direct light and hard shadows. Complete both photos within five minutes of collecting your water sample."/><button className="button" onClick={()=>go(3)}>Ready · go to my test →</button></div>}
+    {step === 2 && <div className="flow-simple get-ready"><video className="preparation-tutorial" src="/media/test-tutorial.mp4" controls playsInline preload="metadata" aria-label="How to do the test - tutorial video" /><Caution text="Work in a bright space, away from direct light and hard shadows. Complete both photos within five minutes of collecting your water sample."/><button className="button" onClick={()=>go(3)}>Ready · go to my test →</button></div>}
     {step === 3 && <div className="selftest-dashboard">
       <p className="selftest-intro">Follow the instructions on your packaging.</p>
       <Caution text="Complete both photos within five minutes. Work in even light and never drink water mixed with reagents."/>
