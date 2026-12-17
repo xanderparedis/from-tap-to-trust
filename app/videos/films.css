@@ -14,7 +14,7 @@
 .film-label { font: 700 .7rem/1.5 var(--brand-heading); letter-spacing: .12em; }
 .film-title { font: 700 clamp(1.8rem, 3vw, 2.5rem)/1.08 var(--brand-heading); letter-spacing: -.025em; }
 .film-description { font: 400 1rem/1.55 var(--brand-body); max-width: 40ch; }
-.film-dialog { position: fixed; inset: 0; margin: auto; width: min(94vw, 80rem); max-width: none; max-height: 94dvh; padding: 0; border: 0; border-radius: 1.2rem; color: white; background: #071121; overflow: auto; box-shadow: 0 20px 80px #0008; }
+.film-dialog { position: fixed; inset: 0; margin: auto; width: min(96vw, calc((96dvh - 5rem) * 16 / 9)); max-width: none; max-height: 96dvh; padding: 0; border: 0; border-radius: 1.2rem; color: white; background: #071121; overflow: auto; box-shadow: 0 20px 80px #0008; }
 .film-dialog::backdrop { background: #031536db; backdrop-filter: blur(7px); }
 .film-player-shell { width: 100%; }
 .film-player-layout { width: 100%; }
@@ -25,7 +25,7 @@
 .film-close svg { width: 1.2rem; height: 1.2rem; }
 .film-video-plane { width: 100%; }
 .film-swipe-area { display: none; }
-.film-dialog video { display: block; width: 100%; max-height: calc(94dvh - 5rem); aspect-ratio: 16/9; object-fit: contain; background: black; }
+.film-dialog video { display: block; width: 100%; max-height: calc(96dvh - 5rem); aspect-ratio: 16/9; object-fit: contain; background: black; }
 .film-error { padding: 1rem; font-size: .95rem; }
 .film-error a { text-decoration: underline; }
 .film-dialog[data-mobile="true"], .film-player-shell:fullscreen { width: 100dvw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; overflow: hidden; background: black; touch-action: pan-x; }
